@@ -72,6 +72,10 @@ def verify_run(panel, closes, data_sha, config):
         "source": lineage["source_sha256"],
         "periods": len(frame),
         "test_mean_rank_ic": round(float(test["rank_ic"].mean()), 3),
+        "test_rank_ic_by_date": {
+            row.signal_date.date().isoformat(): float(row.rank_ic)
+            for row in test.itertuples() if pd.notna(row.rank_ic)
+        },
         "test_net_return": float((1 + test["net"]).prod() - 1),
     }
 

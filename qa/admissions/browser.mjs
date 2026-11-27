@@ -11,6 +11,9 @@ const [base, output, ...requested] = process.argv.slice(2);
 if (!base || !output) throw new Error("Usage: node browser.mjs BASE_URL OUTPUT_DIR [start research operations]");
 const routes = { start: "", research: "research", operations: "operations" };
 const pages = requested.length ? requested : Object.keys(routes);
+const reconciliation = process.env.QA_RECONCILIATION
+  ? JSON.parse(await readFile(process.env.QA_RECONCILIATION, "utf8"))
+  : null;
 const profile = await mkdtemp(join(tmpdir(), "alpha-factory-"));
 await mkdir(output, { recursive: true });
 
@@ -169,8 +172,11 @@ async function readDownload(label, extension) {
   const folder = join(profile, "downloads");
   await mkdir(folder, { recursive: true });
   await call("Browser.setDownloadBehavior", { behavior: "allow", downloadPath: folder });
-  await click(textLocator('button', label), label);
-  const deadline = Date.now() + 10000;
+  const locator = textLocator('button', label);
+  await click(locator, label);
+  const deadline = Date.now() + 14000;
+  const retryAt = Date.now() + 2500;
+  let retried = false;
   while (Date.now() < deadline) {
     const name = (await readdir(folder)).find(filename => filename.endsWith(extension));
     if (name) {
@@ -178,6 +184,10 @@ async function readDownload(label, extension) {
       const content = await readFile(join(folder, name));
       await rm(join(folder, name));
       return { name, content };
+    }
+    if (!retried && Date.now() > retryAt) {
+      retried = true;
+      await click(locator, label);
     }
     await pause(150);
   }
@@ -201,6 +211,14 @@ async function keyboardSourceScroll(code) {
 async function researchJourney(width) {
   await click(textLocator('[data-testid="stRadio"] label', "Factor library"), "Factor library");
   const code = "document.querySelector('[data-testid=stCode] pre')";
+  async function verifyMetrics(expected) {
+    if (!expected) return;
+    await waitFor(`document.body.innerText.includes("Run ${expected.run.slice(0, 16)}")`, "reconciled run");
+    const metric = await evaluate(`[...document.querySelectorAll('[data-testid=stMetric]')]
+      .find(el => el.innerText.startsWith('Mean Rank IC'))
+      ?.querySelector('[data-testid=stMetricValue]')?.innerText`);
+    assert.equal(Number(metric.replace("−", "-")), expected.test_mean_rank_ic);
+  }
   const library = await waitFor(`(() => {
     const code = ${code};
     if (!code?.textContent.includes('momentum')) return null;
@@ -217,6 +235,13 @@ async function researchJourney(width) {
   if (width === 390) assert(codeScroll.length > 0, "Source lacks bounded scrolling at 390px");
   const keyboardScroll = codeScroll.length > 0 ? await keyboardSourceScroll(code) : null;
   const tooltip = await chartTooltip();
+  const momentum = reconciliation?.research[0];
+  await verifyMetrics(momentum);
+  if (tooltip && momentum) {
+    const [displayedDate, value] = tooltip.replaceAll("−", "-").split(/\s*\n\s*/).filter((_, index) => index % 2);
+    const isoDate = new Date(displayedDate + " UTC").toISOString().slice(0, 10);
+    assert(Math.abs(Number(value) - momentum.test_rank_ic_by_date[isoDate]) < 1e-10, "Chart tooltip differs from synthetic run");
+  }
   const runDownload = await readDownload("Download run and original Python", ".zip");
   assert.equal(runDownload.content.subarray(0, 2).toString(), "PK");
 
@@ -227,6 +252,12 @@ async function researchJourney(width) {
     await click(textLocator('[role="option"]', name), name);
     await waitFor(`${code}?.textContent.includes(${JSON.stringify(sourceName)})`, name + " source");
     await layoutFits(width, name);
+    const factorIds = {
+      momentum: "momentum_12_1", reversal: "reversal_5d", "def trend": "sma_trend",
+      efficiency: "ker", volatility: "low_volatility",
+    };
+    const id = factorIds[sourceName] || sourceName;
+    await verifyMetrics(reconciliation?.research.find(row => row.factor === id));
   }
 
   await chooseFactor("5-day reversal", "reversal");
@@ -252,6 +283,8 @@ async function researchJourney(width) {
     return id && id !== '${baselineRun}' ? id : null;
   })()`, "variant run identity");
   assert.equal(await evaluate(`${code}.textContent`), library.source);
+  await verifyMetrics(reconciliation?.research.at(-1));
+  assert(await evaluate(`document.body.innerText.includes('"cost_bps":') && document.body.innerText.includes('25 bps · Session run')`));
   await layoutFits(width, "Recomputed factor");
   await click(textLocator('[data-testid="stRadio"] label', "Compare & conclude"), "Compare & conclude");
   const handoff = await waitFor(`[...document.querySelectorAll('a')].find(el =>
@@ -303,7 +336,9 @@ async function operationsJourney(width) {
 
 const results = [];
 try {
-  for (const [width, height] of [[1440, 900], [390, 844]]) {
+  const viewports = [[1440, 900], [390, 844]].filter(([width]) => !process.env.QA_WIDTH || Number(process.env.QA_WIDTH) === width);
+  assert(viewports.length, "QA_WIDTH must be 1440 or 390");
+  for (const [width, height] of viewports) {
     await call("Emulation.setDeviceMetricsOverride", { width, height, mobile: false, deviceScaleFactor: 1 });
     for (const page of pages) {
       assert(Object.hasOwn(routes, page), `Unknown page: ${page}`);
@@ -363,7 +398,15 @@ try {
 } finally {
   await writeFile(join(output, "browser.json"), JSON.stringify(results, null, 2) + "\n");
   socket.close();
-  chrome.kill();
-  await once(chrome, "exit");
+  if (chrome.exitCode === null && chrome.signalCode === null) {
+    const stopped = once(chrome, "exit");
+    chrome.kill();
+    const timedOut = await Promise.race([stopped.then(() => false), pause(2500).then(() => true)]);
+    if (timedOut) {
+      chrome.kill("SIGKILL");
+      await stopped;
+    }
+  }
+  chrome.stderr.destroy();
   await rm(profile, { recursive: true, force: true });
 }
