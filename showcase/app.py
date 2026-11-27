@@ -1,6 +1,15 @@
 """Public Streamlit entry point for the synthetic Alpha Factory showcase."""
 
+from pathlib import Path
+import sys
+
 import streamlit as st
+
+# The Streamlit console command adds the entry point's directory to sys.path.
+# Package imports also need its parent on managed hosts.
+repository_root = str(Path(__file__).resolve().parent.parent)
+if repository_root not in sys.path:
+    sys.path.insert(0, repository_root)
 
 from showcase import design
 from showcase.design import landing
