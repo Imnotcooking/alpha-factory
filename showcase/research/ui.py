@@ -30,37 +30,10 @@ DATA_DESCRIPTION = (
 
 
 ROUTES = ("Start here", "Data & assumptions", "Factor library", "Compare & conclude")
-GUIDED_FACTOR = "momentum_12_1"
-GUIDED_INSTRUMENT = "SIM-EQ-001"
 
 
 def _go(page):
     st.session_state["research_page"] = page
-
-
-def _operations_link(factor_id, instrument, evidence_id):
-    params = urlencode({"factor": factor_id, "instrument": instrument, "evidence": evidence_id})
-    return f"/operations?{params}"
-
-
-def _select_linked_evidence():
-    factor = st.query_params.get("factor")
-    instrument = st.query_params.get("instrument")
-    evidence = st.query_params.get("evidence")
-    request = (factor, instrument, evidence)
-    if not any(request) or st.session_state.get("research_last_evidence_link") == request:
-        return
-    st.session_state["research_last_evidence_link"] = request
-    _, _, sectors = _release_panel()
-    if factor not in FACTORS or evidence != f"SIM-EVIDENCE-{factor}-V1" or instrument not in sectors.index:
-        st.warning("This link does not identify an available factor evidence record.")
-        return
-    st.session_state.update(
-        research_page="Factor library",
-        research_factor=factor,
-        research_evidence_instrument=instrument,
-        research_next_run=baseline(factor),
-    )
 
 
 @st.cache_data(show_spinner=False)
@@ -76,7 +49,7 @@ def _number(value):
     return f"{value:.3f}" if pd.notna(value) else "Unavailable"
 
 
-def render_reader(frame, values, source, lineage):
+def render_reader(frame, values, source, lineage, instrument=None):
     """Render an already resolved run. A private adapter can supply verified source or None."""
     results, logic = st.columns([3, 2], gap="medium")
     with results:
@@ -123,9 +96,8 @@ def render_reader(frame, values, source, lineage):
             bins.index = [f"{item.mid:.4g}" for item in bins.index]
             st.bar_chart(bins.rename("Observations"), sort=False)
             issuers = list(selected.columns)
-            linked_issuer = st.session_state.get("research_evidence_instrument")
             issuer = st.selectbox("Issuer score history", issuers,
-                                  index=issuers.index(linked_issuer) if linked_issuer in issuers else 0)
+                                  index=issuers.index(instrument) if instrument in issuers else 0)
             st.line_chart(selected[issuer].rename("Factor score"))
     with st.expander("Portfolio equity, drawdown & trading costs", expanded=True):
         st.caption("Equal-weight Q1 versus an equal-weight all-issuer benchmark. Both start at 1. "
@@ -146,12 +118,17 @@ def render_reader(frame, values, source, lineage):
                            name="Cumulative factor portfolio return").to_frame())
 
 
-def _library(panel, fingerprint):
+def _library(panel, fingerprint, instrument):
     st.header("Factor library")
     st.write("Find a factor, choose a saved evaluation, and read its Python beside the results.")
     st.button("Study inputs & timing", on_click=_go, args=("Data & assumptions",))
-    search = st.text_input("Search factors", placeholder="Name, group or formula").strip().casefold()
-    group = st.selectbox("Factor group", ["All groups", *dict.fromkeys(f.group for f in FACTORS.values())])
+    if "research_linked_factor" in st.session_state:
+        st.session_state["research_search"] = ""
+        st.session_state["research_group"] = "All groups"
+    search = st.text_input("Search factors", placeholder="Name, group or formula",
+                           key="research_search").strip().casefold()
+    group = st.selectbox("Factor group", ["All groups", *dict.fromkeys(f.group for f in FACTORS.values())],
+                         key="research_group")
     choices = [
         key for key, f in FACTORS.items()
         if (group == "All groups" or f.group == group)
@@ -160,7 +137,11 @@ def _library(panel, fingerprint):
     if not choices:
         st.info("No matching factors. Clear the search or choose another group.")
         return
-    factor_id = st.selectbox("Factor", choices, format_func=lambda key: FACTORS[key].name, key="research_factor")
+    linked_factor = st.session_state.pop("research_linked_factor", None)
+    if linked_factor in choices:
+        st.session_state["research_factor"] = linked_factor
+    factor_id = st.selectbox("Factor", choices, format_func=lambda key: FACTORS[key].name,
+                             key="research_factor")
     factor = FACTORS[factor_id]
     st.write(factor.interpretation)
     st.markdown(f"**Computation** · {factor.formula}")
@@ -177,14 +158,9 @@ def _library(panel, fingerprint):
                           + (" · Prespecified baseline" if c == options[0] else " · Session run"),
                           key=selection_key)
     frame, values, source, lineage = _study(panel, active, fingerprint)
-    render_reader(frame, values, source, lineage)
+    render_reader(frame, values, source, lineage, instrument)
     st.download_button("Download run and original Python", run_archive(frame, source, lineage),
                        file_name=f"SIMULATED-{factor_id}-{lineage['run_id'][:12]}.zip")
-    if lineage["evidence_id"]:
-        instrument = st.session_state.get("research_evidence_instrument", GUIDED_INSTRUMENT)
-        st.caption(f"Evidence {lineage['evidence_id']} · Fictional instrument {instrument}")
-        st.link_button("Open this evidence in simulated Operations",
-                       _operations_link(factor_id, instrument, lineage["evidence_id"]))
     with st.expander("Edit or reopen a configuration"):
         st.caption("Edits are drafts. Run a bounded configuration to add a session evaluation. "
                    "Configuration files carry parameters only.")
@@ -314,7 +290,10 @@ def _compare(panel, fingerprint, operations_url):
              "are pointwise. A factor can show positive Rank IC and still trail the benchmark after costs. "
              "Synthetic factor validity does not establish empirical alpha.")
     if operations_url:
-        st.link_button("Continue to simulated Operations", operations_url)
+        factor = "momentum_12_1"
+        query = urlencode({"factor": factor, "instrument": "SIM-EQ-001",
+                           "evidence": runs[factor][3]["evidence_id"]})
+        st.link_button("Follow 12–1 momentum evidence into Operations", f"{operations_url}?{query}")
 
 
 @st.cache_data(show_spinner=False)
@@ -326,11 +305,33 @@ def _release_panel():
     return panel, data_digest(panel), instruments.set_index("instrument_id")["sector"]
 
 
+def _apply_handoff(issuers):
+    params = tuple(tuple(st.query_params.get_all(key)) for key in ("factor", "instrument", "evidence"))
+    if params == st.session_state.get("research_handoff_seen"):
+        return st.session_state.get("research_handoff_instrument")
+    st.session_state["research_handoff_seen"] = params
+    st.session_state.pop("research_handoff_instrument", None)
+    factor, instrument, evidence = params
+    if not any(params):
+        return None
+    if len(factor) != 1 or factor[0] not in FACTORS or len(instrument) != 1 or instrument[0] not in issuers:
+        st.info("This evidence link does not identify an available factor and fictional issuer.")
+        return None
+    if evidence and evidence != (f"SIM-EVIDENCE-{factor[0]}-V1",):
+        st.info("The evidence identifier does not match the selected factor.")
+        return None
+    st.session_state["research_page"] = "Factor library"
+    st.session_state["research_linked_factor"] = factor[0]
+    st.session_state["research_next_run"] = baseline(factor[0])
+    st.session_state["research_handoff_instrument"] = instrument[0]
+    return instrument[0]
+
+
 def render():
     st.title("Equity factor research")
-    _select_linked_evidence()
-    page = st.radio("Research workflow", ROUTES, horizontal=True, key="research_page")
     panel, fingerprint, sectors = _release_panel()
+    instrument = _apply_handoff(sectors.index)
+    page = st.radio("Research workflow", ROUTES, horizontal=True, key="research_page")
     if page == "Start here":
         st.header("Do these signals rank next week’s returns?")
         st.write("Compare ten technical and fundamental factors on fictional equities. "
@@ -363,10 +364,8 @@ def render():
         st.caption(f"Project {PROJECT} · Dataset {fingerprint[:16]}")
         st.button("Open factor library", on_click=_go, args=("Factor library",))
     elif page == "Factor library":
-        _library(panel, fingerprint)
+        _library(panel, fingerprint, instrument)
         _feature_builder(panel, fingerprint, sectors)
         st.button("Compare all ten factors", on_click=_go, args=("Compare & conclude",))
     else:
-        _compare(panel, fingerprint, _operations_link(
-            GUIDED_FACTOR, GUIDED_INSTRUMENT, f"SIM-EVIDENCE-{GUIDED_FACTOR}-V1",
-        ))
+        _compare(panel, fingerprint, "/operations")
