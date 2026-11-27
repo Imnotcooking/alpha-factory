@@ -268,8 +268,7 @@ async function researchJourney(width) {
   const search = `document.querySelector('[data-testid=stTextInput] input')`;
   await click(search, "Search factors");
   await call("Input.insertText", { text: "no-such-synthetic-factor-qa" });
-  await call("Input.dispatchKeyEvent", { type: "keyDown", key: "Enter", code: "Enter", windowsVirtualKeyCode: 13 });
-  await call("Input.dispatchKeyEvent", { type: "keyUp", key: "Enter", code: "Enter", windowsVirtualKeyCode: 13 });
+  await click(textLocator('h2', "Factor library"), "Commit factor search by leaving the field");
   await waitFor("document.body.innerText.includes('No matching factors')", "factor empty state");
   return {
     baselineRun, changedRun, codeUnchangedForCostOnly: true, codeScroll, keyboardScroll,
