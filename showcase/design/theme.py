@@ -47,8 +47,9 @@ CSS = """
 [data-testid="stMainBlockContainer"] h2 { font-size: clamp(1.45rem, 2.6vw, 1.85rem); }
 [data-testid="stMainBlockContainer"] h3 { font-size: 1.18rem; }
 [data-testid="stMainBlockContainer"] :is([data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p, small) {
-  color: var(--af-muted);
+  color: var(--af-muted) !important;
 }
+[data-testid="stMainBlockContainer"] [data-testid="stCaptionContainer"] { opacity: 1; }
 [data-testid="stMainBlockContainer"] a { color: var(--af-accent); }
 [data-testid="stMainBlockContainer"] :focus-visible {
   outline: 3px solid var(--af-focus);
@@ -113,6 +114,15 @@ CSS = """
   [data-testid="stMainBlockContainer"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
     flex: 1 1 100%; width: 100%;
   }
+  [data-testid="stMainBlockContainer"] [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] > [data-testid="stMetric"]) {
+    flex-wrap: nowrap;
+    gap: .5rem;
+  }
+  [data-testid="stMainBlockContainer"] [data-testid="stHorizontalBlock"]:has(> [data-testid="stColumn"] > [data-testid="stVerticalBlock"] > [data-testid="stElementContainer"] > [data-testid="stMetric"]) > [data-testid="stColumn"] {
+    flex: 1 1 0;
+    width: 0;
+  }
+  [data-testid="stMetricValue"] { font-size: clamp(1rem, 4.6vw, 1.25rem); }
   .af-shell nav a, .af-actions a { padding-inline: .47rem; }
   .af-stats div { padding: .55rem; overflow-wrap: anywhere; }
 }
@@ -131,6 +141,7 @@ def _chart_theme():
             "axis": {
                 "labelColor": MUTED, "titleColor": INK, "gridColor": RULE,
                 "labelFontSize": 12, "titleFontSize": 12, "domainColor": MUTED,
+                "labelBound": True, "labelOverlap": "greedy",
             },
             "legend": {"labelColor": MUTED, "titleColor": INK, "labelFontSize": 12},
             "title": {"color": INK},
