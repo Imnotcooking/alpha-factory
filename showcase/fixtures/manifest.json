@@ -1,0 +1,12 @@
+{
+  "account_id": "SIM-ACCOUNT-01",
+  "dataset_version": "sim-equity-v1",
+  "disclosure": "Simulated data \u00b7 Educational demonstration",
+  "project_id": "SIM-PROJECT-EQUITY-01",
+  "seed": 20261127,
+  "sha256": {
+    "simulated_fundamentals.csv": "712a87502423da6b92a2eb4a23099639d65d23dbbf1f4513d9421fb0712fa516",
+    "simulated_instruments.csv": "073a86a17cdf48a92592a1609506b09f678eecd24ecfb59c18176f0c55376691",
+    "simulated_prices.csv": "94e104c80ff46b5dd318e19dcf4e4a039f29a50d0ca3a547f965e0cdc7598520"
+  }
+}

@@ -205,3 +205,6 @@ dist/
 *.o
 *.dylib
 *.dll
+
+# Versioned synthetic inputs for the public showcase.
+!showcase/fixtures/simulated_*.csv
