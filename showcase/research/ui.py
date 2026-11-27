@@ -1,15 +1,12 @@
 """Factor library and saved-study reader. The release shell supplies its panel."""
 
 import hashlib
-import io
 import json
-import zipfile
 
 import pandas as pd
 import streamlit as st
 
-from showcase.synthetic import DISCLOSURE
-
+from .export import run_archive
 from .factors import FACTORS
 from .feature_set import FeatureSet
 from .study import (
@@ -49,16 +46,6 @@ def _percent(value):
 
 def _number(value):
     return f"{value:.3f}" if pd.notna(value) else "Unavailable"
-
-
-def _archive(frame, source, lineage):
-    output = io.BytesIO()
-    with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
-        archive.writestr("SIMULATED-run.json", json.dumps(lineage, indent=2))
-        periods = frame.assign(status="SIMULATED", disclosure=DISCLOSURE)
-        archive.writestr("SIMULATED-periods.csv", periods.to_csv(index=False))
-        archive.writestr("SIMULATED-factor.py", source)
-    return output.getvalue()
 
 
 def render_reader(frame, values, source, lineage):
@@ -160,7 +147,7 @@ def _library(panel, fingerprint):
                           key=selection_key)
     frame, values, source, lineage = _study(panel, active, fingerprint)
     render_reader(frame, values, source, lineage)
-    st.download_button("Download run and original Python", _archive(frame, source, lineage),
+    st.download_button("Download run and original Python", run_archive(frame, source, lineage),
                        file_name=f"SIMULATED-{factor_id}-{lineage['run_id'][:12]}.zip")
     with st.expander("Edit or reopen a configuration"):
         st.caption("Edits are drafts. Run a bounded configuration to add a session evaluation. "
