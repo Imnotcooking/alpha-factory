@@ -8,6 +8,15 @@ ledgers, and two Streamlit dashboards.
 The installed command and Python namespace remain `oqp` for compatibility.
 They are technical identifiers, not the public project name.
 
+## Admissions showcase
+
+**Simulated data · Educational demonstration**
+
+Explore one fictional equity study with ten factor evaluations, then follow
+its evidence into a simulated portfolio plan and monitoring. The showcase
+uses a dedicated credential-free Streamlit entry point. Start with the
+[quickstart and reproducibility guide](showcase/README.md).
+
 ## Platform At A Glance
 
 Alpha Factory has two primary user surfaces:
@@ -25,12 +34,14 @@ orchestrates repeatable jobs, `departments/` records ownership and policy, and
 design and current restructuring status are documented in
 [ARCHITECTURE.md](ARCHITECTURE.md).
 
-The fastest way to understand the project is the broker-free demo. It creates a
+The original command-line demo creates a
 deterministic synthetic market, research ledger, trade history, option chain,
 and read-only account history under `runtime/demo/`. It does not require API
-keys, IBKR, QMT, or a brokerage account.
+keys, IBKR, QMT, or a brokerage account. Its research summaries include
+illustrative fixtures. The admissions showcase computes its own results from
+versioned synthetic inputs.
 
-## Five-Minute Demo
+## Original command-line demo
 
 Python 3.11 or 3.12 is recommended.
 
