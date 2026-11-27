@@ -182,7 +182,7 @@ def _library(panel, fingerprint):
             st.success("Evaluation computed and displayed above.")
 
 
-def _feature_builder(panel, fingerprint):
+def _feature_builder(panel, fingerprint, sectors):
     with st.expander("Build a versioned feature set"):
         st.write("Choose evaluated or prespecified configurations, preview their rank redundancy, "
                  "then save a reusable design linked to the project and dataset.")
@@ -195,6 +195,10 @@ def _feature_builder(panel, fingerprint):
             else:
                 st.session_state["feature_set_saved"] = restored
                 st.session_state["feature_set_factors"] = [c.factor for c in restored.configs]
+                st.session_state["feature_set_lag"] = restored.lag
+                st.session_state["feature_set_scale"] = restored.scale
+                st.session_state["feature_set_winsor"] = restored.winsor
+                st.session_state["feature_set_sector"] = restored.sector_neutral
                 for config in restored.configs:
                     st.session_state[f"feature_set_config_{config.factor}"] = config
         selected = st.multiselect("Features", list(FACTORS), default=["momentum_12_1", "ker"],
@@ -209,16 +213,35 @@ def _feature_builder(panel, fingerprint):
                 format_func=lambda c: f"{c.window or 'Published statements'} · {c.cost_bps} bps",
                 key=f"feature_set_config_{key}",
             ))
+        lag = st.selectbox("Extra feature lag in sessions", [0, 1, 5], key="feature_set_lag")
+        scale = st.selectbox("Cross-sectional scale", ["Percentile rank", "Z-score", "Raw"],
+                             key="feature_set_scale")
+        winsor = st.checkbox("Clip each date at the 5th and 95th percentiles", key="feature_set_winsor")
+        neutral = st.checkbox("Subtract each issuer's sector mean", key="feature_set_sector")
         if configs:
-            draft = FeatureSet(tuple(configs))
+            draft = FeatureSet(tuple(configs), lag, scale, winsor, neutral)
             if st.button("Save feature-set design"):
                 st.session_state["feature_set_saved"] = saved = draft
-            if st.button("Preview development-period rank correlations"):
+            if st.button("Preview development-period transformations"):
                 correlations = {}
+                distributions = []
                 for config in configs:
                     frame, values, _, _ = _study(panel, config, fingerprint)
                     dates = frame.loc[frame["split"].eq("Development"), "signal_date"]
-                    correlations[FACTORS[config.factor].name] = values.reindex(dates).rank(axis=1, pct=True).stack()
+                    name = FACTORS[config.factor].name
+                    transformed = draft.transform(values, sectors).reindex(dates)
+                    sample = values.reindex(dates)
+                    for label, matrix in (("Raw", sample), ("Transformed", transformed)):
+                        finite = matrix.stack()
+                        distributions.append({"Factor": name, "Stage": label,
+                                              "Missing": _percent(1 - len(finite) / matrix.size),
+                                              "Median": _number(finite.median()),
+                                              "5th percentile": _number(finite.quantile(.05)),
+                                              "95th percentile": _number(finite.quantile(.95))})
+                    correlations[name] = transformed.rank(axis=1, pct=True).stack()
+                st.markdown("**Raw and transformed score distributions**")
+                st.dataframe(pd.DataFrame(distributions), hide_index=True)
+                st.markdown("**Transformed rank correlation**")
                 st.dataframe(pd.DataFrame(correlations).corr().round(2))
             if saved != draft:
                 st.caption("Draft differs from the saved design.")
@@ -262,23 +285,22 @@ def _compare(panel, fingerprint, operations_url):
 def _release_panel():
     from showcase.synthetic import generate
 
-    _, prices, filings = generate()
+    instruments, prices, filings = generate()
     panel = from_release(prices, filings)
-    return panel, data_digest(panel)
+    return panel, data_digest(panel), instruments.set_index("instrument_id")["sector"]
 
 
 def render():
     st.title("Equity factor research")
     page = st.radio("Research workflow", ROUTES, horizontal=True, key="research_page")
+    panel, fingerprint, sectors = _release_panel()
     if page == "Start here":
         st.header("Do these signals rank next week’s returns?")
         st.write("Compare ten technical and fundamental factors on fictional equities. "
                  "Follow one signal from its inputs to a scored portfolio and its original Python.")
-        panel, _ = _release_panel()
         st.write(f"**{panel.symbol.nunique()} fictional issuers** · **{panel.date.nunique():,} sessions** · **{len(FACTORS)} factors**")
         st.button("Review data & assumptions", on_click=_go, args=("Data & assumptions",))
         return
-    panel, fingerprint = _release_panel()
     if page == "Data & assumptions":
         st.header("Data & assumptions")
         st.write(f"{panel['symbol'].nunique()} fictional issuers · {panel['date'].nunique()} sessions · "
@@ -305,7 +327,7 @@ def render():
         st.button("Open factor library", on_click=_go, args=("Factor library",))
     elif page == "Factor library":
         _library(panel, fingerprint)
-        _feature_builder(panel, fingerprint)
+        _feature_builder(panel, fingerprint, sectors)
         st.button("Compare all ten factors", on_click=_go, args=("Compare & conclude",))
     else:
         _compare(panel, fingerprint, "/operations")

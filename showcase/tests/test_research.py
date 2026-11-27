@@ -97,3 +97,19 @@ class ResearchTests(unittest.TestCase):
         assert_frame_equal(a[0], b[0])
         self.assertEqual(a[3], b[3])
         self.assertNotEqual(a[3]["run_id"], run(self.panel, Config("ker", 40, 10))[3]["run_id"])
+
+    def test_builder_transforms_are_point_in_time_and_versioned(self):
+        sample = scores(self.panel, baseline("ker")).dropna()
+        instruments, _, _ = generate()
+        sectors = instruments.set_index("instrument_id")["sector"]
+        design = FeatureSet((baseline("ker"),), lag=1, scale="Raw", winsor=True, sector_neutral=True)
+        original = design.transform(sample, sectors)
+        self.assertTrue(original.iloc[0].isna().all())
+        altered = sample.copy()
+        altered.iloc[-1] += 50
+        assert_frame_equal(original, design.transform(altered, sectors))
+        self.assertTrue(np.allclose(original.iloc[1:].T.groupby(sectors).mean(), 0, atol=1e-12))
+        fp = data_digest(self.panel)
+        self.assertEqual(FeatureSet.reopen(design.export(fp).encode(), fp), design)
+        self.assertNotEqual(json.loads(design.export(fp))["feature_set_id"],
+                            json.loads(FeatureSet(design.configs).export(fp))["feature_set_id"])
