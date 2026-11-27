@@ -39,14 +39,28 @@ def _curve(history, days):
         "Session": [row.date for row in history],
         "Portfolio": [100 * row.nav / opening for row in history],
         "Equal-weight benchmark": [100 * day.benchmark for day in days[:len(history)]],
-    }).melt("Session", var_name="Series", value_name="Indexed value")
+    })
+    data["Session"] = pd.to_datetime(data["Session"])
     data["Disclosure"] = DISCLOSURE
-    chart = alt.Chart(data).mark_line(strokeWidth=2).encode(
+    lines = data.melt(["Session", "Disclosure"], var_name="Series", value_name="Indexed value")
+    series = alt.Chart(lines).mark_line(strokeWidth=2).encode(
         x=alt.X("Session:T", title=None),
         y=alt.Y("Indexed value:Q", scale=alt.Scale(zero=False)),
         color=alt.Color("Series:N", legend=alt.Legend(orient="bottom", title=None)),
-        tooltip=["Session:T", "Series:N", alt.Tooltip("Indexed value:Q", format=".2f")],
-    ).properties(height=190, title=DISCLOSURE)
+    )
+    # A full-height target for each session makes both values reachable anywhere in the plot.
+    midpoint = data["Session"] + (data["Session"].shift(-1) - data["Session"]) / 2
+    data["Start"] = midpoint.shift(1).fillna(data["Session"])
+    data["End"] = midpoint.fillna(data["Session"])
+    targets = alt.Chart(data).mark_rect(fillOpacity=0, strokeOpacity=0, color="transparent").encode(
+        x="Start:T", x2="End:T",
+        tooltip=[
+            alt.Tooltip("Session:T", format="%d %b %Y"),
+            alt.Tooltip("Portfolio:Q", format=".2f"),
+            alt.Tooltip("Equal-weight benchmark:Q", format=".2f"),
+        ],
+    )
+    chart = (series + targets).properties(height=190, title=DISCLOSURE)
     st.altair_chart(chart, width="stretch", theme=None)
     st.caption("Indexed to 100 at replay opening. Benchmark equally weights all 48 fictional issuers, "
                "rebalances daily and excludes costs. The portfolio includes idle cash and ledger fees.")
