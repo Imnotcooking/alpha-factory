@@ -4,6 +4,8 @@ from dataclasses import asdict, dataclass
 import hashlib
 import json
 
+from showcase.synthetic import DISCLOSURE
+
 from .study import Config, PROJECT
 
 
@@ -19,7 +21,8 @@ class FeatureSet:
 
     def export(self, dataset):
         body = {"schema": "alpha-factory.simulated-feature-set.v1", "status": "SIMULATED",
-                "project": PROJECT, "data_sha256": dataset, "configs": [asdict(c) for c in self.configs]}
+                "disclosure": DISCLOSURE, "project": PROJECT, "data_sha256": dataset,
+                "configs": [asdict(c) for c in self.configs]}
         body["feature_set_id"] = hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()
         return json.dumps(body, indent=2)
 

@@ -9,10 +9,12 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from showcase.synthetic import DISCLOSURE, PROJECT_ID, SEED, VERSION
+
 from .factors import FACTORS
 
 
-PROJECT = "SIM-PROJECT-EQUITY-01"
+PROJECT = PROJECT_ID
 SCHEMA = "alpha-factory.simulated-factor-config.v1"
 HOLD = 5
 COSTS = (0, 10, 25)
@@ -39,7 +41,7 @@ def baseline(factor_id):
 
 
 def export_config(config, data_sha):
-    return json.dumps({"schema": SCHEMA, "status": "SIMULATED", "project": PROJECT,
+    return json.dumps({"schema": SCHEMA, "status": "SIMULATED", "disclosure": DISCLOSURE, "project": PROJECT,
                        "data_sha256": data_sha, "config": asdict(config)}, indent=2)
 
 
@@ -53,7 +55,8 @@ def import_config(raw, data_sha):
     if len(raw) > 4096:
         raise ValueError("Configuration file exceeds 4 KB.")
     payload = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_fields)
-    expected = {"schema": SCHEMA, "status": "SIMULATED", "project": PROJECT, "data_sha256": data_sha}
+    expected = {"schema": SCHEMA, "status": "SIMULATED", "disclosure": DISCLOSURE,
+                "project": PROJECT, "data_sha256": data_sha}
     if not isinstance(payload, dict) or set(payload) != {*expected, "config"}:
         raise ValueError("Unexpected configuration format.")
     if any(payload[key] != value for key, value in expected.items()):
@@ -160,7 +163,8 @@ def run(panel, config, dataset_sha=None):
     registry_sha = hashlib.sha256(Path(inspect.getfile(FACTORS[config.factor].compute)).read_bytes()).hexdigest()
     data_sha = dataset_sha or data_digest(panel)
     lineage = {"schema": "alpha-factory.simulated-factor-run.v1", "status": "SIMULATED",
-               "project": PROJECT, "config": asdict(config), "factor_version": 1,
+               "disclosure": DISCLOSURE, "project": PROJECT, "dataset_version": VERSION,
+               "seed": SEED, "config": asdict(config), "factor_version": 1,
                "source_sha256": source_sha, "registry_sha256": registry_sha,
                "evidence_id": f"SIM-EVIDENCE-{config.factor}-V1" if config == baseline(config.factor) else None,
                "evaluator_sha256": evaluator_sha, "data_sha256": data_sha,

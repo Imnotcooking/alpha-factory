@@ -1,0 +1,299 @@
+{
+  "dataset_version": "sim-equity-v1",
+  "disclosure": "Simulated data \u00b7 Educational demonstration",
+  "periods_sha256": "df5be96f2393e35f78974efe3737853d6a67d8ef1984d0bd52f4f623474f8a9a",
+  "project_id": "SIM-PROJECT-EQUITY-01",
+  "runs": [
+    {
+      "lineage": {
+        "config": {
+          "cost_bps": 10,
+          "factor": "momentum_12_1",
+          "window": 252
+        },
+        "data_sha256": "ef760080958568335c9e3d1f7983d47c4e9fec795885e2490c5f7d828291598b",
+        "dataset_version": "sim-equity-v1",
+        "disclosure": "Simulated data \u00b7 Educational demonstration",
+        "evaluator_sha256": "6dec6b26fd35e09aab7df0e99fa32959bdfc0d52b35f53c2658556d4ad2f488f",
+        "evidence_id": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor_version": 1,
+        "hold_sessions": 5,
+        "numpy": "2.2.6",
+        "pandas": "2.2.3",
+        "project": "SIM-PROJECT-EQUITY-01",
+        "registry_sha256": "0ac844dd06153fac19669bad816922d12f626ad7199a0f4235a543bd3e95779f",
+        "run_id": "4830dd4cb164d165411847312691f255f7662d1d913a5783b1cbcdc98457c42f",
+        "schema": "alpha-factory.simulated-factor-run.v1",
+        "seed": 20261127,
+        "source_sha256": "6af59e6f2a90208bb0641fcb8cf0bc6279154f1356f77e500d14a821853bb415",
+        "status": "SIMULATED"
+      },
+      "test_benchmark_return": -0.0613653785,
+      "test_mean_rank_ic": 0.0240457885,
+      "test_net_return": -0.0219021049,
+      "test_periods": 51
+    },
+    {
+      "lineage": {
+        "config": {
+          "cost_bps": 10,
+          "factor": "reversal_5d",
+          "window": 5
+        },
+        "data_sha256": "ef760080958568335c9e3d1f7983d47c4e9fec795885e2490c5f7d828291598b",
+        "dataset_version": "sim-equity-v1",
+        "disclosure": "Simulated data \u00b7 Educational demonstration",
+        "evaluator_sha256": "6dec6b26fd35e09aab7df0e99fa32959bdfc0d52b35f53c2658556d4ad2f488f",
+        "evidence_id": "SIM-EVIDENCE-reversal_5d-V1",
+        "factor_version": 1,
+        "hold_sessions": 5,
+        "numpy": "2.2.6",
+        "pandas": "2.2.3",
+        "project": "SIM-PROJECT-EQUITY-01",
+        "registry_sha256": "0ac844dd06153fac19669bad816922d12f626ad7199a0f4235a543bd3e95779f",
+        "run_id": "edde83b3e803d3a44153a571ff0eb1f18a71cacc0d8deac239603b4f46dc1b4a",
+        "schema": "alpha-factory.simulated-factor-run.v1",
+        "seed": 20261127,
+        "source_sha256": "3482fce9efefba00556487263e40a90196374d0d74b716c51b72bd4200eddabf",
+        "status": "SIMULATED"
+      },
+      "test_benchmark_return": -0.0613653785,
+      "test_mean_rank_ic": -0.0417209437,
+      "test_net_return": -0.2183805103,
+      "test_periods": 51
+    },
+    {
+      "lineage": {
+        "config": {
+          "cost_bps": 10,
+          "factor": "sma_trend",
+          "window": 50
+        },
+        "data_sha256": "ef760080958568335c9e3d1f7983d47c4e9fec795885e2490c5f7d828291598b",
+        "dataset_version": "sim-equity-v1",
+        "disclosure": "Simulated data \u00b7 Educational demonstration",
+        "evaluator_sha256": "6dec6b26fd35e09aab7df0e99fa32959bdfc0d52b35f53c2658556d4ad2f488f",
+        "evidence_id": "SIM-EVIDENCE-sma_trend-V1",
+        "factor_version": 1,
+        "hold_sessions": 5,
+        "numpy": "2.2.6",
+        "pandas": "2.2.3",
+        "project": "SIM-PROJECT-EQUITY-01",
+        "registry_sha256": "0ac844dd06153fac19669bad816922d12f626ad7199a0f4235a543bd3e95779f",
+        "run_id": "729c6911d38bc6fed83e250ed10d6dfae1514b4a524f66225f30e7c250eb3774",
+        "schema": "alpha-factory.simulated-factor-run.v1",
+        "seed": 20261127,
+        "source_sha256": "74e8e97997797f15972112604ad7aad9aef434c0922ae8979305cba3f72bc913",
+        "status": "SIMULATED"
+      },
+      "test_benchmark_return": -0.0613653785,
+      "test_mean_rank_ic": 0.0367998263,
+      "test_net_return": -0.0142913093,
+      "test_periods": 51
+    },
+    {
+      "lineage": {
+        "config": {
+          "cost_bps": 10,
+          "factor": "ker",
+          "window": 20
+        },
+        "data_sha256": "ef760080958568335c9e3d1f7983d47c4e9fec795885e2490c5f7d828291598b",
+        "dataset_version": "sim-equity-v1",
+        "disclosure": "Simulated data \u00b7 Educational demonstration",
+        "evaluator_sha256": "6dec6b26fd35e09aab7df0e99fa32959bdfc0d52b35f53c2658556d4ad2f488f",
+        "evidence_id": "SIM-EVIDENCE-ker-V1",
+        "factor_version": 1,
+        "hold_sessions": 5,
+        "numpy": "2.2.6",
+        "pandas": "2.2.3",
+        "project": "SIM-PROJECT-EQUITY-01",
+        "registry_sha256": "0ac844dd06153fac19669bad816922d12f626ad7199a0f4235a543bd3e95779f",
+        "run_id": "34e2aeff107cf15571e239b3782779adcfd511aa1827b9e93a2a2d6b1c3b86ba",
+        "schema": "alpha-factory.simulated-factor-run.v1",
+        "seed": 20261127,
+        "source_sha256": "51643adbe6873450499e6639d68cd3e13d46c6329c65e8431ba78d7ac7530f22",
+        "status": "SIMULATED"
+      },
+      "test_benchmark_return": -0.0613653785,
+      "test_mean_rank_ic": -0.0352119571,
+      "test_net_return": -0.23518381,
+      "test_periods": 51
+    },
+    {
+      "lineage": {
+        "config": {
+          "cost_bps": 10,
+          "factor": "low_volatility",
+          "window": 21
+        },
+        "data_sha256": "ef760080958568335c9e3d1f7983d47c4e9fec795885e2490c5f7d828291598b",
+        "dataset_version": "sim-equity-v1",
+        "disclosure": "Simulated data \u00b7 Educational demonstration",
+        "evaluator_sha256": "6dec6b26fd35e09aab7df0e99fa32959bdfc0d52b35f53c2658556d4ad2f488f",
+        "evidence_id": "SIM-EVIDENCE-low_volatility-V1",
+        "factor_version": 1,
+        "hold_sessions": 5,
+        "numpy": "2.2.6",
+        "pandas": "2.2.3",
+        "project": "SIM-PROJECT-EQUITY-01",
+        "registry_sha256": "0ac844dd06153fac19669bad816922d12f626ad7199a0f4235a543bd3e95779f",
+        "run_id": "c8dc06797401654e549b20e7a57c088eb7604a149b5dfb45475446de4cc80863",
+        "schema": "alpha-factory.simulated-factor-run.v1",
+        "seed": 20261127,
+        "source_sha256": "8b2da9d62446e8ad90d2ff4f8f2d146da44a2daa1da98e9349a043c434ed4f9d",
+        "status": "SIMULATED"
+      },
+      "test_benchmark_return": -0.0613653785,
+      "test_mean_rank_ic": -0.0385430768,
+      "test_net_return": -0.1222043501,
+      "test_periods": 51
+    },
+    {
+      "lineage": {
+        "config": {
+          "cost_bps": 10,
+          "factor": "liquidity",
+          "window": 20
+        },
+        "data_sha256": "ef760080958568335c9e3d1f7983d47c4e9fec795885e2490c5f7d828291598b",
+        "dataset_version": "sim-equity-v1",
+        "disclosure": "Simulated data \u00b7 Educational demonstration",
+        "evaluator_sha256": "6dec6b26fd35e09aab7df0e99fa32959bdfc0d52b35f53c2658556d4ad2f488f",
+        "evidence_id": "SIM-EVIDENCE-liquidity-V1",
+        "factor_version": 1,
+        "hold_sessions": 5,
+        "numpy": "2.2.6",
+        "pandas": "2.2.3",
+        "project": "SIM-PROJECT-EQUITY-01",
+        "registry_sha256": "0ac844dd06153fac19669bad816922d12f626ad7199a0f4235a543bd3e95779f",
+        "run_id": "fc6b5ff146d4d3bb4ca1d7989616b06c944726fba6426555e5cda181bb0a2d48",
+        "schema": "alpha-factory.simulated-factor-run.v1",
+        "seed": 20261127,
+        "source_sha256": "755b5f9e639f36f0e602a501ffca051c71dffe92fc633938b7a30dd43c06f810",
+        "status": "SIMULATED"
+      },
+      "test_benchmark_return": -0.0613653785,
+      "test_mean_rank_ic": 0.0268873507,
+      "test_net_return": -0.0092360443,
+      "test_periods": 51
+    },
+    {
+      "lineage": {
+        "config": {
+          "cost_bps": 10,
+          "factor": "earnings_yield",
+          "window": 0
+        },
+        "data_sha256": "ef760080958568335c9e3d1f7983d47c4e9fec795885e2490c5f7d828291598b",
+        "dataset_version": "sim-equity-v1",
+        "disclosure": "Simulated data \u00b7 Educational demonstration",
+        "evaluator_sha256": "6dec6b26fd35e09aab7df0e99fa32959bdfc0d52b35f53c2658556d4ad2f488f",
+        "evidence_id": "SIM-EVIDENCE-earnings_yield-V1",
+        "factor_version": 1,
+        "hold_sessions": 5,
+        "numpy": "2.2.6",
+        "pandas": "2.2.3",
+        "project": "SIM-PROJECT-EQUITY-01",
+        "registry_sha256": "0ac844dd06153fac19669bad816922d12f626ad7199a0f4235a543bd3e95779f",
+        "run_id": "d645ac28f3f19dff6ddea71c98e72f942e8413602f1d46815f724e65980b6c1c",
+        "schema": "alpha-factory.simulated-factor-run.v1",
+        "seed": 20261127,
+        "source_sha256": "a7c7a8085840e4299d5747a21c6499793f137604acc5c73622433afe57848ac2",
+        "status": "SIMULATED"
+      },
+      "test_benchmark_return": -0.0613653785,
+      "test_mean_rank_ic": 0.0048700331,
+      "test_net_return": -0.0481646017,
+      "test_periods": 51
+    },
+    {
+      "lineage": {
+        "config": {
+          "cost_bps": 10,
+          "factor": "book_to_price",
+          "window": 0
+        },
+        "data_sha256": "ef760080958568335c9e3d1f7983d47c4e9fec795885e2490c5f7d828291598b",
+        "dataset_version": "sim-equity-v1",
+        "disclosure": "Simulated data \u00b7 Educational demonstration",
+        "evaluator_sha256": "6dec6b26fd35e09aab7df0e99fa32959bdfc0d52b35f53c2658556d4ad2f488f",
+        "evidence_id": "SIM-EVIDENCE-book_to_price-V1",
+        "factor_version": 1,
+        "hold_sessions": 5,
+        "numpy": "2.2.6",
+        "pandas": "2.2.3",
+        "project": "SIM-PROJECT-EQUITY-01",
+        "registry_sha256": "0ac844dd06153fac19669bad816922d12f626ad7199a0f4235a543bd3e95779f",
+        "run_id": "c6bea51a5d35f98c34f9edf89bb1c8875f3c0b8147ed096d79e8ca7fa6b0cedd",
+        "schema": "alpha-factory.simulated-factor-run.v1",
+        "seed": 20261127,
+        "source_sha256": "2d7a4425601776ad350d5058bab45f5e089ec133ca9f6cbe7d8e17611d02d00d",
+        "status": "SIMULATED"
+      },
+      "test_benchmark_return": -0.0613653785,
+      "test_mean_rank_ic": -0.0097868935,
+      "test_net_return": -0.0922247268,
+      "test_periods": 51
+    },
+    {
+      "lineage": {
+        "config": {
+          "cost_bps": 10,
+          "factor": "profitability",
+          "window": 0
+        },
+        "data_sha256": "ef760080958568335c9e3d1f7983d47c4e9fec795885e2490c5f7d828291598b",
+        "dataset_version": "sim-equity-v1",
+        "disclosure": "Simulated data \u00b7 Educational demonstration",
+        "evaluator_sha256": "6dec6b26fd35e09aab7df0e99fa32959bdfc0d52b35f53c2658556d4ad2f488f",
+        "evidence_id": "SIM-EVIDENCE-profitability-V1",
+        "factor_version": 1,
+        "hold_sessions": 5,
+        "numpy": "2.2.6",
+        "pandas": "2.2.3",
+        "project": "SIM-PROJECT-EQUITY-01",
+        "registry_sha256": "0ac844dd06153fac19669bad816922d12f626ad7199a0f4235a543bd3e95779f",
+        "run_id": "29a26b79cfb8f039f731d2da00a56ca12b084a3ac394a2f4c10411db139b983f",
+        "schema": "alpha-factory.simulated-factor-run.v1",
+        "seed": 20261127,
+        "source_sha256": "cec04b450edcd01d8e364c14f9599dd83e3127f2acd032f71dcf4f0b1e5cffa1",
+        "status": "SIMULATED"
+      },
+      "test_benchmark_return": -0.0613653785,
+      "test_mean_rank_ic": 0.0042059377,
+      "test_net_return": -0.0511462742,
+      "test_periods": 51
+    },
+    {
+      "lineage": {
+        "config": {
+          "cost_bps": 10,
+          "factor": "sales_growth",
+          "window": 0
+        },
+        "data_sha256": "ef760080958568335c9e3d1f7983d47c4e9fec795885e2490c5f7d828291598b",
+        "dataset_version": "sim-equity-v1",
+        "disclosure": "Simulated data \u00b7 Educational demonstration",
+        "evaluator_sha256": "6dec6b26fd35e09aab7df0e99fa32959bdfc0d52b35f53c2658556d4ad2f488f",
+        "evidence_id": "SIM-EVIDENCE-sales_growth-V1",
+        "factor_version": 1,
+        "hold_sessions": 5,
+        "numpy": "2.2.6",
+        "pandas": "2.2.3",
+        "project": "SIM-PROJECT-EQUITY-01",
+        "registry_sha256": "0ac844dd06153fac19669bad816922d12f626ad7199a0f4235a543bd3e95779f",
+        "run_id": "49ff2a5ad1a83dd397a618a6497fe16b24a0d8d979c5ca33f3119262e0f1adc8",
+        "schema": "alpha-factory.simulated-factor-run.v1",
+        "seed": 20261127,
+        "source_sha256": "9fc32438b2cc083750256334e22d89d58920ff166c4ab9700ee92cbf53b6084b",
+        "status": "SIMULATED"
+      },
+      "test_benchmark_return": -0.0613653785,
+      "test_mean_rank_ic": 0.0259869905,
+      "test_net_return": -0.0410359776,
+      "test_periods": 51
+    }
+  ],
+  "seed": 20261127
+}

@@ -19,12 +19,15 @@ The showcase reads no account stores or credentials. It uses its own modules und
 
 ```sh
 python -m showcase.export_fixtures /tmp/alpha-factory-fixtures
+python -m showcase.export_baselines /tmp/alpha-factory-fixtures
 diff -r showcase/fixtures /tmp/alpha-factory-fixtures
 python -m pip install pytest==8.3.5
 python -m pytest -q showcase/tests
 ```
 
 The manifest records the seed, version, synthetic project and account IDs, and SHA-256 of each input export. The input schema and timing conventions are in [CONTRACT.md](CONTRACT.md). The generator models common market and sector moves, issuer-specific shocks and weak one-session reversal. These are simulation assumptions, and any measured performance describes this generated market.
+
+The baseline lineage file identifies the inputs and exact factor and evaluator source for each run. Its matching CSV records every evaluation period and rounds floats to twelve decimal places. The factor library can export each complete run with its original factor Python.
 
 ```mermaid
 flowchart LR

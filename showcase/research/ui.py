@@ -8,6 +8,8 @@ import zipfile
 import pandas as pd
 import streamlit as st
 
+from showcase.synthetic import DISCLOSURE
+
 from .factors import FACTORS
 from .feature_set import FeatureSet
 from .study import (
@@ -53,7 +55,8 @@ def _archive(frame, source, lineage):
     output = io.BytesIO()
     with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
         archive.writestr("SIMULATED-run.json", json.dumps(lineage, indent=2))
-        archive.writestr("SIMULATED-periods.csv", frame.assign(status="SIMULATED").to_csv(index=False))
+        periods = frame.assign(status="SIMULATED", disclosure=DISCLOSURE)
+        archive.writestr("SIMULATED-periods.csv", periods.to_csv(index=False))
         archive.writestr("SIMULATED-factor.py", source)
     return output.getvalue()
 
