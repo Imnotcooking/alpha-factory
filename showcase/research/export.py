@@ -6,6 +6,8 @@ from pathlib import Path
 import sys
 import zipfile
 
+from showcase.synthetic import DISCLOSURE
+
 from . import study
 from .factors import FACTORS
 from .panel import from_release
@@ -16,7 +18,7 @@ def run_archive(frame, source, lineage):
     with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
         members = {
             "SIMULATED-run.json": json.dumps(lineage, indent=2),
-            "SIMULATED-periods.csv": frame.assign(status="SIMULATED").to_csv(index=False),
+            "SIMULATED-periods.csv": frame.assign(status="SIMULATED", disclosure=DISCLOSURE).to_csv(index=False),
             "SIMULATED-factor.py": source,
             "SIMULATED-evaluator.py": Path(study.__file__).read_text(),
         }

@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+from urllib.parse import urlencode
 
 import pandas as pd
 import streamlit as st
@@ -29,10 +30,37 @@ DATA_DESCRIPTION = (
 
 
 ROUTES = ("Start here", "Data & assumptions", "Factor library", "Compare & conclude")
+GUIDED_FACTOR = "momentum_12_1"
+GUIDED_INSTRUMENT = "SIM-EQ-001"
 
 
 def _go(page):
     st.session_state["research_page"] = page
+
+
+def _operations_link(factor_id, instrument, evidence_id):
+    params = urlencode({"factor": factor_id, "instrument": instrument, "evidence": evidence_id})
+    return f"/operations?{params}"
+
+
+def _select_linked_evidence():
+    factor = st.query_params.get("factor")
+    instrument = st.query_params.get("instrument")
+    evidence = st.query_params.get("evidence")
+    request = (factor, instrument, evidence)
+    if not any(request) or st.session_state.get("research_last_evidence_link") == request:
+        return
+    st.session_state["research_last_evidence_link"] = request
+    _, _, sectors = _release_panel()
+    if factor not in FACTORS or evidence != f"SIM-EVIDENCE-{factor}-V1" or instrument not in sectors.index:
+        st.warning("This link does not identify an available factor evidence record.")
+        return
+    st.session_state.update(
+        research_page="Factor library",
+        research_factor=factor,
+        research_evidence_instrument=instrument,
+        research_next_run=baseline(factor),
+    )
 
 
 @st.cache_data(show_spinner=False)
@@ -94,7 +122,10 @@ def render_reader(frame, values, source, lineage):
             bins = pd.cut(observations, bins=15).value_counts(sort=False)
             bins.index = [f"{item.mid:.4g}" for item in bins.index]
             st.bar_chart(bins.rename("Observations"), sort=False)
-            issuer = st.selectbox("Issuer score history", list(selected.columns))
+            issuers = list(selected.columns)
+            linked_issuer = st.session_state.get("research_evidence_instrument")
+            issuer = st.selectbox("Issuer score history", issuers,
+                                  index=issuers.index(linked_issuer) if linked_issuer in issuers else 0)
             st.line_chart(selected[issuer].rename("Factor score"))
     with st.expander("Portfolio equity, drawdown & trading costs", expanded=True):
         st.caption("Equal-weight Q1 versus an equal-weight all-issuer benchmark. Both start at 1. "
@@ -129,7 +160,7 @@ def _library(panel, fingerprint):
     if not choices:
         st.info("No matching factors. Clear the search or choose another group.")
         return
-    factor_id = st.selectbox("Factor", choices, format_func=lambda key: FACTORS[key].name)
+    factor_id = st.selectbox("Factor", choices, format_func=lambda key: FACTORS[key].name, key="research_factor")
     factor = FACTORS[factor_id]
     st.write(factor.interpretation)
     st.markdown(f"**Computation** · {factor.formula}")
@@ -149,6 +180,11 @@ def _library(panel, fingerprint):
     render_reader(frame, values, source, lineage)
     st.download_button("Download run and original Python", run_archive(frame, source, lineage),
                        file_name=f"SIMULATED-{factor_id}-{lineage['run_id'][:12]}.zip")
+    if lineage["evidence_id"]:
+        instrument = st.session_state.get("research_evidence_instrument", GUIDED_INSTRUMENT)
+        st.caption(f"Evidence {lineage['evidence_id']} · Fictional instrument {instrument}")
+        st.link_button("Open this evidence in simulated Operations",
+                       _operations_link(factor_id, instrument, lineage["evidence_id"]))
     with st.expander("Edit or reopen a configuration"):
         st.caption("Edits are drafts. Run a bounded configuration to add a session evaluation. "
                    "Configuration files carry parameters only.")
@@ -292,6 +328,7 @@ def _release_panel():
 
 def render():
     st.title("Equity factor research")
+    _select_linked_evidence()
     page = st.radio("Research workflow", ROUTES, horizontal=True, key="research_page")
     panel, fingerprint, sectors = _release_panel()
     if page == "Start here":
@@ -330,4 +367,6 @@ def render():
         _feature_builder(panel, fingerprint, sectors)
         st.button("Compare all ten factors", on_click=_go, args=("Compare & conclude",))
     else:
-        _compare(panel, fingerprint, "/operations")
+        _compare(panel, fingerprint, _operations_link(
+            GUIDED_FACTOR, GUIDED_INSTRUMENT, f"SIM-EVIDENCE-{GUIDED_FACTOR}-V1",
+        ))

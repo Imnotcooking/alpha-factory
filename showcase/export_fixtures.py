@@ -33,4 +33,10 @@ def export(directory: Path) -> dict:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    export(parser.parse_args().directory)
+    parser.add_argument("--include-baselines", action="store_true", help="Also reproduce all factor evaluations.")
+    args = parser.parse_args()
+    export(args.directory)
+    if args.include_baselines:
+        from showcase.export_baselines import export as export_baselines
+
+        export_baselines(args.directory)

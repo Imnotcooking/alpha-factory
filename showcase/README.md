@@ -18,8 +18,7 @@ The showcase reads no account stores or credentials. It uses its own modules und
 ## Reproduce the market inputs
 
 ```sh
-python -m showcase.export_fixtures /tmp/alpha-factory-fixtures
-python -m showcase.export_baselines /tmp/alpha-factory-fixtures
+python -m showcase.export_fixtures /tmp/alpha-factory-fixtures --include-baselines
 diff -r showcase/fixtures /tmp/alpha-factory-fixtures
 python -m pip install pytest==8.3.5
 python -m pytest -q showcase/tests
