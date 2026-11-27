@@ -21,7 +21,7 @@ The showcase reads no account stores or credentials. It uses its own modules und
 python -m showcase.export_fixtures /tmp/alpha-factory-fixtures --include-baselines
 diff -r showcase/fixtures /tmp/alpha-factory-fixtures
 python -m pip install pytest==8.3.5
-python -m pytest -q showcase/tests
+python -m pytest -q showcase
 ```
 
 The manifest records the seed, version, synthetic project and account IDs, and SHA-256 of each input export. The input schema and timing conventions are in [CONTRACT.md](CONTRACT.md). The generator models common market and sector moves, issuer-specific shocks and weak one-session reversal. These are simulation assumptions, and any measured performance describes this generated market.
@@ -38,6 +38,14 @@ flowchart LR
     Research --> UI[Streamlit showcase]
     Operations --> UI
 ```
+
+## Three-minute reviewer walkthrough
+
+1. **30 seconds.** From the landing page, select **Explore Research**, then **Review data & assumptions**. Note the filing delays, next-close entry, and chronological evaluation splits.
+2. **80 seconds.** Open **Factor library**. Start with **12–1 momentum** and its prespecified baseline, then switch to another factor. Compare the test Rank IC, quintile returns and exact factor Python. **Compare all ten factors** shows the breadth of the results. **Follow 12–1 momentum evidence into Operations** opens the matching issuer and evidence record.
+3. **70 seconds.** In Operations, select **Plans**. The curated replay opens with 12 of 30 shares simulated-filled. Select **Advance one session** twice to see the trigger and then the fill of the remaining 18 shares. Open **Holdings & risk** to see the replay in the portfolio, or follow the plan’s evidence link back to the exact baseline. **Reset demo** restores the initial snapshot.
+
+The plan is an accounting and monitoring demonstration. Its replay window was chosen to illustrate a stage changing state. [Operations assumptions and accounting](operations/README.md)
 
 ## Public hosting
 

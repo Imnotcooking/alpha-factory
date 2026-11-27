@@ -15,6 +15,6 @@ jobs:
         with:
           python-version: "3.12"
       - run: python -m pip install -r showcase/requirements.txt pytest==8.3.5
-      - run: python -m pytest -q showcase/tests
+      - run: python -m pytest -q showcase
       - run: python -m showcase.export_fixtures "${RUNNER_TEMP}/fixtures" --include-baselines
       - run: diff -r showcase/fixtures "${RUNNER_TEMP}/fixtures"
