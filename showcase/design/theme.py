@@ -32,6 +32,7 @@ CSS = """
 }
 [data-testid="stAppViewContainer"] { color: var(--af-ink); background: var(--af-bg); }
 [data-testid="stHeader"] { background: var(--af-bg); }
+[data-testid="stAppDeployButton"] { display: none; }
 [data-testid="stMainBlockContainer"] {
   max-width: 78rem;
   padding: 3.4rem clamp(1rem, 3.2vw, 2.5rem) 2rem;
@@ -45,7 +46,7 @@ CSS = """
 [data-testid="stMainBlockContainer"] h1 { font-size: clamp(1.95rem, 4vw, 3rem); }
 [data-testid="stMainBlockContainer"] h2 { font-size: clamp(1.45rem, 2.6vw, 1.85rem); }
 [data-testid="stMainBlockContainer"] h3 { font-size: 1.18rem; }
-[data-testid="stMainBlockContainer"] :is([data-testid="stCaptionContainer"], small) {
+[data-testid="stMainBlockContainer"] :is([data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p, small) {
   color: var(--af-muted);
 }
 [data-testid="stMainBlockContainer"] a { color: var(--af-accent); }
@@ -91,10 +92,11 @@ CSS = """
 .af-shell nav a:hover, .af-actions a:hover { background: var(--af-surface); }
 .af-actions a.af-primary, .af-actions a.af-primary:hover { color: var(--af-white); background: var(--af-accent); }
 .af-disclosure { margin: .4rem 0 0; color: var(--af-muted); font-size: .875rem; }
-.af-stats {
+[data-testid="stMainBlockContainer"] .af-stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 0;
+  padding: 0;
   gap: .5rem;
 }
 .af-stats div {
@@ -104,7 +106,7 @@ CSS = """
   background: var(--af-surface);
 }
 .af-stats dt { color: var(--af-muted); font-size: .875rem; }
-.af-stats dd { margin: 0; color: var(--af-ink); font-size: clamp(1rem, 2.5vw, 1.35rem); font-weight: 700; }
+[data-testid="stMainBlockContainer"] .af-stats dd { margin: 0; color: var(--af-ink); font-size: clamp(1rem, 2.5vw, 1.35rem); font-weight: 700; }
 @media (max-width: 640px) {
   [data-testid="stMainBlockContainer"] { padding-top: 3rem; }
   [data-testid="stMainBlockContainer"] [data-testid="stHorizontalBlock"] { flex-wrap: wrap; }
