@@ -1,6 +1,7 @@
 """Public entry and timed walkthrough for an admissions reviewer."""
 
 from html import escape
+from urllib.parse import urlencode
 
 import streamlit as st
 
@@ -12,6 +13,11 @@ def render(instruments, prices, fundamentals, routes=None):
     routes = ROUTES if routes is None else routes
     research_url = escape(routes["research"], quote=True)
     operations_url = escape(routes["operations"], quote=True)
+    guided = urlencode(
+        {"factor": "momentum_12_1", "instrument": "SIM-EQ-001", "evidence": "SIM-EVIDENCE-momentum_12_1-V1"}
+    )
+    guided_research = f"{routes['research']}?{guided}"
+    guided_operations = f"{routes['operations']}?{guided}"
 
     st.title("From factor research to portfolio decisions")
     st.write(
@@ -45,11 +51,11 @@ def render(instruments, prices, fundamentals, routes=None):
         st.markdown(
             f"1. **Research question and inputs · 30 seconds.** Open [Research]({research_url}). "
             "Check the universe and timing assumptions, including when quarterly statements become available.\n"
-            "2. **Factor, code and result · 80 seconds.** Select medium-term momentum. "
-            "Read its definition beside the Python, then switch factors and compare observed results. "
-            "Check the run and source identifier together with the chart.\n"
-            f"3. **Decision and monitoring · 70 seconds.** Open [Operations]({operations_url}). "
-            "Trace the momentum evidence into the simulated plan, then review the portfolio and what would trigger a review."
+            f"2. **Factor, code and result · 80 seconds.** Open [12–1 momentum]({guided_research}). "
+            "Read its definition and Python beside the results, then switch factors and compare what changes. "
+            "Use Full run lineage to check the source identity.\n"
+            f"3. **Decision and monitoring · 70 seconds.** Open the [linked Operations evidence]({guided_operations}). "
+            "Review the two price levels in Plans, then advance one session and see what changes."
         )
     st.caption(
         "Issuers, market data and portfolio activity are fictional. "
