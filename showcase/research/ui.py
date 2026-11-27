@@ -161,6 +161,12 @@ def _library(panel, fingerprint, instrument):
     render_reader(frame, values, source, lineage, instrument)
     st.download_button("Download run and original Python", run_archive(frame, source, lineage),
                        file_name=f"SIMULATED-{factor_id}-{lineage['run_id'][:12]}.zip")
+    if lineage["evidence_id"]:
+        instrument = instrument or "SIM-EQ-001"
+        evidence = lineage["evidence_id"]
+        query = urlencode({"factor": factor_id, "instrument": instrument, "evidence": evidence})
+        st.caption(f"Evidence {evidence} · Fictional instrument {instrument}")
+        st.link_button("Open this evidence in simulated Operations", f"/operations?{query}")
     with st.expander("Edit or reopen a configuration"):
         st.caption("Edits are drafts. Run a bounded configuration to add a session evaluation. "
                    "Configuration files carry parameters only.")
