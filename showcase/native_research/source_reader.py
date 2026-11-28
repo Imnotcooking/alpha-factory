@@ -33,8 +33,9 @@ def render(source, lineage):
         description = "Applies the chronological windows, rebalances the portfolio, and records costs and returns."
     st.caption("Verified source used for this run")
     st.write(description)
-    st.code(focused if scope == "Focused lines" else full, language="python", line_numbers=True,
-            wrap_lines=False, height=350)
+    show_focused = scope == "Focused lines"
+    st.code(focused if show_focused else full, language="python", line_numbers=True,
+            wrap_lines=False, height="content" if show_focused else 350)
     st.caption("Read-only source text. Use Copy to inspect it elsewhere.")
     with st.expander("Run details · identity & source proof"):
         st.json(lineage)
