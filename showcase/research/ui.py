@@ -64,7 +64,7 @@ def _default_source_panel(source, lineage):
         st.json(lineage)
 
 
-def render_reader(frame, values, source, lineage, instrument=None, *, source_panel=None):
+def render_reader(frame, values, source, lineage, instrument=None, *, source_panel=None, expand_portfolio=True):
     """Render an already resolved run. A private adapter can supply verified source or None."""
     results, logic = st.columns([1, 1.13], gap="large") if source_panel else st.columns([3, 2], gap="medium")
     with results:
@@ -107,7 +107,7 @@ def render_reader(frame, values, source, lineage, instrument=None, *, source_pan
             issuer = st.selectbox("Issuer score history", issuers,
                                   index=issuers.index(instrument) if instrument in issuers else 0)
             st.line_chart(selected[issuer].rename("Factor score"))
-    with st.expander("Portfolio equity, drawdown & trading costs", expanded=True):
+    with st.expander("Portfolio equity, drawdown & trading costs", expanded=expand_portfolio):
         st.caption("Equal-weight Q1 versus an equal-weight all-issuer benchmark. Both start at 1. "
                    "Costs apply to gross dollars traded, including initial entry. No exit fee is assumed at the boundary.")
         equity = (1 + sample[["net", "benchmark"]]).cumprod().rename(
