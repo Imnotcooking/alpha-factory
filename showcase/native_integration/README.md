@@ -20,7 +20,7 @@ NEXT_PUBLIC_ADMISSIONS_RESEARCH_URL=https://alpha-factory-showcase.streamlit.app
 showcase/native_integration/build_operations.sh /tmp/alpha-factory-operations-export
 ```
 
-The exports and apps use the [synthetic evidence contract](CONTRACT.md). Verify the Operations hostname and path before linking the apps. The hosted Research build can use the verified public Operations URL as a checked-in default. Keep the existing Streamlit entry point path and Python 3.12 configuration when moving it to the native Research workflow. This requires no app secrets.
+The exports and apps use the [synthetic evidence contract](CONTRACT.md). Verify the Operations hostname and path before linking the apps. The hosted Research build can use the verified public Operations URL as a checked-in default. Keep the existing Streamlit entry point path and Python 3.12 configuration when moving it to the native Research workflow. This requires no app secrets. Preserve previously shared `/research` and `/operations` links during cutover, including valid evidence query fields.
 
 Verify the generated replay independently of the browser:
 
