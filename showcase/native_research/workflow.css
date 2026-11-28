@@ -23,7 +23,7 @@
 [data-testid="stAppViewContainer"],[data-testid="stMain"],[data-testid="stHeader"]{background:var(--canvas);color:var(--ink)}
 [data-testid="stSidebar"]{background:var(--nav);border-right:1px solid #bfcee3}
 [data-testid="stAppViewContainer"] :is(p,label,button,input,textarea,h1,h2,h3,h4,summary){font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
-[data-testid="stMainBlockContainer"]{max-width:1150px;padding-top:2.75rem}
+[data-testid="stMainBlockContainer"]{max-width:1150px;padding-top:3.8rem}
 [data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"]{gap:.78rem}
 [data-testid="stMain"] h1{font-weight:620;color:var(--ink);letter-spacing:-.043em;font-size:clamp(1.8rem,4vw,2.65rem)}
 [data-testid="stMain"] h2,[data-testid="stMain"] h3{font-weight:630;color:var(--ink);letter-spacing:-.025em}

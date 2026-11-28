@@ -23,8 +23,6 @@ PRIMARY = (
 WORKFLOW_NEXT = {
     "Projects": ("Data", "Review study data", "查看研究数据"),
     "Data": ("Lab", "Open the factor library", "打开因子库"),
-    "Lab": ("Results", "Review saved results", "查看已保存结果"),
-    "Results": ("Papers", "Read the research note", "阅读研究笔记"),
     "Papers": ("Forward", "Review the forward study", "查看前向研究"),
 }
 
