@@ -11,12 +11,13 @@ node_bin=${ALPHA_FACTORY_NODE:-node}
 base_path=${ADMISSIONS_OPERATIONS_BASE_PATH:-}
 source_ref=${ADMISSIONS_SOURCE_REF:-HEAD}
 operations=showcase/native_operations
-source_deps="$repo/$operations/node_modules"
+source_deps=${ADMISSIONS_NODE_MODULES:-"$repo/$operations/node_modules"}
 research_url=${NEXT_PUBLIC_ADMISSIONS_RESEARCH_URL:-}
 if ! test -f "$source_deps/next/dist/bin/next"; then
     printf '%s\n' 'Install the pinned Operations dependencies before exporting.' >&2
     exit 1
 fi
+source_deps=$(CDPATH= cd "$source_deps" && pwd)
 
 mkdir -p "$1"
 build_root=$(CDPATH= cd "$1" && pwd)
