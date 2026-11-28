@@ -15,7 +15,8 @@ from showcase.research.study import COSTS, Config, baseline, export_config, impo
 from showcase.research.ui import (
     DATA_DESCRIPTION, _compare, _feature_builder, _release_panel, _study, render_reader,
 )
-from showcase.synthetic import DISCLOSURE, PROJECT_ID, SEED, VERSION
+from showcase.operations.fixtures import GUIDED_SYMBOL, evidence_id
+from showcase.synthetic import DISCLOSURE, PROJECT_ID, SEED, VERSION, generate
 from .source_reader import render as render_source
 from .learner import findings, interpretation, reopen_interpretation, replay_prefix, test_period
 
@@ -26,8 +27,8 @@ DEFAULT_FACTOR = "momentum_12_1"
 OPERATIONS_EVIDENCE = {
     "project": PROJECT_ID,
     "factor": DEFAULT_FACTOR,
-    "instrument": "SIM-EQ-001",
-    "evidence": f"SIM-EVIDENCE-{DEFAULT_FACTOR}-V1",
+    "instrument": GUIDED_SYMBOL,
+    "evidence": evidence_id(DEFAULT_FACTOR),
 }
 HANDOFF_KEYS = ("factor", "instrument", "evidence")
 
@@ -59,16 +60,25 @@ def evidence_context():
     query = st.query_params
     if not any(query.get_all(key) for key in HANDOFF_KEYS):
         return None
-    return (
-        all(query.get_all(key) == [value] for key, value in OPERATIONS_EVIDENCE.items())
-        and query.get_all("record") in ([], [DEFAULT_FACTOR])
-        and not any(query.get_all(key) for key in ("run", "lookback", "cost_bps"))
-    )
+    project, factor, instrument, evidence = (query.get_all(key) for key in ("project", *HANDOFF_KEYS))
+    if (
+        project != [PROJECT_ID]
+        or len(factor) != 1
+        or factor[0] not in FACTORS
+        or len(instrument) != 1
+        or evidence != [evidence_id(factor[0])]
+        or query.get_all("record") not in ([], factor)
+        or any(query.get_all(key) for key in ("run", "lookback", "cost_bps"))
+    ):
+        return False
+    issuers, _, _ = generate()
+    return (factor[0], instrument[0]) if instrument[0] in set(issuers["symbol"]) else False
 
 
 def factor_context():
-    if evidence_context() is True:
-        return DEFAULT_FACTOR
+    handoff = evidence_context()
+    if handoff:
+        return handoff[0]
     values = st.query_params.get_all("record")
     return values[0] if len(values) == 1 and values[0] in FACTORS else DEFAULT_FACTOR
 
@@ -336,7 +346,8 @@ def results(ctx):
     st.title(text(ctx, "Results & Validation", "结果与验证"))
     panel, fingerprint, _ = _release_panel()
     ids = list(FACTORS)
-    if evidence_context() is False:
+    handoff = evidence_context()
+    if handoff is False:
         st.info("This Operations link does not match the published simulated baseline.")
     incoming = factor_context()
     factor_key = f"native-result-factor-{incoming}"
@@ -366,6 +377,8 @@ def results(ctx):
     chosen = st.selectbox("Saved evaluation", keys, index=keys.index(requested) if requested in runs else 0,
                           key=run_key, format_func=lambda key: _run_label(runs[key][3]), on_change=change_run)
     record, scores, source, lineage = runs[chosen]
+    if handoff:
+        st.caption(f"Linked Operations issuer · {handoff[1]}")
     st.write(_summary_text(findings(record)))
     st.caption("Rank IC measures how closely the factor ranking matches subsequent issuer returns. "
                "Portfolio returns also depend on position weights, turnover and costs.")
@@ -374,7 +387,8 @@ def results(ctx):
     mode = st.radio("Result view", ["Logic & results", "Saved rows", "Compare"], horizontal=True)
     if mode == "Logic & results":
         with st.container(key="r18_split"):
-            render_reader(record, scores, source, lineage, source_panel=render_source, expand_portfolio=False)
+            render_reader(record, scores, source, lineage, instrument=handoff[1] if handoff else None,
+                          source_panel=render_source, expand_portfolio=False)
         operations = os.environ.get("ADMISSIONS_OPERATIONS_URL")
         if operations and lineage.get("evidence_id") == f"SIM-EVIDENCE-{DEFAULT_FACTOR}-V1":
             query = urlencode(OPERATIONS_EVIDENCE)

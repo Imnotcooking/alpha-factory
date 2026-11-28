@@ -16,6 +16,7 @@ if ! test -f "$ops/node_modules/next/dist/bin/next"; then
 fi
 cd "$repo"
 "$python_bin" -m showcase.native_operations.export
+"$python_bin" -m showcase.native_operations.export_market
 
 ADMISSIONS_OPERATIONS_URL="$operations_url" "$python_bin" -m streamlit run \
     showcase/native_research_app.py --server.address 127.0.0.1 --server.port "$research_port" \

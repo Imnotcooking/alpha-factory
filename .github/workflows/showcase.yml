@@ -40,6 +40,8 @@ jobs:
       - run: python -m showcase.native_integration.verify_replay
       - run: npm ci --no-audit --no-fund
         working-directory: showcase/native_operations
+      - run: npm test
+        working-directory: showcase/native_operations
       - name: Build the native static export
         env:
           ADMISSIONS_OPERATIONS_BASE_PATH: /alpha-factory

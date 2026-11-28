@@ -18,7 +18,7 @@ function PlanPage() {
     (key) => query.getAll(key).length > 1,
   ) || (project !== null && project !== market.project)
     || (instrument !== null && !Object.hasOwn(instruments, instrument))
-    || (evidenceId !== null && !attached)
+    || (evidenceId !== null && (!attached || project === null || factorId === null || instrument === null))
     || (factor !== undefined && !Object.hasOwn(evidence, factor))
     || [factorId, record].some((requested) => requested !== null && requested !== factor);
   return <Operations section="plan" instrument={invalidHandoff ? undefined : instrument ?? undefined}

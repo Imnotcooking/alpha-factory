@@ -6,6 +6,7 @@ from pathlib import Path
 import tempfile
 
 from showcase.native_operations.export import export
+from showcase.native_operations.export_market import export as export_market
 from showcase.operations.fixtures import GUIDED_FACTOR, GUIDED_SYMBOL, evidence_id
 from showcase.synthetic import DISCLOSURE, PROJECT_ID, SEED, VERSION
 
@@ -19,6 +20,11 @@ def verify(path: Path) -> int:
         export(regenerated)
         if regenerated.read_bytes() != path.read_bytes():
             raise ValueError("The checked-in Operations replay differs from the seeded ledger export.")
+        market_path = path.with_name("synthetic-market.json")
+        regenerated_market = Path(directory) / market_path.name
+        export_market(regenerated_market)
+        if regenerated_market.read_bytes() != market_path.read_bytes():
+            raise ValueError("The checked-in Operations market differs from the seeded market export.")
 
     replay = json.loads(path.read_text(encoding="utf-8"))
     if replay["disclosure"] != DISCLOSURE:
