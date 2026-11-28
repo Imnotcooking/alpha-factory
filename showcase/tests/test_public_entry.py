@@ -10,7 +10,7 @@ def test_public_entry_starts_without_credentials():
     app = AppTest.from_file(str(entry)).run(timeout=30)
 
     assert not app.exception
-    assert app.title[0].value == "Research overview"
+    assert any("<h1>Research overview</h1>" in element.proto.body for element in app.get("html"))
     assert any(DISCLOSURE in element.value for element in app.caption)
 
 
