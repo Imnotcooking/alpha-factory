@@ -1,0 +1,74 @@
+"""The Research dashboard's native Streamlit navigation, backed by a fictional project."""
+
+from pathlib import Path
+
+import streamlit as st
+
+from showcase.synthetic import DISCLOSURE, PROJECT_ID, VERSION
+from . import pages as workflow
+
+
+PRIMARY = (
+    ("Overview", "Overview", "总览", workflow.overview),
+    ("Projects", "Projects & Questions", "项目与问题", workflow.projects),
+    ("Data", "Data & Assumptions", "数据与假设", workflow.data),
+    ("Lab", "Experiment Lab", "实验工具", workflow.lab),
+    ("Results", "Results & Validation", "结果与验证", workflow.results),
+    ("Forward", "Forward Studies", "前向研究", workflow.forward),
+    ("Papers", "Papers & Dissertation", "论文与毕业研究", workflow.papers),
+)
+
+
+def _context_changed():
+    st.query_params["project"] = st.session_state["wf_context_project"]
+    st.query_params["lang"] = st.session_state["wf_context_language"]
+
+
+def main():
+    st.set_page_config(page_title="Research workflow", layout="wide", initial_sidebar_state="auto")
+    root = Path(__file__).parent
+    for css in ("global.css", "workflow.css", "logic.css"):
+        st.html(root / css)
+
+    project = st.query_params.get("project", PROJECT_ID)
+    if project not in ("all", PROJECT_ID):
+        project = PROJECT_ID
+    language = st.query_params.get("lang", "EN")
+    language = language if language in ("EN", "ZH") else "EN"
+    if st.session_state.get("wf_seen_url_context") != (project, language):
+        st.session_state.update(
+            wf_seen_url_context=(project, language),
+            wf_context_project=project,
+            wf_context_language=language,
+        )
+
+    ctx = {"project": project, "lang": language, "pages": {}}
+    for route, label, translated, render in PRIMARY:
+        def page(render=render):
+            render(ctx)
+
+        page.__name__ = f"workflow_{route.lower()}"
+        ctx["pages"][route] = st.Page(
+            page, title=label, url_path=route if route != "Overview" else "", default=route == "Overview",
+        )
+
+    current = st.navigation(list(ctx["pages"].values()), position="hidden")
+    with st.sidebar:
+        st.markdown("### " + workflow.text(ctx, "Research", "研究"))
+        st.caption(DISCLOSURE)
+        for route, label, translated, _ in PRIMARY:
+            workflow.link(ctx, route, workflow.text(ctx, label, translated))
+        st.divider()
+        st.selectbox(
+            workflow.text(ctx, "Project context", "项目范围"), ["all", PROJECT_ID],
+            format_func=lambda value: workflow.text(ctx, "All projects", "全部项目")
+            if value == "all" else workflow.PROJECT_TITLE,
+            key="wf_context_project", on_change=_context_changed,
+        )
+        st.selectbox("Language / 语言", ["EN", "ZH"],
+                     format_func={"EN": "English", "ZH": "中文"}.get,
+                     key="wf_context_language", on_change=_context_changed)
+        st.caption(f"{VERSION} · " + workflow.text(ctx, "Trading off", "交易关闭"))
+
+    st.caption(DISCLOSURE)
+    current.run()

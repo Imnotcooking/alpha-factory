@@ -1,0 +1,2735 @@
+{
+  "disclosure": "Simulated data \u00b7 Educational demonstration",
+  "history": [
+    {
+      "date": "2025-07-01",
+      "as_of": "2025-07-01T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 99996.0,
+      "cash": 23079.02,
+      "daily_pnl": null,
+      "position_count": 4
+    },
+    {
+      "date": "2025-07-02",
+      "as_of": "2025-07-02T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 99730.95,
+      "cash": 23079.02,
+      "daily_pnl": -265.05,
+      "position_count": 4
+    },
+    {
+      "date": "2025-07-03",
+      "as_of": "2025-07-03T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 100798.35,
+      "cash": 23079.02,
+      "daily_pnl": 1067.4,
+      "position_count": 4
+    },
+    {
+      "date": "2025-07-04",
+      "as_of": "2025-07-04T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 100622.85,
+      "cash": 23079.02,
+      "daily_pnl": -175.5,
+      "position_count": 4
+    },
+    {
+      "date": "2025-07-07",
+      "as_of": "2025-07-07T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 100289.97,
+      "cash": 23079.02,
+      "daily_pnl": -332.88,
+      "position_count": 4
+    },
+    {
+      "date": "2025-07-08",
+      "as_of": "2025-07-08T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 102582.95,
+      "cash": 23079.02,
+      "daily_pnl": 2292.98,
+      "position_count": 4
+    },
+    {
+      "date": "2025-07-09",
+      "as_of": "2025-07-09T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 102780.52,
+      "cash": 23079.02,
+      "daily_pnl": 197.57,
+      "position_count": 4
+    },
+    {
+      "date": "2025-07-10",
+      "as_of": "2025-07-10T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 100933.35,
+      "cash": 23079.02,
+      "daily_pnl": -1847.17,
+      "position_count": 4
+    },
+    {
+      "date": "2025-07-11",
+      "as_of": "2025-07-11T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 102208.08,
+      "cash": 23079.02,
+      "daily_pnl": 1274.73,
+      "position_count": 4
+    },
+    {
+      "date": "2025-07-14",
+      "as_of": "2025-07-14T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 101816.39,
+      "cash": 23079.02,
+      "daily_pnl": -391.69,
+      "position_count": 4
+    },
+    {
+      "date": "2025-07-15",
+      "as_of": "2025-07-15T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 101737.08,
+      "cash": 23079.02,
+      "daily_pnl": -79.31,
+      "position_count": 4
+    },
+    {
+      "date": "2025-07-16",
+      "as_of": "2025-07-16T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 101365.94,
+      "cash": 23079.02,
+      "daily_pnl": -371.14,
+      "position_count": 4
+    },
+    {
+      "date": "2025-07-17",
+      "as_of": "2025-07-17T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 102136.69,
+      "cash": 23079.02,
+      "daily_pnl": 770.75,
+      "position_count": 4
+    },
+    {
+      "date": "2025-07-18",
+      "as_of": "2025-07-18T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 101578.39,
+      "cash": 23079.02,
+      "daily_pnl": -558.3,
+      "position_count": 4
+    },
+    {
+      "date": "2025-07-21",
+      "as_of": "2025-07-21T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 101077.53,
+      "cash": 23079.02,
+      "daily_pnl": -500.86,
+      "position_count": 4
+    },
+    {
+      "date": "2025-07-22",
+      "as_of": "2025-07-22T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 101250.23,
+      "cash": 23079.02,
+      "daily_pnl": 172.7,
+      "position_count": 4
+    },
+    {
+      "date": "2025-07-23",
+      "as_of": "2025-07-23T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 100808.57,
+      "cash": 23079.02,
+      "daily_pnl": -441.66,
+      "position_count": 4
+    },
+    {
+      "date": "2025-07-24",
+      "as_of": "2025-07-24T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 100533.09,
+      "cash": 23079.02,
+      "daily_pnl": -275.48,
+      "position_count": 4
+    },
+    {
+      "date": "2025-07-25",
+      "as_of": "2025-07-25T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 101292.58,
+      "cash": 23079.02,
+      "daily_pnl": 759.49,
+      "position_count": 4
+    },
+    {
+      "date": "2025-07-28",
+      "as_of": "2025-07-28T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 99685.8,
+      "cash": 23079.02,
+      "daily_pnl": -1606.78,
+      "position_count": 4
+    },
+    {
+      "date": "2025-07-29",
+      "as_of": "2025-07-29T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 100324.25,
+      "cash": 23079.02,
+      "daily_pnl": 638.45,
+      "position_count": 4
+    },
+    {
+      "date": "2025-07-30",
+      "as_of": "2025-07-30T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 99714.18,
+      "cash": 23079.02,
+      "daily_pnl": -610.07,
+      "position_count": 4
+    },
+    {
+      "date": "2025-07-31",
+      "as_of": "2025-07-31T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 99907.82,
+      "cash": 23079.02,
+      "daily_pnl": 193.64,
+      "position_count": 4
+    },
+    {
+      "date": "2025-08-01",
+      "as_of": "2025-08-01T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 100281.15,
+      "cash": 23079.02,
+      "daily_pnl": 373.33,
+      "position_count": 4
+    },
+    {
+      "date": "2025-08-04",
+      "as_of": "2025-08-04T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 98940.76,
+      "cash": 23079.02,
+      "daily_pnl": -1340.39,
+      "position_count": 4
+    },
+    {
+      "date": "2025-08-05",
+      "as_of": "2025-08-05T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 99677.39,
+      "cash": 23079.02,
+      "daily_pnl": 736.63,
+      "position_count": 4
+    },
+    {
+      "date": "2025-08-06",
+      "as_of": "2025-08-06T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 100734.74,
+      "cash": 23079.02,
+      "daily_pnl": 1057.35,
+      "position_count": 4
+    },
+    {
+      "date": "2025-08-07",
+      "as_of": "2025-08-07T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 101250.51,
+      "cash": 23079.02,
+      "daily_pnl": 515.77,
+      "position_count": 4
+    },
+    {
+      "date": "2025-08-08",
+      "as_of": "2025-08-08T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 102344.32,
+      "cash": 23079.02,
+      "daily_pnl": 1093.81,
+      "position_count": 4
+    },
+    {
+      "date": "2025-08-11",
+      "as_of": "2025-08-11T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 102574.04,
+      "cash": 23079.02,
+      "daily_pnl": 229.72,
+      "position_count": 4
+    },
+    {
+      "date": "2025-08-12",
+      "as_of": "2025-08-12T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 101622.36,
+      "cash": 23079.02,
+      "daily_pnl": -951.68,
+      "position_count": 4
+    },
+    {
+      "date": "2025-08-13",
+      "as_of": "2025-08-13T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 100314.19,
+      "cash": 23079.02,
+      "daily_pnl": -1308.17,
+      "position_count": 4
+    },
+    {
+      "date": "2025-08-14",
+      "as_of": "2025-08-14T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 100433.73,
+      "cash": 23079.02,
+      "daily_pnl": 119.54,
+      "position_count": 4
+    },
+    {
+      "date": "2025-08-15",
+      "as_of": "2025-08-15T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 99306.79,
+      "cash": 23079.02,
+      "daily_pnl": -1126.94,
+      "position_count": 4
+    },
+    {
+      "date": "2025-08-18",
+      "as_of": "2025-08-18T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 99088.05,
+      "cash": 23079.02,
+      "daily_pnl": -218.74,
+      "position_count": 4
+    },
+    {
+      "date": "2025-08-19",
+      "as_of": "2025-08-19T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 99559.95,
+      "cash": 23079.02,
+      "daily_pnl": 471.9,
+      "position_count": 4
+    },
+    {
+      "date": "2025-08-20",
+      "as_of": "2025-08-20T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 98581.72,
+      "cash": 23079.02,
+      "daily_pnl": -978.23,
+      "position_count": 4
+    },
+    {
+      "date": "2025-08-21",
+      "as_of": "2025-08-21T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 98732.58,
+      "cash": 23079.02,
+      "daily_pnl": 150.86,
+      "position_count": 4
+    },
+    {
+      "date": "2025-08-22",
+      "as_of": "2025-08-22T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 99347.73,
+      "cash": 23079.02,
+      "daily_pnl": 615.15,
+      "position_count": 4
+    },
+    {
+      "date": "2025-08-25",
+      "as_of": "2025-08-25T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 99338.61,
+      "cash": 23079.02,
+      "daily_pnl": -9.12,
+      "position_count": 4
+    },
+    {
+      "date": "2025-08-26",
+      "as_of": "2025-08-26T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 98186.15,
+      "cash": 23079.02,
+      "daily_pnl": -1152.46,
+      "position_count": 4
+    },
+    {
+      "date": "2025-08-27",
+      "as_of": "2025-08-27T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 99735.49,
+      "cash": 23079.02,
+      "daily_pnl": 1549.34,
+      "position_count": 4
+    },
+    {
+      "date": "2025-08-28",
+      "as_of": "2025-08-28T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 99253.71,
+      "cash": 23079.02,
+      "daily_pnl": -481.78,
+      "position_count": 4
+    },
+    {
+      "date": "2025-08-29",
+      "as_of": "2025-08-29T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 98831.4,
+      "cash": 23079.02,
+      "daily_pnl": -422.31,
+      "position_count": 4
+    },
+    {
+      "date": "2025-09-01",
+      "as_of": "2025-09-01T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 97811.31,
+      "cash": 23079.02,
+      "daily_pnl": -1020.09,
+      "position_count": 4
+    },
+    {
+      "date": "2025-09-02",
+      "as_of": "2025-09-02T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 96332.08,
+      "cash": 23079.02,
+      "daily_pnl": -1479.23,
+      "position_count": 4
+    },
+    {
+      "date": "2025-09-03",
+      "as_of": "2025-09-03T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 95744.02,
+      "cash": 23079.02,
+      "daily_pnl": -588.06,
+      "position_count": 4
+    },
+    {
+      "date": "2025-09-04",
+      "as_of": "2025-09-04T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 95383.76,
+      "cash": 23079.02,
+      "daily_pnl": -360.26,
+      "position_count": 4
+    },
+    {
+      "date": "2025-09-05",
+      "as_of": "2025-09-05T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 95731.51,
+      "cash": 23079.02,
+      "daily_pnl": 347.75,
+      "position_count": 4
+    },
+    {
+      "date": "2025-09-08",
+      "as_of": "2025-09-08T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 95162.79,
+      "cash": 23079.02,
+      "daily_pnl": -568.72,
+      "position_count": 4
+    },
+    {
+      "date": "2025-09-09",
+      "as_of": "2025-09-09T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 93995.36,
+      "cash": 23079.02,
+      "daily_pnl": -1167.43,
+      "position_count": 4
+    },
+    {
+      "date": "2025-09-10",
+      "as_of": "2025-09-10T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 93569.21,
+      "cash": 23079.02,
+      "daily_pnl": -426.15,
+      "position_count": 4
+    },
+    {
+      "date": "2025-09-11",
+      "as_of": "2025-09-11T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 94142.41,
+      "cash": 23079.02,
+      "daily_pnl": 573.2,
+      "position_count": 4
+    },
+    {
+      "date": "2025-09-12",
+      "as_of": "2025-09-12T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 94247.46,
+      "cash": 23079.02,
+      "daily_pnl": 105.05,
+      "position_count": 4
+    },
+    {
+      "date": "2025-09-15",
+      "as_of": "2025-09-15T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 94390.14,
+      "cash": 26006.02,
+      "daily_pnl": 142.68,
+      "position_count": 4
+    },
+    {
+      "date": "2025-09-16",
+      "as_of": "2025-09-16T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 93640.3,
+      "cash": 26006.02,
+      "daily_pnl": -749.84,
+      "position_count": 4
+    },
+    {
+      "date": "2025-09-17",
+      "as_of": "2025-09-17T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 93486.57,
+      "cash": 26006.02,
+      "daily_pnl": -153.73,
+      "position_count": 4
+    },
+    {
+      "date": "2025-09-18",
+      "as_of": "2025-09-18T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 93818.87,
+      "cash": 26006.02,
+      "daily_pnl": 332.3,
+      "position_count": 4
+    },
+    {
+      "date": "2025-09-19",
+      "as_of": "2025-09-19T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 95329.62,
+      "cash": 26006.02,
+      "daily_pnl": 1510.75,
+      "position_count": 4
+    },
+    {
+      "date": "2025-09-22",
+      "as_of": "2025-09-22T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 95154.96,
+      "cash": 26006.02,
+      "daily_pnl": -174.66,
+      "position_count": 4
+    },
+    {
+      "date": "2025-09-23",
+      "as_of": "2025-09-23T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 95104.06,
+      "cash": 26006.02,
+      "daily_pnl": -50.9,
+      "position_count": 4
+    },
+    {
+      "date": "2025-09-24",
+      "as_of": "2025-09-24T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 93745.76,
+      "cash": 26006.02,
+      "daily_pnl": -1358.3,
+      "position_count": 4
+    },
+    {
+      "date": "2025-09-25",
+      "as_of": "2025-09-25T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 92843.29,
+      "cash": 26006.02,
+      "daily_pnl": -902.47,
+      "position_count": 4
+    },
+    {
+      "date": "2025-09-26",
+      "as_of": "2025-09-26T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 93644.36,
+      "cash": 26006.02,
+      "daily_pnl": 801.07,
+      "position_count": 4
+    },
+    {
+      "date": "2025-09-29",
+      "as_of": "2025-09-29T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 93636.64,
+      "cash": 26006.02,
+      "daily_pnl": -7.72,
+      "position_count": 4
+    },
+    {
+      "date": "2025-09-30",
+      "as_of": "2025-09-30T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 93726.47,
+      "cash": 26006.02,
+      "daily_pnl": 89.83,
+      "position_count": 4
+    },
+    {
+      "date": "2025-10-01",
+      "as_of": "2025-10-01T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 93380.33,
+      "cash": 26006.02,
+      "daily_pnl": -346.14,
+      "position_count": 4
+    },
+    {
+      "date": "2025-10-02",
+      "as_of": "2025-10-02T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 93579.12,
+      "cash": 26006.02,
+      "daily_pnl": 198.79,
+      "position_count": 4
+    },
+    {
+      "date": "2025-10-03",
+      "as_of": "2025-10-03T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 93841.93,
+      "cash": 26006.02,
+      "daily_pnl": 262.81,
+      "position_count": 4
+    },
+    {
+      "date": "2025-10-06",
+      "as_of": "2025-10-06T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 93291.87,
+      "cash": 26006.02,
+      "daily_pnl": -550.06,
+      "position_count": 4
+    },
+    {
+      "date": "2025-10-07",
+      "as_of": "2025-10-07T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 93974.54,
+      "cash": 26006.02,
+      "daily_pnl": 682.67,
+      "position_count": 4
+    },
+    {
+      "date": "2025-10-08",
+      "as_of": "2025-10-08T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 94895.97,
+      "cash": 26006.02,
+      "daily_pnl": 921.43,
+      "position_count": 4
+    },
+    {
+      "date": "2025-10-09",
+      "as_of": "2025-10-09T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 95904.13,
+      "cash": 26006.02,
+      "daily_pnl": 1008.16,
+      "position_count": 4
+    },
+    {
+      "date": "2025-10-10",
+      "as_of": "2025-10-10T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 95385.31,
+      "cash": 26006.02,
+      "daily_pnl": -518.82,
+      "position_count": 4
+    },
+    {
+      "date": "2025-10-13",
+      "as_of": "2025-10-13T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 95450.19,
+      "cash": 26006.02,
+      "daily_pnl": 64.88,
+      "position_count": 4
+    },
+    {
+      "date": "2025-10-14",
+      "as_of": "2025-10-14T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 95903.21,
+      "cash": 26006.02,
+      "daily_pnl": 453.02,
+      "position_count": 4
+    },
+    {
+      "date": "2025-10-15",
+      "as_of": "2025-10-15T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 96594.36,
+      "cash": 26006.02,
+      "daily_pnl": 691.15,
+      "position_count": 4
+    },
+    {
+      "date": "2025-10-16",
+      "as_of": "2025-10-16T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 97586.8,
+      "cash": 26006.02,
+      "daily_pnl": 992.44,
+      "position_count": 4
+    },
+    {
+      "date": "2025-10-17",
+      "as_of": "2025-10-17T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 98000.2,
+      "cash": 26006.02,
+      "daily_pnl": 413.4,
+      "position_count": 4
+    },
+    {
+      "date": "2025-10-20",
+      "as_of": "2025-10-20T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 97918.76,
+      "cash": 26006.02,
+      "daily_pnl": -81.44,
+      "position_count": 4
+    },
+    {
+      "date": "2025-10-21",
+      "as_of": "2025-10-21T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 97416.55,
+      "cash": 26006.02,
+      "daily_pnl": -502.21,
+      "position_count": 4
+    },
+    {
+      "date": "2025-10-22",
+      "as_of": "2025-10-22T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 97558.73,
+      "cash": 26006.02,
+      "daily_pnl": 142.18,
+      "position_count": 4
+    },
+    {
+      "date": "2025-10-23",
+      "as_of": "2025-10-23T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 97091.07,
+      "cash": 26006.02,
+      "daily_pnl": -467.66,
+      "position_count": 4
+    },
+    {
+      "date": "2025-10-24",
+      "as_of": "2025-10-24T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 97104.42,
+      "cash": 26006.02,
+      "daily_pnl": 13.35,
+      "position_count": 4
+    },
+    {
+      "date": "2025-10-27",
+      "as_of": "2025-10-27T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 96460.69,
+      "cash": 26006.02,
+      "daily_pnl": -643.73,
+      "position_count": 4
+    },
+    {
+      "date": "2025-10-28",
+      "as_of": "2025-10-28T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 97018.28,
+      "cash": 26006.02,
+      "daily_pnl": 557.59,
+      "position_count": 4
+    },
+    {
+      "date": "2025-10-29",
+      "as_of": "2025-10-29T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 96811.16,
+      "cash": 26006.02,
+      "daily_pnl": -207.12,
+      "position_count": 4
+    },
+    {
+      "date": "2025-10-30",
+      "as_of": "2025-10-30T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 97524.27,
+      "cash": 26006.02,
+      "daily_pnl": 713.11,
+      "position_count": 4
+    },
+    {
+      "date": "2025-10-31",
+      "as_of": "2025-10-31T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 97173.35,
+      "cash": 26006.02,
+      "daily_pnl": -350.92,
+      "position_count": 4
+    },
+    {
+      "date": "2025-11-03",
+      "as_of": "2025-11-03T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 97026.42,
+      "cash": 26006.02,
+      "daily_pnl": -146.93,
+      "position_count": 4
+    },
+    {
+      "date": "2025-11-04",
+      "as_of": "2025-11-04T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 96457.5,
+      "cash": 26006.02,
+      "daily_pnl": -568.92,
+      "position_count": 4
+    },
+    {
+      "date": "2025-11-05",
+      "as_of": "2025-11-05T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 97255.98,
+      "cash": 26006.02,
+      "daily_pnl": 798.48,
+      "position_count": 4
+    },
+    {
+      "date": "2025-11-06",
+      "as_of": "2025-11-06T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 96019.0,
+      "cash": 26006.02,
+      "daily_pnl": -1236.98,
+      "position_count": 4
+    },
+    {
+      "date": "2025-11-07",
+      "as_of": "2025-11-07T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 95409.35,
+      "cash": 26006.02,
+      "daily_pnl": -609.65,
+      "position_count": 4
+    },
+    {
+      "date": "2025-11-10",
+      "as_of": "2025-11-10T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 95105.07,
+      "cash": 26006.02,
+      "daily_pnl": -304.28,
+      "position_count": 4
+    },
+    {
+      "date": "2025-11-11",
+      "as_of": "2025-11-11T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 95526.28,
+      "cash": 26006.02,
+      "daily_pnl": 421.21,
+      "position_count": 4
+    },
+    {
+      "date": "2025-11-12",
+      "as_of": "2025-11-12T23:55:00Z",
+      "currency": "USD",
+      "net_liquidation": 95214.68,
+      "cash": 26006.02,
+      "daily_pnl": -311.6,
+      "position_count": 4
+    }
+  ],
+  "sessions": [
+    {
+      "nav": {
+        "date": "2025-11-13",
+        "as_of": "2025-11-13T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 93987.72,
+        "cash": 25334.02,
+        "daily_pnl": -1226.96,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 350,
+          "value": 19600.0
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 15205.6
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 15584.3
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 18263.8
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 12,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Planned"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-11-14",
+        "as_of": "2025-11-14T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 93926.08,
+        "cash": 25334.02,
+        "daily_pnl": -61.64,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 350,
+          "value": 19351.5
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 15265.14
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 15624.7
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 18350.72
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 12,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Triggered"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-11-17",
+        "as_of": "2025-11-17T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 93120.36,
+        "cash": 24338.62,
+        "daily_pnl": -805.72,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 20350.4
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 15068.2
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 15402.5
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 17960.64
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-11-18",
+        "as_of": "2025-11-18T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 92347.25,
+        "cash": 24338.62,
+        "daily_pnl": -773.11,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 19864.64
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 15068.2
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 15104.55
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 17971.24
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-11-19",
+        "as_of": "2025-11-19T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 93009.46,
+        "cash": 24338.62,
+        "daily_pnl": 662.21,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 20081.76
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 15274.3
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 15180.3
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 18134.48
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-11-20",
+        "as_of": "2025-11-20T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 93698.68,
+        "cash": 24338.62,
+        "daily_pnl": 689.22,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 20482.88
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 15253.69
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 15175.25
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 18448.24
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-11-21",
+        "as_of": "2025-11-21T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 93983.28,
+        "cash": 24338.62,
+        "daily_pnl": 284.6,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 20534.4
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 15333.84
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 15362.1
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 18414.32
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-11-24",
+        "as_of": "2025-11-24T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 93369.45,
+        "cash": 24338.62,
+        "daily_pnl": -613.83,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 20155.36
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 15175.83
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 15028.8
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 18670.84
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-11-25",
+        "as_of": "2025-11-25T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 94498.66,
+        "cash": 24338.62,
+        "daily_pnl": 1129.21,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 20578.56
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 15409.41
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 15185.35
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 18986.72
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-11-26",
+        "as_of": "2025-11-26T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 94034.96,
+        "cash": 24338.62,
+        "daily_pnl": -463.7,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 20729.44
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 15299.49
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 14973.25
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 18694.16
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-11-27",
+        "as_of": "2025-11-27T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 95521.78,
+        "cash": 24338.62,
+        "daily_pnl": 1486.82,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 21200.48
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 15558.26
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 15119.7
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 19304.72
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-11-28",
+        "as_of": "2025-11-28T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 95622.48,
+        "cash": 24338.62,
+        "daily_pnl": 100.7,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 20795.68
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 15626.96
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 15503.5
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 19357.72
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-12-01",
+        "as_of": "2025-12-01T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 96107.57,
+        "cash": 24338.62,
+        "daily_pnl": 485.09,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 20652.16
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 15535.36
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 15750.95
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 19830.48
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-12-02",
+        "as_of": "2025-12-02T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 96125.6,
+        "cash": 24338.62,
+        "daily_pnl": 18.03,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 20412.96
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 15613.22
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 15917.6
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 19843.2
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-12-03",
+        "as_of": "2025-12-03T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 95963.24,
+        "cash": 24338.62,
+        "daily_pnl": -162.36,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 20376.16
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 15546.81
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 15720.65
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 19981.0
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-12-04",
+        "as_of": "2025-12-04T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 96564.16,
+        "cash": 24338.62,
+        "daily_pnl": 600.92,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 20604.32
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 15642.99
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 15872.15
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 20106.08
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-12-05",
+        "as_of": "2025-12-05T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 97890.63,
+        "cash": 24338.62,
+        "daily_pnl": 1326.47,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 20942.88
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 15778.1
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 16417.55
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 20413.48
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-12-08",
+        "as_of": "2025-12-08T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 97463.31,
+        "cash": 24338.62,
+        "daily_pnl": -427.32,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 20736.8
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 15512.46
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 16377.15
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 20498.28
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-12-09",
+        "as_of": "2025-12-09T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 98037.3,
+        "cash": 24338.62,
+        "daily_pnl": 573.99,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 20983.36
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 15691.08
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 16604.4
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 20419.84
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-12-10",
+        "as_of": "2025-12-10T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 97834.63,
+        "cash": 24338.62,
+        "daily_pnl": -202.67,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 20810.4
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 15798.71
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 16937.7
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 19949.2
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-12-11",
+        "as_of": "2025-12-11T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 97948.46,
+        "cash": 24338.62,
+        "daily_pnl": 113.83,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 20931.84
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 15661.31
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 16649.85
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 20366.84
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-12-12",
+        "as_of": "2025-12-12T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 99131.15,
+        "cash": 24338.62,
+        "daily_pnl": 1182.69,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 21285.12
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 15849.09
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 17028.6
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 20629.72
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-12-15",
+        "as_of": "2025-12-15T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 98060.01,
+        "cash": 24338.62,
+        "daily_pnl": -1071.14,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 21171.04
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 15697.95
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 16564.0
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 20288.4
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-12-16",
+        "as_of": "2025-12-16T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 98572.72,
+        "cash": 24338.62,
+        "daily_pnl": 512.71,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 21064.32
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 15764.36
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 16998.3
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 20407.12
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-12-17",
+        "as_of": "2025-12-17T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 99343.3,
+        "cash": 24338.62,
+        "daily_pnl": 770.58,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 21439.68
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 15743.75
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 17013.45
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 20807.8
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-12-18",
+        "as_of": "2025-12-18T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 99754.99,
+        "cash": 24338.62,
+        "daily_pnl": 411.69,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 21792.96
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 15844.51
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 17119.5
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 20659.4
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-12-19",
+        "as_of": "2025-12-19T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 98652.57,
+        "cash": 24338.62,
+        "daily_pnl": -1102.42,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 21270.4
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 15562.84
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 16740.75
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 20739.96
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-12-22",
+        "as_of": "2025-12-22T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 99604.87,
+        "cash": 24338.62,
+        "daily_pnl": 952.3,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 21877.6
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 15972.75
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 16957.9
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 20458.0
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-12-23",
+        "as_of": "2025-12-23T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 100377.17,
+        "cash": 24338.62,
+        "daily_pnl": 772.3,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 22028.48
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 16105.57
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 16937.7
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 20966.8
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-12-24",
+        "as_of": "2025-12-24T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 99968.37,
+        "cash": 24338.62,
+        "daily_pnl": -408.8,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 21653.12
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 16107.86
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 16952.85
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 20915.92
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-12-25",
+        "as_of": "2025-12-25T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 99344.02,
+        "cash": 24338.62,
+        "daily_pnl": -624.35,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 21539.04
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 16075.8
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 17170.0
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 20220.56
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-12-26",
+        "as_of": "2025-12-26T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 99111.02,
+        "cash": 24338.62,
+        "daily_pnl": -233.0,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 21402.88
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 15917.79
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 17154.85
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 20296.88
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-12-29",
+        "as_of": "2025-12-29T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 100147.99,
+        "cash": 24338.62,
+        "daily_pnl": 1036.97,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 21678.88
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 16220.07
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 17503.3
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 20407.12
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-12-30",
+        "as_of": "2025-12-30T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 100573.96,
+        "cash": 24338.62,
+        "daily_pnl": 425.97,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 21785.6
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 16478.84
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 17523.5
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 20447.4
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    },
+    {
+      "nav": {
+        "date": "2025-12-31",
+        "as_of": "2025-12-31T23:55:00Z",
+        "currency": "USD",
+        "net_liquidation": 98925.87,
+        "cash": 24338.62,
+        "daily_pnl": -1648.09,
+        "position_count": 4
+      },
+      "positions": [
+        {
+          "symbol": "SIM-EQ-001",
+          "shares": 368,
+          "value": 21167.36
+        },
+        {
+          "symbol": "SIM-EQ-002",
+          "shares": 229,
+          "value": 16178.85
+        },
+        {
+          "symbol": "SIM-EQ-015",
+          "shares": 505,
+          "value": 17149.8
+        },
+        {
+          "symbol": "SIM-EQ-023",
+          "shares": 212,
+          "value": 20091.24
+        }
+      ],
+      "plan": {
+        "evidence": "SIM-EVIDENCE-momentum_12_1-V1",
+        "factor": "momentum_12_1",
+        "symbol": "SIM-EQ-001",
+        "reason": "At review, the 12\u20131 month price return was -1.9%. The weak signal is context for a sizing experiment: stage 30 additional shares across two pullbacks to observe cash and exposure.",
+        "filled": 30,
+        "target": 30,
+        "levels": [
+          {
+            "shares": 12,
+            "limit": 57.1,
+            "status": "Simulated-filled"
+          },
+          {
+            "shares": 18,
+            "limit": 55.5,
+            "status": "Simulated-filled"
+          }
+        ]
+      }
+    }
+  ]
+}

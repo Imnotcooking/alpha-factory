@@ -49,9 +49,24 @@ def _number(value):
     return f"{value:.3f}" if pd.notna(value) else "Unavailable"
 
 
-def render_reader(frame, values, source, lineage, instrument=None):
+def _default_source_panel(source, lineage):
+    st.subheader("Original Python")
+    if source is None:
+        st.info("Original source is missing for this saved evaluation.")
+    elif hashlib.sha256(source.encode()).hexdigest() != lineage.get("source_sha256"):
+        st.error("Original source failed its saved-run integrity check.")
+    else:
+        st.code(source, language="python", line_numbers=True)
+    st.caption("This function computes the factor score from information available at the signal date.")
+    st.json(lineage["config"], expanded=True)
+    st.caption(f"Run {lineage['run_id'][:16]} · Factor definition v{lineage['factor_version']}")
+    with st.expander("Full run lineage"):
+        st.json(lineage)
+
+
+def render_reader(frame, values, source, lineage, instrument=None, *, source_panel=None):
     """Render an already resolved run. A private adapter can supply verified source or None."""
-    results, logic = st.columns([3, 2], gap="medium")
+    results, logic = st.columns([1, 1.13], gap="large") if source_panel else st.columns([3, 2], gap="medium")
     with results:
         st.subheader("Saved results")
         split = st.radio("Evaluation period", ["Development", "Validation", "Test"],
@@ -75,18 +90,11 @@ def render_reader(frame, values, source, lineage, instrument=None):
         st.bar_chart(sample[[f"Q{i}" for i in range(1, 6)]].mean().rename("Return"))
         st.caption("Q1 contains the highest scores. These are five-session diagnostic returns.")
     with logic:
-        st.subheader("Original Python")
-        if source is None:
-            st.info("Original source is missing for this saved evaluation.")
-        elif hashlib.sha256(source.encode()).hexdigest() != lineage.get("source_sha256"):
-            st.error("Original source failed its saved-run integrity check.")
+        if source_panel:
+            source_panel(source, lineage)
         else:
-            st.code(source, language="python", line_numbers=True)
-        st.caption("This function computes the factor score from information available at the signal date.")
-        st.json(lineage["config"], expanded=True)
-        st.caption(f"Run {lineage['run_id'][:16]} · Factor definition v{lineage['factor_version']}")
-        with st.expander("Full run lineage"):
-            st.json(lineage)
+            _default_source_panel(source, lineage)
+
     with st.expander("Factor distribution and history"):
         selected = values.reindex(sample.index)
         observations = selected.stack()

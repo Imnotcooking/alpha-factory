@@ -1,0 +1,23 @@
+{
+  "navDrawdown": {
+    "title": "Account-value drawdown",
+    "nav": "NAV",
+    "current": "Current drawdown",
+    "maximum": "Maximum observed drawdown",
+    "selected": "Selected observation",
+    "unavailable": "Unavailable",
+    "basis": "Observed NAV snapshots · high-water mark within the displayed history. Deposits and withdrawals can affect this; it is not cash-flow-adjusted trading performance or lifetime risk.",
+    "sampling": "Times in UTC. No values are filled between snapshots; gaps longer than 3 days and missing values break the line.",
+    "partial": "Partial history: drawdown uses known observations only; unobserved peaks or losses may be missing.",
+    "nonPositive": "Drawdown unavailable: this history contains a zero or negative account value.",
+    "tooShort": "At least two valid positive observations are needed for drawdown.",
+    "invalid": "Chart unavailable: account scope, currency or observation timestamps could not be validated.",
+    "explore": "Explore an observation",
+    "instruction": "Hover or touch either plot, or use the date slider and arrow keys.",
+    "window": "Observed window",
+    "zero": "0% high-water mark",
+    "legend": "Blue: NAV · Red: account-value drawdown",
+    "scope": "Separate account scope",
+    "observations": "observations"
+  }
+}

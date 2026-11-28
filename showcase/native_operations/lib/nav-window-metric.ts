@@ -1,0 +1,19 @@
+import type {NavPoint} from '@/lib/api-types';
+import type {HistoryRange} from '@/lib/nav-history';
+import {deriveNavDrawdown} from '@/lib/nav-drawdown';
+export type NavSourceIdentity={accountScopeId:string|undefined;sourceSignature:string;sourceLastAsOf:string|null;sourceLastNav:number|null;sourceCount:number};
+export type NavWindowMetric=NavSourceIdentity&{range:HistoryRange;firstAsOf:string|null;lastAsOf:string|null;firstNav:number|null;lastNav:number|null;currency:string|null;value:number|null;reason:string|null;selectedObservations:number;expectedStart:string;coverageStart:string|null;hasGaps:boolean;basis:'account_value_change'};
+/** Content fingerprint for stale UI responses, not an authorization or data-validity proof. */
+export function navSourceIdentity(points:readonly NavPoint[],accountScopeId?:string):NavSourceIdentity{const text=JSON.stringify([accountScopeId??null,points.map(p=>[p?.date,p?.as_of,p?.currency,p?.net_liquidation])]);let h=14695981039346656037n;for(let i=0;i<text.length;i++){h^=BigInt(text.charCodeAt(i));h=BigInt.asUintN(64,h*1099511628211n)}const last=points.at(-1);return {accountScopeId,sourceSignature:'fnv64:'+h.toString(16).padStart(16,'0'),sourceLastAsOf:typeof last?.as_of==='string'?last.as_of:null,sourceLastNav:typeof last?.net_liquidation==='number'&&Number.isFinite(last.net_liquidation)?last.net_liquidation:null,sourceCount:points.length};}
+const GAP=15*60000;
+export function navWindowMetric(points:readonly NavPoint[],accountScopeId:string|undefined,range:HistoryRange,domain:readonly[number,number]):NavWindowMetric{
+ const source=navSourceIdentity(points,accountScopeId),model=deriveNavDrawdown(points,accountScopeId),validDomain=domain.every(Number.isFinite)&&domain[0]<=domain[1];
+ const expectedStart=validDomain?new Date(domain[0]).toISOString():'',rows=validDomain?model.rows.filter(r=>r.timestamp>=domain[0]&&r.timestamp<=domain[1]):[],good=rows.filter(r=>r.nav!==null&&Number.isFinite(r.nav)),first=good[0],last=good.at(-1);
+ const hasGaps=rows.some(r=>r.nav===null)||rows.some((r,i)=>i>0&&r.timestamp-rows[i-1].timestamp>GAP)||!!first&&first.timestamp-domain[0]>GAP||!!last&&domain[1]-last.timestamp>GAP;
+ let reason:string|null=!validDomain?'invalid_domain':!accountScopeId?'scope_unverified':['scope','timestamps','currency'].includes(model.issue??'')?'source_'+model.issue:model.rows.some(r=>r.timestamp>domain[1])?'future_observation':good.length<2?'insufficient_endpoints':first!.nav!<=0?'nonpositive_start':first!.timestamp-domain[0]>GAP?'lower_endpoint_unavailable':domain[1]-last!.timestamp>GAP?'upper_endpoint_unavailable':null;
+ const value=reason===null?(last!.nav!/first!.nav!-1)*100:null;if(value!==null&&!Number.isFinite(value))reason='invalid_value';
+ return {...source,range,firstAsOf:first?.source.as_of??null,lastAsOf:last?.source.as_of??null,firstNav:first?.nav??null,lastNav:last?.nav??null,currency:model.currency,value:reason?null:value,reason,selectedObservations:good.length,expectedStart,coverageStart:first?.source.as_of??null,hasGaps,basis:'account_value_change'};
+}
+export type ObservationPick={index:number;requestedAt:number;distanceMs:number;gap:boolean};
+/** Snap to a real capture. Never calculate/interpolate a NAV at the pointer time. */
+export function pickNavObservation(rows:readonly {timestamp:number}[],requestedAt:number):ObservationPick|null{if(!rows.length||!Number.isFinite(requestedAt))return null;let low=0,high=rows.length-1;while(low<high){const mid=(low+high)>>1;if(rows[mid].timestamp<requestedAt)low=mid+1;else high=mid}const index=low>0&&Math.abs(rows[low-1].timestamp-requestedAt)<=Math.abs(rows[low].timestamp-requestedAt)?low-1:low;const before=rows[low].timestamp<=requestedAt?rows[low]:rows[low-1],after=rows[low].timestamp>=requestedAt?rows[low]:undefined,distanceMs=Math.abs(rows[index].timestamp-requestedAt);return {index,requestedAt,distanceMs,gap:before&&after?after.timestamp-before.timestamp>GAP:distanceMs>GAP};}

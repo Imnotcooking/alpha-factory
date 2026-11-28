@@ -1,0 +1,31 @@
+[data-testid="stMetricValue"] {
+    font-size: 1.6rem !important;
+}
+[data-testid="stMainBlockContainer"] {
+    padding-inline: clamp(1rem, 3vw, 3rem);
+}
+[data-testid="stMetricLabel"] p, [data-testid="stMetricValue"] > div {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+@media (max-width: 1150px) {
+    [data-testid="stMain"] [data-testid="stColumn"] {
+        min-width: min(100%, 11rem);
+    }
+}
+@media (max-width: 600px) {
+    [role="tablist"] {
+        flex-wrap: wrap;
+        gap: .25rem .5rem;
+        height: auto;
+    }
+    [role="tab"] {
+        min-height: 44px;
+        height: auto;
+        padding-inline: .3rem;
+    }
+    [role="tab"][aria-selected="true"] {
+        box-shadow: inset 0 -2px var(--st-primary-color, #205da5);
+    }
+    [data-testid="stMainBlockContainer"] { padding-top: 4.5rem; }
+}

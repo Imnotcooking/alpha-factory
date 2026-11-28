@@ -1,0 +1,25 @@
+.card { min-width: 0; padding: 14px 12px 10px; }
+.summary { display: flex; flex-wrap: wrap; gap: 12px 20px; justify-content: space-between; font-variant-numeric: tabular-nums; }
+.summary > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.summary span { color: var(--text-subtle, #bdcbe0); font-size: .75rem; }
+.summary strong { color: #fff; font-size: 1rem; overflow-wrap: anywhere; }
+.summary .drawdown { color: #ffb4c2; }
+.legend { color: #bdcbe0; font-size: .75rem; margin: 10px 0 0; }
+.plot { width: 100%; min-width: 0; }
+.plot svg { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.axis { fill: #bdcbe0; font-size: 11px; font-family: var(--font-sans, sans-serif); }
+.ddArea { fill: rgba(255, 120, 145, .22); }
+.ddLine { fill: none; stroke: #ff819b; stroke-width: 1.8; vector-effect: non-scaling-stroke; }
+.ddPoint { fill: #ffe1e7; stroke: #ff819b; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.zero { stroke: #c4cede; stroke-width: 1; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+.cursor { stroke: #d5dfef; stroke-width: 1; stroke-dasharray: 3 4; opacity: .7; vector-effect: non-scaling-stroke; }
+.readout { display: flex; flex-direction: column; gap: 4px; color: #e5ecf7; font-size: .75rem; min-height: 42px; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.readout strong { font-weight: 600; }
+.sliderLabel { display: flex; justify-content: space-between; gap: 8px; color: #c6d3e5; font-size: .75rem; margin-top: 6px; }
+.slider { width: 100%; height: 44px; margin: 0; accent-color: #8caeff; cursor: pointer; }
+.slider:focus-visible { outline: 2px solid #a7f3d0; outline-offset: 3px; border-radius: 4px; }
+.help { font-size: .75rem; color: #b9c9df; line-height: 1.5; }
+.help p { margin: 5px 0; }
+.help summary { cursor: pointer; min-height: 32px; }
+.notice { color: #ffd89a; }
+@media (max-width: 520px) { .card { padding: 12px 8px 10px; } .summary { gap: 10px; } .summary > div:first-child { flex-basis: 100%; } .summary > div:not(:first-child) { flex: 1; } .summary strong { font-size: .95rem; } }
