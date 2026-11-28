@@ -10,7 +10,7 @@
 }
 @media (max-width: 1150px) {
     [data-testid="stMain"] [data-testid="stColumn"] {
-        min-width: min(100%, 11rem);
+        min-width: 0;
     }
 }
 @media (max-width: 600px) {
@@ -28,4 +28,12 @@
         box-shadow: inset 0 -2px var(--st-primary-color, #205da5);
     }
     [data-testid="stMainBlockContainer"] { padding-top: 4.5rem; }
+}
+
+@media (max-width: 600px) {
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+        flex: 1 1 min(100%, 16rem);
+        min-width: 0;
+    }
+    [data-testid="stMain"] [data-testid="stHorizontalBlock"] { flex-wrap: wrap; }
 }

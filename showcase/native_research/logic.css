@@ -1,6 +1,6 @@
 .st-key-r18_split [data-testid="stColumn"]{min-width:0}
 .st-key-r18_split [data-testid="stCode"]{max-width:100%;min-width:0}
-.st-key-r18_split [data-testid="stCode"] pre{font-size:12px;line-height:1.5}
+.st-key-r18_split [data-testid="stCode"] pre{font-size:.8125rem;line-height:1.5;max-height:26rem;overflow:auto}
 .st-key-r18_split [data-testid="stCode"] code{white-space:pre;overflow-wrap:normal}
 .st-key-r18_split [data-testid="stCode"] [data-testid="stElementToolbarButton"],.st-key-r18_split [data-testid="stCode"] button[aria-label="Copy to clipboard"]{visibility:visible!important}
 @media(max-width:760px){.st-key-r18_split [data-testid="stHorizontalBlock"]{flex-direction:column!important;gap:1.2rem!important}.st-key-r18_split [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]{width:100%!important;flex-basis:auto!important;min-width:0!important}.st-key-r18_split [data-testid="stCode"] pre{font-size:12px}}
