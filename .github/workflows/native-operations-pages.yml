@@ -1,0 +1,49 @@
+name: Publish native synthetic Operations
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-operations-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.repository == 'Imnotcooking/alpha-factory' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24.19.0"
+          cache: npm
+          cache-dependency-path: showcase/native_operations/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: showcase/native_operations
+      - run: npm test
+        working-directory: showcase/native_operations
+      - name: Export Operations
+        env:
+          ADMISSIONS_OPERATIONS_BASE_PATH: /alpha-factory
+          NEXT_PUBLIC_ADMISSIONS_RESEARCH_URL: https://alpha-factory-showcase.streamlit.app
+        run: showcase/native_integration/build_operations.sh "${RUNNER_TEMP}/native-operations"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/native-operations/showcase/native_operations/out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - name: Deploy Operations
+        id: deployment
+        uses: actions/deploy-pages@v4

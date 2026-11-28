@@ -395,7 +395,7 @@ def results(ctx):
         with st.container(key="r18_split"):
             render_reader(record, scores, source, lineage, instrument=handoff[1] if handoff else None,
                           source_panel=render_source, expand_portfolio=False)
-        operations = os.environ.get("ADMISSIONS_OPERATIONS_URL")
+        operations = os.environ.get("ADMISSIONS_OPERATIONS_URL") or ctx.get("public_operations_url")
         if operations and lineage.get("evidence_id") == f"SIM-EVIDENCE-{DEFAULT_FACTOR}-V1":
             query = urlencode(OPERATIONS_EVIDENCE)
             st.link_button("Open the linked simulated Operations plan", operations.rstrip("/") + "/plan/?" + query)

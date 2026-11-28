@@ -10,8 +10,8 @@ def test_public_entry_starts_without_credentials():
     app = AppTest.from_file(str(entry)).run(timeout=30)
 
     assert not app.exception
-    assert app.title[0].value == "From factor research to portfolio decisions"
-    assert any(DISCLOSURE in element.proto.body for element in app.get("html"))
+    assert app.title[0].value == "Research overview"
+    assert any(DISCLOSURE in element.value for element in app.caption)
 
 
 def test_operations_backlink_selects_the_matching_research_baseline():

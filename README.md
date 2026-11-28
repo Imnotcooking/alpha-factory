@@ -14,10 +14,10 @@ They are technical identifiers, not the public project name.
 
 Explore one fictional equity study with ten factor evaluations, then follow
 its evidence into a simulated portfolio plan and monitoring. The showcase
-uses a dedicated credential-free Streamlit entry point.
+runs the native Research workflow in Streamlit and the native Operations dashboard from a static Next.js export. Both use only simulated data.
 
 [Open the live showcase](https://alpha-factory-showcase.streamlit.app/) ·
-[Quickstart and reproducibility guide](showcase/README.md)
+[Native walkthrough and reproducibility guide](showcase/native_integration/README.md)
 
 ## Platform At A Glance
 

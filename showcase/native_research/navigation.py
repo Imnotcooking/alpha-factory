@@ -2,6 +2,7 @@
 
 from html import escape
 from pathlib import Path
+from urllib.parse import urlencode
 
 import streamlit as st
 
@@ -49,7 +50,7 @@ def _context_changed():
     st.query_params["lang"] = st.session_state["wf_context_language"]
 
 
-def main():
+def main(public_operations_url=None):
     st.set_page_config(page_title="Research workflow", layout="wide", initial_sidebar_state="auto")
     root = Path(__file__).parent
     for css in ("global.css", "workflow.css", "logic.css"):
@@ -67,7 +68,7 @@ def main():
             wf_context_language=language,
         )
 
-    ctx = {"project": project, "lang": language, "pages": {}}
+    ctx = {"project": project, "lang": language, "pages": {}, "public_operations_url": public_operations_url}
     for route, label, translated, render in PRIMARY:
         def page(render=render, route=route):
             render_workflow_context(ctx, route)
@@ -78,11 +79,35 @@ def main():
             page, title=label, url_path=route if route != "Overview" else "", default=route == "Overview",
         )
 
-    current = st.navigation(list(ctx["pages"].values()), position="hidden")
+    pages = list(ctx["pages"].values())
+    if public_operations_url:
+        def legacy_research():
+            if "project" not in st.query_params and "factor" in st.query_params:
+                st.query_params["project"] = PROJECT_ID
+            render_workflow_context(ctx, "Results")
+            workflow.results(ctx)
+
+        def legacy_operations():
+            st.title("Operations")
+            query = st.query_params
+            keys = ("project", "factor", "instrument", "evidence")
+            fields = [(key, value) for key in keys for value in query.get_all(key)]
+            if fields and "project" not in query:
+                fields.append(("project", PROJECT_ID))
+            path = "/plan/?" + urlencode(fields) if fields else "/"
+            st.link_button("Open simulated Operations", public_operations_url + path)
+
+        pages.extend([
+            st.Page(legacy_research, title="Research results", url_path="research"),
+            st.Page(legacy_operations, title="Operations", url_path="operations"),
+        ])
+    current = st.navigation(pages, position="hidden")
     with st.sidebar:
         st.markdown("### " + workflow.text(ctx, "Research", "研究"))
         for route, label, translated, _ in PRIMARY:
             workflow.link(ctx, route, workflow.text(ctx, label, translated))
+        if public_operations_url:
+            st.link_button("Open simulated Operations", public_operations_url)
         st.divider()
         st.selectbox(
             workflow.text(ctx, "Project context", "项目范围"), ["all", PROJECT_ID],
