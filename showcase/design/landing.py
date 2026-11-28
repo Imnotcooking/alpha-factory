@@ -16,8 +16,9 @@ def render(instruments, prices, fundamentals, routes=None):
     guided = urlencode(
         {"factor": "momentum_12_1", "instrument": "SIM-EQ-001", "evidence": "SIM-EVIDENCE-momentum_12_1-V1"}
     )
-    guided_research = f"{routes['research']}?{guided}"
-    guided_operations = f"{routes['operations']}?{guided}"
+    # Markdown opens these shareable evidence routes in a new tab.
+    guided_research = f"/research?{guided}"
+    guided_operations = f"/operations?{guided}"
 
     st.title("From factor research to portfolio decisions")
     st.write(
@@ -29,7 +30,7 @@ def render(instruments, prices, fundamentals, routes=None):
         '<div class="af-actions">'
         f'<a class="af-primary" href="{research_url}">Explore Research</a>'
         f'<a href="{operations_url}">Explore Operations</a>'
-        f'<a href="{SOURCE}">View source</a></div>'
+        f'<a href="{SOURCE}" target="_blank" rel="noopener">View source</a></div>'
     )
 
     if instruments.empty or prices.empty or fundamentals.empty:
@@ -49,7 +50,7 @@ def render(instruments, prices, fundamentals, routes=None):
     with panel("walkthrough"):
         st.subheader("Three-minute walkthrough")
         st.markdown(
-            f"1. **Research question and inputs · 30 seconds.** Open [Research]({research_url}). "
+            "1. **Research question and inputs · 30 seconds.** Select Explore Research. "
             "Check the universe and timing assumptions, including when quarterly statements become available.\n"
             f"2. **Factor, code and result · 80 seconds.** Open [12–1 momentum]({guided_research}). "
             "Read its definition and Python beside the results, then switch factors and compare what changes. "

@@ -15,7 +15,9 @@ RULE = "#c2d4cd"
 FOCUS = "#864521"
 CHART_COLORS = (ACCENT, "#34578c", "#a14c2d", "#704985", "#6e591c", "#425966")
 DISCLOSURE = "Simulated data · Educational demonstration"
-ROUTES = {"start": "/", "research": "/research", "operations": "/operations"}
+# In-frame links must resolve under Streamlit's base path. Root-relative
+# links load the Community Cloud wrapper again inside its application frame.
+ROUTES = {"start": "./", "research": "./research", "operations": "./operations"}
 SOURCE = "https://github.com/Imnotcooking/alpha-factory"
 
 CSS = """
