@@ -1,5 +1,6 @@
 """Synthetic inputs and results for the Research dashboard workflow."""
 
+from functools import lru_cache
 from html import escape
 import json
 import os
@@ -56,6 +57,12 @@ def cards(items):
     st.html(f'<div class="oqp-workflow-metrics">{body}</div>')
 
 
+@lru_cache(maxsize=1)
+def _fictional_issuers():
+    issuers, _, _ = generate()
+    return frozenset(issuers["instrument_id"])
+
+
 def evidence_context():
     query = st.query_params
     if not any(query.get_all(key) for key in HANDOFF_KEYS):
@@ -71,8 +78,7 @@ def evidence_context():
         or any(query.get_all(key) for key in ("run", "lookback", "cost_bps"))
     ):
         return False
-    issuers, _, _ = generate()
-    return (factor[0], instrument[0]) if instrument[0] in set(issuers["symbol"]) else False
+    return (factor[0], instrument[0]) if instrument[0] in _fictional_issuers() else False
 
 
 def factor_context():

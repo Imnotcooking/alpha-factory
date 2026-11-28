@@ -58,3 +58,28 @@ class NativeResearchTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def test_operations_reference_requires_a_matching_baseline_and_fictional_issuer(monkeypatch):
+    from showcase.native_research import pages
+
+    class Query(dict):
+        def get_all(self, key):
+            return self.get(key, [])
+
+    query = Query(project=[pages.PROJECT_ID], factor=["ker"], record=["ker"],
+                  instrument=["SIM-EQ-005"], evidence=["SIM-EVIDENCE-ker-V1"])
+    monkeypatch.setattr(pages.st, "query_params", query)
+    assert pages.evidence_context() == ("ker", "SIM-EQ-005")
+
+    for key, invalid in (
+        ("instrument", ["outside"]),
+        ("factor", ["ker", "ker"]),
+        ("record", ["momentum_12_1"]),
+        ("evidence", ["SIM-EVIDENCE-momentum_12_1-V1"]),
+        ("run", ["a" * 64]),
+    ):
+        previous = query.get(key, [])
+        query[key] = invalid
+        assert pages.evidence_context() is False
+        query[key] = previous
