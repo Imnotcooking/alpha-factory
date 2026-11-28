@@ -14,8 +14,10 @@ They are technical identifiers, not the public project name.
 
 Explore one fictional equity study with ten factor evaluations, then follow
 its evidence into a simulated portfolio plan and monitoring. The showcase
-uses a dedicated credential-free Streamlit entry point. Start with the
-[quickstart and reproducibility guide](showcase/README.md).
+uses a dedicated credential-free Streamlit entry point.
+
+[Open the live showcase](https://alpha-factory-showcase.streamlit.app/) ·
+[Quickstart and reproducibility guide](showcase/README.md)
 
 ## Platform At A Glance
 

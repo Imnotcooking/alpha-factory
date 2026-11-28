@@ -49,6 +49,8 @@ The plan is an accounting and monitoring demonstration. Its replay window was ch
 
 ## Public hosting
 
+[Open the live Alpha Factory showcase](https://alpha-factory-showcase.streamlit.app/).
+
 Use a Streamlit Community Cloud deployment of `showcase/app.py` from this repository, with Python 3.12 and an empty secrets configuration. The adjacent `requirements.txt` is the showcase dependency file. [Streamlit deployment documentation](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app)
 
 ## Licensing
