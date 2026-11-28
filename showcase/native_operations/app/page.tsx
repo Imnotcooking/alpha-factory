@@ -1,4 +1,4 @@
-import { Operations } from "@/components/workspace";
+import { Operations } from "@/components/operations";
 
 export default function Home() {
   return <Operations section="home" />;

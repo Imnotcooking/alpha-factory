@@ -1,0 +1,35 @@
+.stack { display: grid; gap: 1rem; min-width: 0; }
+.between, .actions { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .7rem; }
+.actions { justify-content: flex-start; }
+.plan { border: 1px solid var(--border-soft); border-radius: var(--radius-md); padding: .8rem; min-width: 0; }
+.plan p { margin: .4rem 0; }
+.evidence { font-size: .86rem; }
+.evidence a, .table a, .textButton { color: var(--accent-mint); text-decoration: underline; text-underline-offset: .17em; }
+.evidence small, .fill { display: block; color: var(--text-muted); overflow-wrap: anywhere; }
+.field { display: flex; flex-direction: column; gap: .25rem; max-width: 40rem; margin: .6rem 0; font-weight: 650; }
+.field select, .field textarea, .table input {
+  width: 100%; min-width: 0; border-radius: .45rem; padding: .42rem .5rem;
+  border: 1px solid var(--border-glass); background: var(--surface-dense); color: var(--text-main);
+  font: inherit;
+}
+.table { width: 100%; font-variant-numeric: tabular-nums; }
+.table input { min-width: 3.9rem; max-width: 9rem; }
+.table tbody th { min-width: 4.5rem; }
+.table [data-change="selected"] { background: rgba(126,166,255,.10); }
+.table [data-change="changed"] { background: var(--semantic-warning-bg); }
+.table [data-change="new"] { background: var(--semantic-success-bg); }
+.textButton { background: none; border: 0; padding: .25rem 0; cursor: pointer; white-space: nowrap; }
+.error { color: var(--semantic-danger); font-weight: 700; }
+.summary { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .6rem; }
+.anchor { scroll-margin-top: 7rem; }
+.table { border-collapse: collapse; text-align: left; }
+.table th, .table td { padding: .48rem .6rem; border-bottom: 1px solid var(--border-soft); }
+.table tr:last-child > td { border-bottom: 0; }
+.metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 520px) {
+  .metrics { gap: .35rem; }
+  .metrics :global(.metric-card) { padding: .45rem; min-height: 0; }
+  .metrics :global(.metric-icon) { display: none; }
+  .metrics :global(.metric-card strong) { font-size: clamp(.75rem, 3.6vw, 1rem); }
+  .table th, .table td { padding: .35rem .4rem; font-size: .78rem; }
+}
