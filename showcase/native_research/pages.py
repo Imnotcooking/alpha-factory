@@ -23,6 +23,13 @@ from .learner import findings, interpretation, reopen_interpretation, replay_pre
 PROJECT_TITLE = "Comparing technical and fundamental equity signals"
 QUESTION = "Do technical and fundamental signals rank next week’s returns in a fictional equity market?"
 DEFAULT_FACTOR = "momentum_12_1"
+OPERATIONS_EVIDENCE = {
+    "project": PROJECT_ID,
+    "factor": DEFAULT_FACTOR,
+    "instrument": "SIM-EQ-001",
+    "evidence": f"SIM-EVIDENCE-{DEFAULT_FACTOR}-V1",
+}
+HANDOFF_KEYS = ("factor", "instrument", "evidence")
 
 
 def text(ctx, en, zh=None):
@@ -48,8 +55,21 @@ def cards(items):
     st.html(f'<div class="oqp-workflow-metrics">{body}</div>')
 
 
+def evidence_context():
+    query = st.query_params
+    if not any(query.get_all(key) for key in HANDOFF_KEYS):
+        return None
+    return (
+        all(query.get_all(key) == [value] for key, value in OPERATIONS_EVIDENCE.items())
+        and query.get_all("record") in ([], [DEFAULT_FACTOR])
+        and not any(query.get_all(key) for key in ("run", "lookback", "cost_bps"))
+    )
+
+
 def factor_context():
-    values = st.query_params.get_all("record") or st.query_params.get_all("factor")
+    if evidence_context() is True:
+        return DEFAULT_FACTOR
+    values = st.query_params.get_all("record")
     return values[0] if len(values) == 1 and values[0] in FACTORS else DEFAULT_FACTOR
 
 
@@ -63,6 +83,8 @@ def navigation_context():
 
 
 def requested_run():
+    if evidence_context() is not None:
+        return None
     values = st.query_params.get_all("run")
     return values[0] if len(values) == 1 and len(values[0]) == 64 else None
 
@@ -314,12 +336,14 @@ def results(ctx):
     st.title(text(ctx, "Results & Validation", "结果与验证"))
     panel, fingerprint, _ = _release_panel()
     ids = list(FACTORS)
+    if evidence_context() is False:
+        st.info("This Operations link does not match the published simulated baseline.")
     incoming = factor_context()
     factor_key = f"native-result-factor-{incoming}"
 
     def change_factor():
         st.query_params["record"] = st.session_state[factor_key]
-        for name in ("run", "lookback", "cost_bps"):
+        for name in (*HANDOFF_KEYS, "run", "lookback", "cost_bps"):
             if name in st.query_params:
                 del st.query_params[name]
 
@@ -334,7 +358,7 @@ def results(ctx):
 
     def change_run():
         st.query_params["record"] = selected
-        for name in ("lookback", "cost_bps"):
+        for name in (*HANDOFF_KEYS, "lookback", "cost_bps"):
             if name in st.query_params:
                 del st.query_params[name]
         st.query_params.update(run_query(st.session_state[run_key]))
@@ -353,8 +377,8 @@ def results(ctx):
             render_reader(record, scores, source, lineage, source_panel=render_source, expand_portfolio=False)
         operations = os.environ.get("ADMISSIONS_OPERATIONS_URL")
         if operations and lineage.get("evidence_id") == f"SIM-EVIDENCE-{DEFAULT_FACTOR}-V1":
-            query = urlencode({"factor": selected, "instrument": "SIM-EQ-001", "evidence": lineage["evidence_id"]})
-            st.link_button("Open the linked simulated Operations plan", operations.rstrip("/") + "/plan?" + query)
+            query = urlencode(OPERATIONS_EVIDENCE)
+            st.link_button("Open the linked simulated Operations plan", operations.rstrip("/") + "/plan/?" + query)
         with st.expander("Draft an interpretation linked to this result"):
             review_editor(lineage)
         link(ctx, "Forward", "Replay this evaluation by date", record=selected, run=chosen)
