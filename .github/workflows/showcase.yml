@@ -21,3 +21,27 @@ jobs:
       - run: python -m qa.admissions.reconcile
       - run: python -m showcase.export_fixtures "${RUNNER_TEMP}/fixtures" --include-baselines
       - run: diff -r showcase/fixtures "${RUNNER_TEMP}/fixtures"
+
+  native-operations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24.19.0"
+          cache: npm
+          cache-dependency-path: showcase/native_operations/package-lock.json
+      - run: python -m pip install -r showcase/requirements.txt
+      - run: python -m showcase.native_integration.verify_replay
+      - run: npm ci --no-audit --no-fund
+        working-directory: showcase/native_operations
+      - name: Build the native static export
+        env:
+          ADMISSIONS_OPERATIONS_BASE_PATH: /alpha-factory
+          NEXT_PUBLIC_ADMISSIONS_RESEARCH_URL: https://alpha-factory-showcase.streamlit.app
+        run: showcase/native_integration/build_operations.sh "${RUNNER_TEMP}/native-operations"
