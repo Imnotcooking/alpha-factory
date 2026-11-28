@@ -2,8 +2,9 @@
 
 Alpha Factory is a modular quantitative research and trading
 operations platform. It combines reproducible factor research, taxonomy-aware
-backtesting, portfolio and options analytics, paper-trading controls, account
-ledgers, and two Streamlit dashboards.
+backtesting, portfolio and options analytics, paper-trading controls,
+and account ledgers. The public admissions apps use Streamlit for Research and
+Next.js for Operations. The original CLI demo launches legacy Streamlit dashboards.
 
 The installed command and Python namespace remain `oqp` for compatibility.
 They are technical identifiers, not the public project name.
@@ -14,9 +15,15 @@ They are technical identifiers, not the public project name.
 
 Explore one fictional equity study with ten factor evaluations, then follow
 its evidence into a simulated portfolio plan and monitoring. The showcase
-runs the native Research workflow in Streamlit and the native Operations dashboard from a static Next.js export. Both use only simulated data.
+runs the native Research workflow and the native Operations dashboard. Both use
+only simulated data.
 
-[Open the live showcase](https://alpha-factory-showcase.streamlit.app/) ·
+Public Operations covers Home, holdings, equity detail, concentration and
+drawdown, staged plans, and historical replay. Calendar, watchlist, journal,
+DCF, and expanded benchmark analysis are outside this release.
+
+[Research](https://alpha-factory-showcase.streamlit.app/) ·
+[Operations](https://imnotcooking.github.io/alpha-factory/) ·
 [Native walkthrough and reproducibility guide](showcase/native_integration/README.md)
 
 ## Platform At A Glance
