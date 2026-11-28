@@ -4,7 +4,7 @@ Simulated data · Educational demonstration
 
 Both applications consume the canonical seeded synthetic market. Use dataset `sim-equity-v1`, project `SIM-PROJECT-EQUITY-01`, account `SIM-ACCOUNT-01`, and existing instrument identifiers from the shared fixture. Preserve the existing `showcase/CONTRACT.md` assumptions and publication lag.
 
-The first integrated pathway is the saved 12–1 momentum baseline for issuer `SIM-EQ-001`. The plan contains `SIM-EVIDENCE-momentum_12_1-V1` and may be opened only through the synthetic application. Research opens the baseline in **Results & Validation → Logic & results**. Operations opens the matching plan in **Plans**. Each page displays the evidence and instrument identity. The linked evidence is the immutable baseline. A changed cost or lookback produces a distinct evaluation and cannot be substituted for that baseline.
+The first integrated pathway is the saved 12–1 momentum baseline for issuer `SIM-EQ-001`. The plan contains `SIM-EVIDENCE-momentum_12_1-V1` and may be opened only through the synthetic application. Research opens the baseline in **Results & Validation → Logic & results**. Operations opens the matching plan in **Plans**. Each page displays the evidence and instrument identity. Operations may also link any other published baseline for a fictional issuer using the same fields. The Research workspace exposes the guided Operations plan from the saved momentum baseline. The linked evidence is the immutable baseline. A changed cost or lookback produces a distinct evaluation and cannot be substituted for that baseline.
 
 Use the same query fields in both directions:
 
