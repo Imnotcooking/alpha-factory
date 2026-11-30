@@ -1,4 +1,4 @@
-"""Public entry and timed walkthrough for an admissions reviewer."""
+"""Public entry and timed walkthrough for a new visitor."""
 
 from html import escape
 from urllib.parse import urlencode

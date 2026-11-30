@@ -6,6 +6,31 @@ the canonical implementation of a reusable engine.
 
 ## Start Here
 
+Start with the [synthetic factor evidence walkthrough](showcase/synthetic_factor_evidence.ipynb)
+to reproduce the public workspace's prespecified Research momentum baseline, inspect held-out evaluation
+windows, and follow the official baseline into simulated Operations. The notebook
+runs against the public seeded generator with Python 3.12. It needs no credentials
+or external data and ships with cleared outputs. Its run ID reflects the pinned
+evaluator dependencies and source. Compare identities before comparing metrics.
+
+From the repository root, use a fresh virtual environment:
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r showcase/requirements.txt nbconvert==7.17.2 ipykernel==7.4.0
+jupyter nbconvert --to notebook --execute notebooks/showcase/synthetic_factor_evidence.ipynb --stdout > /tmp/alpha-factory-synthetic-factor.ipynb
+```
+
+## Curriculum
+
+The phase folders cover mathematical foundations, data, pricing, alpha research,
+portfolio construction, validation, and execution. The [Phase 7 map](Phase_7_Research_Projects/README.md)
+indexes integrated projects. Check each example's dependencies, data source and
+reproduction instructions before running it. Saved outputs may reflect an earlier
+environment and should be treated as historical. The synthetic walkthrough above
+is the supported starting point for reproducing a hosted result.
+
 Each committed project should provide its own README with the hypothesis,
 dataset contract, protocol, and reproduction command.
 

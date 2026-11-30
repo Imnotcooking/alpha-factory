@@ -19,6 +19,7 @@ from showcase.research.ui import (
 from showcase.operations.fixtures import GUIDED_SYMBOL, evidence_id
 from showcase.synthetic import DISCLOSURE, PROJECT_ID, SEED, VERSION, generate
 from .source_reader import render as render_source
+from .methods import render as render_methods
 from .learner import findings, interpretation, reopen_interpretation, replay_prefix, test_period
 
 
@@ -213,6 +214,7 @@ def overview(ctx):
         f"<h1>{escape(text(ctx, 'Research overview', '研究总览'))}</h1>"
         f"<p>{escape(PROJECT_TITLE)}</p></section>"
     )
+    link(ctx, "Start", text(ctx, "Start here", "从这里开始"))
     link(ctx, "Projects", text(ctx, "Continue project →", "继续项目 →"))
     cards([
         (text(ctx, "Projects", "项目"), 1, VERSION),
@@ -230,6 +232,28 @@ def overview(ctx):
         st.write(QUESTION)
         link(ctx, "Data", text(ctx, "Review data & assumptions →", "查看数据与假设 →"))
         link(ctx, "Lab", text(ctx, "Open Experiment Lab →", "打开实验工具 →"))
+        st.link_button(
+            text(ctx, "Reproduce the synthetic baseline", "复现模拟基准"),
+            "https://github.com/Imnotcooking/alpha-factory/blob/main/"
+            "notebooks/showcase/synthetic_factor_evidence.ipynb",
+        )
+
+
+def start(ctx):
+    st.title(text(ctx, "Start here", "从这里开始"))
+    st.write("Follow one fictional equity study from a research question to an evaluated factor and a simulated portfolio plan.")
+    st.markdown(
+        "1. Open **Data & Assumptions** to explore the inputs, data quality and publication dates.\n"
+        "2. Open the saved **12–1 momentum** result. Choose **How this run is built** to inspect "
+        "the feature, time splits, coverage and costs.\n"
+        "3. Read the study report, then follow the linked baseline into the Operations replay."
+    )
+    panel, fingerprint, _ = _release_panel()
+    _, _, _, lineage = _study(panel, baseline(DEFAULT_FACTOR), fingerprint)
+    link(ctx, "Data", "Explore this study’s data", record=DEFAULT_FACTOR, run=lineage["run_id"])
+    link(ctx, "Results", "Open the saved momentum result", record=DEFAULT_FACTOR, run=lineage["run_id"])
+    link(ctx, "Lab", "Explore all ten educational factors", record=DEFAULT_FACTOR)
+    st.caption("Simulated data only. Anyone can follow this walkthrough without credentials.")
 
 
 def projects(ctx):
@@ -272,13 +296,12 @@ def data(ctx):
     with st.expander("Generator assumptions and planted relationships"):
         st.write(DATA_DESCRIPTION)
     st.write("Score at the close, enter at the following close, and measure five subsequent sessions. Use only filings published by the signal date.")
-    st.dataframe([
-        {"Window": name, "From": closes.index[index].date()}
-        for name, index in (("Development", 252), ("Validation", int(len(closes)*.6)), ("Test", int(len(closes)*.8)))
-    ], hide_index=True)
     st.line_chart(closes.div(closes.iloc[0]).mean(axis=1).rename("Mean normalised close"))
     with st.expander("Dataset identity and source proof"):
         st.json({"project": PROJECT_ID, "dataset_version": VERSION, "seed": SEED, "sha256": fingerprint})
+    bundle = run_context(panel, fingerprint, factor_context())
+    render_methods(panel, bundle, initial="Data quality", key=f"data-methods-{bundle[3]['run_id']}")
+    link(ctx, "Results", "Open this run’s results", record=bundle[3]["config"]["factor"], run=bundle[3]["run_id"])
 
 
 def lab(ctx):
@@ -390,17 +413,21 @@ def results(ctx):
                "Portfolio returns also depend on position weights, turnover and costs.")
     link(ctx, "Papers", "Next · Read the study report", record=selected, run=chosen)
     study_path(ctx, selected, chosen)
-    mode = st.radio("Result view", ["Logic & results", "Saved rows", "Compare"], horizontal=True)
+    mode = st.radio("Result view", ["Logic & results", "How this run is built", "Saved rows", "Compare"], horizontal=True)
     if mode == "Logic & results":
         with st.container(key="r18_split"):
             render_reader(record, scores, source, lineage, instrument=handoff[1] if handoff else None,
                           source_panel=render_source, expand_portfolio=False)
-        operations = os.environ.get("ADMISSIONS_OPERATIONS_URL") or ctx.get("public_operations_url")
+        operations = (os.environ.get("ALPHA_FACTORY_OPERATIONS_URL")
+                      or os.environ.get("ADMISSIONS_OPERATIONS_URL") or ctx.get("public_operations_url"))
         if operations and lineage.get("evidence_id") == f"SIM-EVIDENCE-{DEFAULT_FACTOR}-V1":
             query = urlencode(OPERATIONS_EVIDENCE)
             st.link_button("Open the linked simulated Operations plan", operations.rstrip("/") + "/plan/?" + query)
         with st.expander("Draft an interpretation linked to this result"):
             review_editor(lineage)
+        link(ctx, "Forward", "Replay this evaluation by date", record=selected, run=chosen)
+    elif mode == "How this run is built":
+        render_methods(panel, runs[chosen], key=f"result-methods-{chosen}")
         link(ctx, "Forward", "Replay this evaluation by date", record=selected, run=chosen)
     elif mode == "Saved rows":
         st.dataframe(test_period(record).assign(disclosure=DISCLOSURE), hide_index=True)

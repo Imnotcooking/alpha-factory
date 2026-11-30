@@ -21,6 +21,10 @@ PRIMARY = (
 )
 
 
+START = ("Start", "Start here", "从这里开始", workflow.start)
+ROUTES = (*PRIMARY, START)
+
+
 WORKFLOW_NEXT = {
     "Projects": ("Data", "Review study data", "查看研究数据"),
     "Data": ("Lab", "Open the factor library", "打开因子库"),
@@ -30,7 +34,7 @@ WORKFLOW_NEXT = {
 
 def render_workflow_context(ctx, route):
     """Show current study context and keep its selected factor in the next step."""
-    label, translated = next((en, zh) for name, en, zh, _ in PRIMARY if name == route)
+    label, translated = next((en, zh) for name, en, zh, _ in ROUTES if name == route)
     section = escape(workflow.text(ctx, label, translated))
     study = escape(workflow.text(ctx, "Equity signals", "股票因子"))
     with st.container(key="native-research-context"):
@@ -69,7 +73,7 @@ def main(public_operations_url=None):
         )
 
     ctx = {"project": project, "lang": language, "pages": {}, "public_operations_url": public_operations_url}
-    for route, label, translated, render in PRIMARY:
+    for route, label, translated, render in ROUTES:
         def page(render=render, route=route):
             render_workflow_context(ctx, route)
             render(ctx)

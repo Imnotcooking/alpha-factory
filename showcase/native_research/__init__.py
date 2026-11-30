@@ -1,1 +1,1 @@
-"""Admissions adapter for the Research dashboard's workflow and styles."""
+"""Synthetic teaching adapter for the Research dashboard's workflow and styles."""

@@ -7,11 +7,37 @@ It is designed both as a working research platform and as reproducible evidence
 of quantitative engineering practice. The public identity is institution-neutral;
 `oqp` remains only the stable Python package and command namespace.
 
-This document is the complete current architecture checkpoint. The repository
+This document is an architecture checkpoint for the broader repository. The repository
 is organized around two dashboard surfaces backed by shared, testable modules
 under `src/oqp`: a research lab and a unified operations cockpit. It describes
 the intended ownership boundaries as well as the parts that are already wired,
 still guarded, or deliberately kept private.
+
+## Hosted research and portfolio workspaces
+
+| Component | Deployment and responsibility |
+| --- | --- |
+| Research | [Streamlit entry point](showcase/app.py) on Streamlit Community Cloud. [Page navigation](showcase/native_research/navigation.py) retains project, factor and run context. The public adapter uses the synthetic study package under `showcase/research/`. |
+| Research data and audit | [Synthetic generator](showcase/synthetic.py), [panel adapter](showcase/research/panel.py), [factor registry](showcase/research/factors.py), [evaluator](showcase/research/study.py), [run archive](showcase/research/export.py) and [pipeline reader](showcase/native_research/methods.py). The reader inspects the same scores and period rows as Results. |
+| Operations | [Next.js workspace](showcase/native_operations/) statically exported to GitHub Pages. Its [export](showcase/native_operations/export_market.py) supplies seeded market inputs. The [tab-local replay](showcase/native_operations/lib/operations-replay.ts) reconciles simulated cash, positions, fills and NAV. |
+| Cross-app evidence | [Contract](showcase/native_integration/CONTRACT.md) defines project, instrument, factor and baseline evidence fields. Alternative Research configurations get their own run IDs. Only the curated momentum baseline opens the guided plan from Research. |
+
+Research results are reproducible from the same seed, configuration and package
+versions, including NumPy and pandas. Data, factor source, registry and evaluator
+digests form part of the run identity. The [notebook](notebooks/showcase/synthetic_factor_evidence.ipynb)
+imports the same public evaluator. Research interpretation drafts stay in the
+visitor's Streamlit session and can be exported and reopened by run ID.
+Operations edits and replay use tab-local state with a reset. The two workspaces
+require no shared mutable server state, provider credentials or order endpoints.
+
+The remainder describes the broader framework. `src/oqp/` and the legacy CLI
+dashboards supply reusable components and integrations for other deployments.
+The public workspaces do not wire in the broker, live provider, private ledger,
+private note store, or every framework backtest and risk module. Provider-specific
+identity history, exchange calendars, corporate-action and FX cleaning, and
+restatement-aware availability require their own verified adapters. A shared
+presentation model can display private run metadata supplied by those verified
+engines without inheriting any of the public simulation assumptions.
 
 ## Architecture Principles
 

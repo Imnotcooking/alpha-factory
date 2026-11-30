@@ -1,4 +1,4 @@
-"""Standalone public-safe preview of the admissions Research dashboard."""
+"""Standalone preview of the public Research workspace."""
 
 from pathlib import Path
 import sys

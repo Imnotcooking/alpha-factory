@@ -1,32 +1,52 @@
 # Alpha Factory
 
-Alpha Factory is a modular quantitative research and trading
-operations platform. It combines reproducible factor research, taxonomy-aware
-backtesting, portfolio and options analytics, paper-trading controls,
-and account ledgers. The public admissions apps use Streamlit for Research and
-Next.js for Operations. The original CLI demo launches legacy Streamlit dashboards.
+Alpha Factory is a quantitative research and portfolio platform. Try the public
+Research and Operations workspaces with a fictional equity market, then explore
+the repository's reusable research, data and portfolio components.
 
-The installed command and Python namespace remain `oqp` for compatibility.
-They are technical identifiers, not the public project name.
-
-## Admissions showcase
+## Start with the public workspaces
 
 **Simulated data · Educational demonstration**
 
-Explore one fictional equity study with ten factor evaluations, then follow
-its evidence into a simulated portfolio plan and monitoring. The showcase
-runs the native Research workflow and the native Operations dashboard. Both use
-only simulated data.
-
-Public Operations covers Home, holdings, equity detail, concentration and
-drawdown, staged plans, and historical replay. Calendar, watchlist, journal,
-DCF, and expanded benchmark analysis are outside this release.
-
 [Research](https://alpha-factory-showcase.streamlit.app/) ·
 [Operations](https://imnotcooking.github.io/alpha-factory/) ·
-[Native walkthrough and reproducibility guide](showcase/native_integration/README.md)
+[Local quickstart](showcase/native_integration/README.md) ·
+[Synthetic factor notebook](notebooks/showcase/synthetic_factor_evidence.ipynb)
 
-## Platform At A Glance
+In Research, choose **Start here**, then open the saved **12–1 momentum** run.
+Select **How this run is built** to inspect its inputs, timing, feature, test
+windows and costs. Use Experiment Lab to explore all ten educational factors.
+The saved momentum baseline links to a curated Operations plan. Operations
+covers Home, holdings and equity detail, concentration and drawdown, plan review
+and historical replay. Trading is off.
+
+### How the public pipeline works
+
+```mermaid
+flowchart LR
+    G[Seeded fictional prices and filings] --> Q[Validate and align by publication date]
+    Q --> F[Calculate and rank a factor]
+    F --> B[Evaluate five-session returns and trading costs]
+    B --> R[Research results, source and interpretation]
+    R -. Saved baseline evidence .-> O[Simulated plan and replay]
+    G --> O
+```
+
+| Stage | What the public implementation does |
+| --- | --- |
+| Inputs and quality | [Generator](showcase/synthetic.py) creates a fixed 48-issuer USD universe. The [panel adapter](showcase/research/panel.py) rolls four available quarters and aligns filings by issuer and publication date. [Evaluator validation](showcase/research/study.py) rejects duplicate keys and invalid prices or volumes. The dashboard quality report counts observations and illustrates rejection with separate teaching fixtures. |
+| Features and timing | [Factor registry](showcase/research/factors.py) defines ten signals. The evaluator scores at the close, enters at the next close, and exits five sessions later. It uses chronological development, validation and test splits with a shared warm-up and windows wholly inside their split. |
+| Accounting and results | The evaluator equally weights the top score quintile, rebalances against drifted weights, deducts a cost on total absolute weight changes and compares with the equal-weight universe. Results include rank IC and a block-bootstrap interval. [Learner and replay](showcase/native_research/learner.py) consume the exact run rows. |
+| Reproduction and monitoring | [Tests](showcase/tests) and [independent reconciliation](qa/admissions/reconcile.py) check the Research and Operations calculations. The [notebook](notebooks/showcase/synthetic_factor_evidence.ipynb) reproduces the saved momentum run using the [pinned showcase packages](showcase/requirements.txt). The [evidence contract](showcase/native_integration/CONTRACT.md) connects baseline results to a separate simulated USD-cent Operations ledger. |
+
+The calendar uses weekdays including exchange holidays. The data has no
+corporate actions, delistings, provider revision history or FX normalization.
+The publication lag demonstrates information availability inside the simulation.
+Real-market point-in-time completeness requires evidence from the source.
+Public Research drafts belong to the visitor's session. Download a draft and
+reopen it against the matching run to keep your interpretation.
+
+## Repository components
 
 Alpha Factory has two primary user surfaces:
 
@@ -47,7 +67,7 @@ The original command-line demo creates a
 deterministic synthetic market, research ledger, trade history, option chain,
 and read-only account history under `runtime/demo/`. It does not require API
 keys, IBKR, QMT, or a brokerage account. Its research summaries include
-illustrative fixtures. The admissions showcase computes its own results from
+illustrative fixtures. The public workspaces compute its own results from
 versioned synthetic inputs.
 
 ## Original command-line demo
@@ -184,12 +204,12 @@ the research record rather than details removed after the fact. The integrated
 programmes are indexed in the
 [Phase 7 research map](notebooks/Phase_7_Research_Projects/README.md).
 
-Each notebook records or inherits a dataset contract, universe, date range,
-parameters, seed, and reproduction path. Once an experiment becomes reusable,
-its implementation moves into `src/oqp/`, its verification moves into `tests/`,
-and generated data or model artifacts remain under ignored `runtime/` paths.
-The notebook remains the explanatory research narrative, not a second
-production pipeline.
+The curriculum includes examples with separate dependencies and data contracts.
+For a credential-free walkthrough that computes a Research workspace baseline,
+start with the [synthetic factor notebook](notebooks/showcase/synthetic_factor_evidence.ipynb).
+Its [setup and execution instructions](notebooks/README.md) use the showcase's
+pinned Python dependencies. Curriculum notebooks are outside the showcase's
+runtime and reproducibility checks.
 
 ## Repository Map
 

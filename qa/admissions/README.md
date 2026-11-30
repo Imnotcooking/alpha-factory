@@ -1,4 +1,4 @@
-# Admissions showcase acceptance
+# Synthetic workspace acceptance
 
 Use the integrated synthetic showcase and the versions pinned in `showcase/requirements.txt`.
 From the repository root, start a local-only preview:
@@ -11,7 +11,7 @@ In a separate terminal, run:
 
 ```sh
 PYTHONPATH=. python qa/admissions/reconcile.py > reconciliation.json
-QA_RECONCILIATION=reconciliation.json QA_JOURNEY=1 node qa/admissions/browser.mjs http://127.0.0.1:18658 ./admissions-evidence
+QA_RECONCILIATION=reconciliation.json QA_JOURNEY=1 node qa/admissions/browser.mjs http://127.0.0.1:18658 ./synthetic-workspace-evidence
 ```
 
 The browser check uses Node 22 or newer and Chrome. Set `CHROME_BIN` to the Chrome executable
