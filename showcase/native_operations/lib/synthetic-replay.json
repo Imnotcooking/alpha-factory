@@ -882,9 +882,9 @@
         "as_of": "2025-11-13T23:55:00Z",
         "currency": "USD",
         "net_liquidation": 93987.72,
-        "cash": 25334.02,
+        "cash": 23834.02,
         "daily_pnl": -1226.96,
-        "position_count": 4
+        "position_count": 5
       },
       "positions": [
         {
@@ -906,6 +906,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 18263.8
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1500.0
         }
       ],
       "plan": {
@@ -934,10 +939,10 @@
         "date": "2025-11-14",
         "as_of": "2025-11-14T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 93926.08,
-        "cash": 25334.02,
-        "daily_pnl": -61.64,
-        "position_count": 4
+        "net_liquidation": 93915.28,
+        "cash": 23834.02,
+        "daily_pnl": -72.44,
+        "position_count": 5
       },
       "positions": [
         {
@@ -959,6 +964,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 18350.72
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1489.2
         }
       ],
       "plan": {
@@ -987,10 +997,10 @@
         "date": "2025-11-17",
         "as_of": "2025-11-17T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 93120.36,
-        "cash": 24338.62,
-        "daily_pnl": -805.72,
-        "position_count": 4
+        "net_liquidation": 93105.21,
+        "cash": 22838.62,
+        "daily_pnl": -810.07,
+        "position_count": 5
       },
       "positions": [
         {
@@ -1012,6 +1022,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 17960.64
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1484.85
         }
       ],
       "plan": {
@@ -1040,10 +1055,10 @@
         "date": "2025-11-18",
         "as_of": "2025-11-18T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 92347.25,
-        "cash": 24338.62,
-        "daily_pnl": -773.11,
-        "position_count": 4
+        "net_liquidation": 92325.5,
+        "cash": 22838.62,
+        "daily_pnl": -779.71,
+        "position_count": 5
       },
       "positions": [
         {
@@ -1065,6 +1080,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 17971.24
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1478.25
         }
       ],
       "plan": {
@@ -1093,10 +1113,10 @@
         "date": "2025-11-19",
         "as_of": "2025-11-19T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 93009.46,
-        "cash": 24338.62,
-        "daily_pnl": 662.21,
-        "position_count": 4
+        "net_liquidation": 93011.56,
+        "cash": 22838.62,
+        "daily_pnl": 686.06,
+        "position_count": 5
       },
       "positions": [
         {
@@ -1118,6 +1138,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 18134.48
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1502.1
         }
       ],
       "plan": {
@@ -1146,10 +1171,10 @@
         "date": "2025-11-20",
         "as_of": "2025-11-20T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 93698.68,
-        "cash": 24338.62,
-        "daily_pnl": 689.22,
-        "position_count": 4
+        "net_liquidation": 93707.98,
+        "cash": 22838.62,
+        "daily_pnl": 696.42,
+        "position_count": 5
       },
       "positions": [
         {
@@ -1171,6 +1196,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 18448.24
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1509.3
         }
       ],
       "plan": {
@@ -1199,10 +1229,10 @@
         "date": "2025-11-21",
         "as_of": "2025-11-21T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 93983.28,
-        "cash": 24338.62,
-        "daily_pnl": 284.6,
-        "position_count": 4
+        "net_liquidation": 93987.18,
+        "cash": 22838.62,
+        "daily_pnl": 279.2,
+        "position_count": 5
       },
       "positions": [
         {
@@ -1224,6 +1254,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 18414.32
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1503.9
         }
       ],
       "plan": {
@@ -1252,10 +1287,10 @@
         "date": "2025-11-24",
         "as_of": "2025-11-24T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 93369.45,
-        "cash": 24338.62,
-        "daily_pnl": -613.83,
-        "position_count": 4
+        "net_liquidation": 93373.2,
+        "cash": 22838.62,
+        "daily_pnl": -613.98,
+        "position_count": 5
       },
       "positions": [
         {
@@ -1277,6 +1312,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 18670.84
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1503.75
         }
       ],
       "plan": {
@@ -1305,10 +1345,10 @@
         "date": "2025-11-25",
         "as_of": "2025-11-25T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 94498.66,
-        "cash": 24338.62,
-        "daily_pnl": 1129.21,
-        "position_count": 4
+        "net_liquidation": 94527.31,
+        "cash": 22838.62,
+        "daily_pnl": 1154.11,
+        "position_count": 5
       },
       "positions": [
         {
@@ -1330,6 +1370,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 18986.72
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1528.65
         }
       ],
       "plan": {
@@ -1358,10 +1403,10 @@
         "date": "2025-11-26",
         "as_of": "2025-11-26T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 94034.96,
-        "cash": 24338.62,
-        "daily_pnl": -463.7,
-        "position_count": 4
+        "net_liquidation": 94055.36,
+        "cash": 22838.62,
+        "daily_pnl": -471.95,
+        "position_count": 5
       },
       "positions": [
         {
@@ -1383,6 +1428,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 18694.16
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1520.4
         }
       ],
       "plan": {
@@ -1411,10 +1461,10 @@
         "date": "2025-11-27",
         "as_of": "2025-11-27T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 95521.78,
-        "cash": 24338.62,
-        "daily_pnl": 1486.82,
-        "position_count": 4
+        "net_liquidation": 95572.78,
+        "cash": 22838.62,
+        "daily_pnl": 1517.42,
+        "position_count": 5
       },
       "positions": [
         {
@@ -1436,6 +1486,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 19304.72
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1551.0
         }
       ],
       "plan": {
@@ -1464,10 +1519,10 @@
         "date": "2025-11-28",
         "as_of": "2025-11-28T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 95622.48,
-        "cash": 24338.62,
-        "daily_pnl": 100.7,
-        "position_count": 4
+        "net_liquidation": 95683.38,
+        "cash": 22838.62,
+        "daily_pnl": 110.6,
+        "position_count": 5
       },
       "positions": [
         {
@@ -1489,6 +1544,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 19357.72
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1560.9
         }
       ],
       "plan": {
@@ -1517,10 +1577,10 @@
         "date": "2025-12-01",
         "as_of": "2025-12-01T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 96107.57,
-        "cash": 24338.62,
-        "daily_pnl": 485.09,
-        "position_count": 4
+        "net_liquidation": 96163.82,
+        "cash": 22838.62,
+        "daily_pnl": 480.44,
+        "position_count": 5
       },
       "positions": [
         {
@@ -1542,6 +1602,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 19830.48
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1556.25
         }
       ],
       "plan": {
@@ -1570,10 +1635,10 @@
         "date": "2025-12-02",
         "as_of": "2025-12-02T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 96125.6,
-        "cash": 24338.62,
-        "daily_pnl": 18.03,
-        "position_count": 4
+        "net_liquidation": 96191.6,
+        "cash": 22838.62,
+        "daily_pnl": 27.78,
+        "position_count": 5
       },
       "positions": [
         {
@@ -1595,6 +1660,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 19843.2
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1566.0
         }
       ],
       "plan": {
@@ -1623,10 +1693,10 @@
         "date": "2025-12-03",
         "as_of": "2025-12-03T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 95963.24,
-        "cash": 24338.62,
-        "daily_pnl": -162.36,
-        "position_count": 4
+        "net_liquidation": 96022.94,
+        "cash": 22838.62,
+        "daily_pnl": -168.66,
+        "position_count": 5
       },
       "positions": [
         {
@@ -1648,6 +1718,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 19981.0
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1559.7
         }
       ],
       "plan": {
@@ -1676,10 +1751,10 @@
         "date": "2025-12-04",
         "as_of": "2025-12-04T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 96564.16,
-        "cash": 24338.62,
-        "daily_pnl": 600.92,
-        "position_count": 4
+        "net_liquidation": 96621.31,
+        "cash": 22838.62,
+        "daily_pnl": 598.37,
+        "position_count": 5
       },
       "positions": [
         {
@@ -1701,6 +1776,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 20106.08
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1557.15
         }
       ],
       "plan": {
@@ -1729,10 +1809,10 @@
         "date": "2025-12-05",
         "as_of": "2025-12-05T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 97890.63,
-        "cash": 24338.62,
-        "daily_pnl": 1326.47,
-        "position_count": 4
+        "net_liquidation": 97963.98,
+        "cash": 22838.62,
+        "daily_pnl": 1342.67,
+        "position_count": 5
       },
       "positions": [
         {
@@ -1754,6 +1834,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 20413.48
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1573.35
         }
       ],
       "plan": {
@@ -1782,10 +1867,10 @@
         "date": "2025-12-08",
         "as_of": "2025-12-08T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 97463.31,
-        "cash": 24338.62,
-        "daily_pnl": -427.32,
-        "position_count": 4
+        "net_liquidation": 97537.26,
+        "cash": 22838.62,
+        "daily_pnl": -426.72,
+        "position_count": 5
       },
       "positions": [
         {
@@ -1807,6 +1892,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 20498.28
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1573.95
         }
       ],
       "plan": {
@@ -1835,10 +1925,10 @@
         "date": "2025-12-09",
         "as_of": "2025-12-09T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 98037.3,
-        "cash": 24338.62,
-        "daily_pnl": 573.99,
-        "position_count": 4
+        "net_liquidation": 98130.45,
+        "cash": 22838.62,
+        "daily_pnl": 593.19,
+        "position_count": 5
       },
       "positions": [
         {
@@ -1860,6 +1950,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 20419.84
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1593.15
         }
       ],
       "plan": {
@@ -1888,10 +1983,10 @@
         "date": "2025-12-10",
         "as_of": "2025-12-10T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 97834.63,
-        "cash": 24338.62,
-        "daily_pnl": -202.67,
-        "position_count": 4
+        "net_liquidation": 97911.13,
+        "cash": 22838.62,
+        "daily_pnl": -219.32,
+        "position_count": 5
       },
       "positions": [
         {
@@ -1913,6 +2008,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 19949.2
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1576.5
         }
       ],
       "plan": {
@@ -1941,10 +2041,10 @@
         "date": "2025-12-11",
         "as_of": "2025-12-11T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 97948.46,
-        "cash": 24338.62,
-        "daily_pnl": 113.83,
-        "position_count": 4
+        "net_liquidation": 98024.66,
+        "cash": 22838.62,
+        "daily_pnl": 113.53,
+        "position_count": 5
       },
       "positions": [
         {
@@ -1966,6 +2066,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 20366.84
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1576.2
         }
       ],
       "plan": {
@@ -1994,10 +2099,10 @@
         "date": "2025-12-12",
         "as_of": "2025-12-12T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 99131.15,
-        "cash": 24338.62,
-        "daily_pnl": 1182.69,
-        "position_count": 4
+        "net_liquidation": 99226.4,
+        "cash": 22838.62,
+        "daily_pnl": 1201.74,
+        "position_count": 5
       },
       "positions": [
         {
@@ -2019,6 +2124,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 20629.72
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1595.25
         }
       ],
       "plan": {
@@ -2047,10 +2157,10 @@
         "date": "2025-12-15",
         "as_of": "2025-12-15T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 98060.01,
-        "cash": 24338.62,
-        "daily_pnl": -1071.14,
-        "position_count": 4
+        "net_liquidation": 98144.16,
+        "cash": 22838.62,
+        "daily_pnl": -1082.24,
+        "position_count": 5
       },
       "positions": [
         {
@@ -2072,6 +2182,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 20288.4
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1584.15
         }
       ],
       "plan": {
@@ -2100,10 +2215,10 @@
         "date": "2025-12-16",
         "as_of": "2025-12-16T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 98572.72,
-        "cash": 24338.62,
-        "daily_pnl": 512.71,
-        "position_count": 4
+        "net_liquidation": 98668.12,
+        "cash": 22838.62,
+        "daily_pnl": 523.96,
+        "position_count": 5
       },
       "positions": [
         {
@@ -2125,6 +2240,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 20407.12
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1595.4
         }
       ],
       "plan": {
@@ -2153,10 +2273,10 @@
         "date": "2025-12-17",
         "as_of": "2025-12-17T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 99343.3,
-        "cash": 24338.62,
+        "net_liquidation": 99438.7,
+        "cash": 22838.62,
         "daily_pnl": 770.58,
-        "position_count": 4
+        "position_count": 5
       },
       "positions": [
         {
@@ -2178,6 +2298,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 20807.8
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1595.4
         }
       ],
       "plan": {
@@ -2206,10 +2331,10 @@
         "date": "2025-12-18",
         "as_of": "2025-12-18T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 99754.99,
-        "cash": 24338.62,
-        "daily_pnl": 411.69,
-        "position_count": 4
+        "net_liquidation": 99858.04,
+        "cash": 22838.62,
+        "daily_pnl": 419.34,
+        "position_count": 5
       },
       "positions": [
         {
@@ -2231,6 +2356,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 20659.4
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1603.05
         }
       ],
       "plan": {
@@ -2259,10 +2389,10 @@
         "date": "2025-12-19",
         "as_of": "2025-12-19T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 98652.57,
-        "cash": 24338.62,
-        "daily_pnl": -1102.42,
-        "position_count": 4
+        "net_liquidation": 98749.77,
+        "cash": 22838.62,
+        "daily_pnl": -1108.27,
+        "position_count": 5
       },
       "positions": [
         {
@@ -2284,6 +2414,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 20739.96
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1597.2
         }
       ],
       "plan": {
@@ -2312,10 +2447,10 @@
         "date": "2025-12-22",
         "as_of": "2025-12-22T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 99604.87,
-        "cash": 24338.62,
-        "daily_pnl": 952.3,
-        "position_count": 4
+        "net_liquidation": 99731.92,
+        "cash": 22838.62,
+        "daily_pnl": 982.15,
+        "position_count": 5
       },
       "positions": [
         {
@@ -2337,6 +2472,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 20458.0
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1627.05
         }
       ],
       "plan": {
@@ -2365,10 +2505,10 @@
         "date": "2025-12-23",
         "as_of": "2025-12-23T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 100377.17,
-        "cash": 24338.62,
-        "daily_pnl": 772.3,
-        "position_count": 4
+        "net_liquidation": 100519.22,
+        "cash": 22838.62,
+        "daily_pnl": 787.3,
+        "position_count": 5
       },
       "positions": [
         {
@@ -2390,6 +2530,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 20966.8
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1642.05
         }
       ],
       "plan": {
@@ -2418,10 +2563,10 @@
         "date": "2025-12-24",
         "as_of": "2025-12-24T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 99968.37,
-        "cash": 24338.62,
-        "daily_pnl": -408.8,
-        "position_count": 4
+        "net_liquidation": 100104.42,
+        "cash": 22838.62,
+        "daily_pnl": -414.8,
+        "position_count": 5
       },
       "positions": [
         {
@@ -2443,6 +2588,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 20915.92
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1636.05
         }
       ],
       "plan": {
@@ -2471,10 +2621,10 @@
         "date": "2025-12-25",
         "as_of": "2025-12-25T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 99344.02,
-        "cash": 24338.62,
-        "daily_pnl": -624.35,
-        "position_count": 4
+        "net_liquidation": 99462.82,
+        "cash": 22838.62,
+        "daily_pnl": -641.6,
+        "position_count": 5
       },
       "positions": [
         {
@@ -2496,6 +2646,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 20220.56
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1618.8
         }
       ],
       "plan": {
@@ -2524,10 +2679,10 @@
         "date": "2025-12-26",
         "as_of": "2025-12-26T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 99111.02,
-        "cash": 24338.62,
-        "daily_pnl": -233.0,
-        "position_count": 4
+        "net_liquidation": 99228.02,
+        "cash": 22838.62,
+        "daily_pnl": -234.8,
+        "position_count": 5
       },
       "positions": [
         {
@@ -2549,6 +2704,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 20296.88
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1617.0
         }
       ],
       "plan": {
@@ -2577,10 +2737,10 @@
         "date": "2025-12-29",
         "as_of": "2025-12-29T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 100147.99,
-        "cash": 24338.62,
-        "daily_pnl": 1036.97,
-        "position_count": 4
+        "net_liquidation": 100293.34,
+        "cash": 22838.62,
+        "daily_pnl": 1065.32,
+        "position_count": 5
       },
       "positions": [
         {
@@ -2602,6 +2762,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 20407.12
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1645.35
         }
       ],
       "plan": {
@@ -2630,10 +2795,10 @@
         "date": "2025-12-30",
         "as_of": "2025-12-30T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 100573.96,
-        "cash": 24338.62,
-        "daily_pnl": 425.97,
-        "position_count": 4
+        "net_liquidation": 100720.36,
+        "cash": 22838.62,
+        "daily_pnl": 427.02,
+        "position_count": 5
       },
       "positions": [
         {
@@ -2655,6 +2820,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 20447.4
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1646.4
         }
       ],
       "plan": {
@@ -2683,10 +2853,10 @@
         "date": "2025-12-31",
         "as_of": "2025-12-31T23:55:00Z",
         "currency": "USD",
-        "net_liquidation": 98925.87,
-        "cash": 24338.62,
-        "daily_pnl": -1648.09,
-        "position_count": 4
+        "net_liquidation": 99045.42,
+        "cash": 22838.62,
+        "daily_pnl": -1674.94,
+        "position_count": 5
       },
       "positions": [
         {
@@ -2708,6 +2878,11 @@
           "symbol": "SIM-EQ-023",
           "shares": 212,
           "value": 20091.24
+        },
+        {
+          "symbol": "SIM-FUND-MARKET",
+          "shares": 15,
+          "value": 1619.55
         }
       ],
       "plan": {

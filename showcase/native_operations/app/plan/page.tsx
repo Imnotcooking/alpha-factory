@@ -3,7 +3,7 @@
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import { Operations } from "@/components/operations";
-import { evidence, instruments, market } from "@/lib/operations-replay";
+import { evidence, market } from "@/lib/operations-replay";
 
 function PlanPage() {
   const query = useSearchParams();
@@ -17,7 +17,7 @@ function PlanPage() {
   const invalidHandoff = ["project", "instrument", "evidence", "factor", "record"].some(
     (key) => query.getAll(key).length > 1,
   ) || (project !== null && project !== market.project)
-    || (instrument !== null && !Object.hasOwn(instruments, instrument))
+    || (instrument !== null && !Object.hasOwn(market.filings, instrument))
     || (evidenceId !== null && (!attached || project === null || factorId === null || instrument === null))
     || (factor !== undefined && !Object.hasOwn(evidence, factor))
     || [factorId, record].some((requested) => requested !== null && requested !== factor);

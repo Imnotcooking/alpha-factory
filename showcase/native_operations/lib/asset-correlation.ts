@@ -1,5 +1,5 @@
 export type CorrelationAsset = {
-  asset_id: string; symbol: string; nav_weight: number; kind: "equity" | "cash";
+  asset_id: string; symbol: string; nav_weight: number; kind: "equity" | "fund" | "cash";
   can_receive: boolean; is_reserve: boolean; source: string;
 };
 export type CorrelationData = {

@@ -2,7 +2,7 @@
 import { useSyncExternalStore } from "react";
 import { fresh, market, type Replay } from "./operations-replay";
 
-const storageKey = `alpha-factory.operations.${market.version}.2`;
+const storageKey = `alpha-factory.operations.${market.version}.3`;
 const initial = fresh();
 let current: Replay | undefined;
 const listeners = new Set<() => void>();

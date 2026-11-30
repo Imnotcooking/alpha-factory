@@ -3,13 +3,14 @@
 import json
 from pathlib import Path
 
-from showcase.operations.fixtures import GUIDED_FACTOR, build_market, initial_replay
+from showcase.operations.fixtures import GUIDED_FACTOR, initial_replay
 from showcase.operations.model import ledger
+from .market_adapter import build_native_market
 from showcase.synthetic import DISCLOSURE
 
 
 def export(destination):
-    market, closes, _ = build_market()
+    market, closes, _ = build_native_market()
     replay = initial_replay(market, closes)
     initial = ledger(market, replay.cursor, replay.trades)
     previous = None

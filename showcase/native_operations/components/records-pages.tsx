@@ -2,7 +2,8 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { GlassPanel, SectionHeading } from "./primitives";
+import { journalDayHref } from "@/lib/journal-markers";
+import { SectionHeading } from "./primitives";
 import { PageSection, Table, companyUrl, routes } from "./portfolio-pages";
 import { activity, usd } from "@/lib/analytics";
 import { dateAt, disclosure, instruments, market, evidence, type Replay } from "@/lib/operations-replay";
@@ -62,13 +63,19 @@ export function JournalPage() {
   const router = useRouter();
   const selected = query.get("date");
   const day = state.points.some(row => row.date === selected) ? selected! : dateAt(state);
+  return <PageSection title="Portfolio Journal" back="/" detail="Pick a replay session. Notes use this tab’s session storage and are cleared by Reset demo on Home or Plans.">
+    <label className={styles.controls}>Replay date <select value={day} onChange={event => router.replace(journalDayHref(event.target.value), { scroll: false })}>
+      {[...state.points].reverse().map(row => <option key={row.date}>{row.date}</option>)}</select></label>
+    <SectionHeading title={`Entry · ${day}`} />
+    <ReplayJournalEntry day={day} state={state} />
+  </PageSection>;
+}
+
+export function ReplayJournalEntry({day,state}: { day:string; state:Replay }) {
   const linkedPlans = state.plans.filter(plan => plan.levels.some(level => level.fill?.date === day));
   const notes = state.notes ?? {};
   const trades = activity(state).filter(row => row.date === day);
-  return <PageSection title="Portfolio Journal" back="/" detail="Pick a replay session. Notes survive reload in this tab and are cleared by Reset demo on Home or Plans.">
-    <label className={styles.controls}>Replay date <select value={day} onChange={event => router.replace(`${routes.journal}?date=${event.target.value}`, { scroll: false })}>
-      {[...state.points].reverse().map(row => <option key={row.date}>{row.date}</option>)}</select></label>
-    <SectionHeading title={`Entry · ${day}`} />
+  return <>
     {trades.length ? <ul className={styles.records}>{trades.map((row,i) => <li key={i}>
       <Link className={styles.inlineLink} href={companyUrl(row.symbol)}>{instruments[row.symbol].name}</Link>
       <span>{Math.abs(row.shares)} shares {row.shares > 0 ? "bought" : "sold"} at {usd(row.price)}</span>
@@ -82,17 +89,6 @@ export function JournalPage() {
         updateReplay(latest => ({ ...latest, notes: { ...latest.notes, [day]: value } }));
       }} />
     </label>
-    <p className={styles.method}>{(notes[day] ?? "").length}/1000 characters · Saved in this browser tab as you type.</p>
-  </PageSection>;
-}
-
-export function HomeRecords({ state }: { state: Replay }) {
-  const upcoming = nextEvents(state,state.positions.map(row => row.symbol)).slice(0, 3);
-  return <div className={styles.cards}>
-    <GlassPanel><SectionHeading title="Upcoming filings" /><EventList rows={upcoming} />
-      <Link href={routes.calendar} className={styles.inlineLink}>Calendar & Activity →</Link></GlassPanel>
-    <GlassPanel><SectionHeading title="Portfolio journal" description={dateAt(state)} />
-      <p>{state.notes?.[dateAt(state)] || "Record an observation about the current replay session."}</p>
-      <Link href={routes.journal} className={styles.inlineLink}>Open journal →</Link></GlassPanel>
-  </div>;
+    <p className={styles.method}>{(notes[day] ?? "").length}/1000 characters · Updated as you type in this browser tab.</p>
+  </>;
 }

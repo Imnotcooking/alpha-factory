@@ -56,7 +56,7 @@ export function activity(state: Replay) {
   const seed = market.transactions;
   const later = state.plans.flatMap((plan) => plan.levels.flatMap((level) =>
     level.fill && level.fill.date > market.dates[0]
-      ? [{ date: level.fill.date, symbol: plan.symbol, shares: level.shares, price: level.fill.price, fee: 0 }]
+      ? [{ date: level.fill.date, symbol: plan.symbol, shares: plan.side === "trim" ? -level.shares : level.shares, price: level.fill.price, fee: 0 }]
       : []));
   return [...seed, ...later].sort((a, b) => b.date.localeCompare(a.date));
 }

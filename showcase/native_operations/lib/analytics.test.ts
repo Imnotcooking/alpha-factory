@@ -34,8 +34,8 @@ describe("expanded synthetic Operations", () => {
   it("keeps scenario dividends outside the ledger", () => {
     const symbols = fresh().positions.map(row => row.symbol);
     const scenarios = events(symbols).filter(row => row.dividend);
-    expect(scenarios.length).toBe(symbols.length);
+    expect(scenarios.length).toBe(symbols.filter(symbol=>Object.hasOwn(market.filings,symbol)).length);
     expect(scenarios.every(row => row.date > market.dates.at(-1)!)).toBe(true);
-    expect(candidates(fresh())).toHaveLength(market.instruments.length);
+    expect(candidates(fresh())).toHaveLength(Object.keys(market.filings).length);
   });
 });

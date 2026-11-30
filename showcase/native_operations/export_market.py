@@ -3,18 +3,19 @@ import json
 import numpy as np
 from pathlib import Path
 
-from showcase.operations.fixtures import FACTORS, GUIDED_FACTOR, build_market, initial_replay
+from showcase.operations.fixtures import FACTORS, GUIDED_FACTOR, initial_replay
 from showcase.operations.model import ledger
+from .market_adapter import build_native_market, HELD_FUND
 from showcase.synthetic import PROJECT_ID
 
 
 def export(destination):
-    market, closes, filings = build_market()
+    market, closes, filings = build_native_market()
     replay = initial_replay(market, closes)
     opening = ledger(market, replay.cursor, replay.trades)[-1]
     plan = replay.plans[0]
     days = market.days[replay.cursor:]
-    prices = (closes.loc[:opening.date.isoformat()].tail(253) * 100).round().astype(int)
+    prices = (closes.loc[:opening.date.isoformat()] * 100).round().astype(int)
     momentum = closes.shift(21) / closes.shift(252) - 1
     seed_trades = (*market.trades, *replay.trades)
     baselines = json.loads((Path(__file__).parents[1] / "fixtures" / "simulated_baseline_lineage.json").read_text())
@@ -23,14 +24,15 @@ def export(destination):
     increments = np.random.default_rng(20261128).normal(0, 0.0025, len(combined_dates))
     translation = np.exp(np.cumsum(increments))
     translation *= 0.92 / translation[len(prices) - 1]
+    equities = [item for item in market.instruments if item.symbol != HELD_FUND]
     technology = [item.symbol for item in market.instruments if item.sector == "Technology"]
     comparison = (1 + closes.loc[:, technology].pct_change().mean(axis=1).fillna(0)).cumprod()
     comparison /= comparison.loc[market.days[0].date.isoformat()]
     payload = {
         "technologyBenchmark": {day.date.isoformat(): float(comparison.loc[day.date.isoformat()]) for day in market.days},
         "funds": [
-            {"id": "SIM-FUND-MARKET", "name": "Synthetic broad equity fund",
-             "holdings": [{"symbol": x.symbol, "weight": 1 / len(market.instruments)} for x in market.instruments]},
+            {"id": HELD_FUND, "name": "Synthetic broad equity fund",
+             "holdings": [{"symbol": x.symbol, "weight": 1 / len(equities)} for x in equities]},
             {"id": "SIM-FUND-TECH", "name": "Synthetic technology fund",
              "holdings": [{"symbol": x, "weight": 1 / len(technology)} for x in technology]},
         ],
@@ -44,7 +46,7 @@ def export(destination):
         "dividendScenarios": [
             {"symbol": position.symbol, "date": "2026-01-09", "exDate": "2026-01-09",
              "payDate": "2026-01-23", "centsPerShare": max(1, position.close // 200)}
-            for position in opening.positions
+            for position in opening.positions if position.symbol != HELD_FUND
         ],
         "transactions": [{"date": market.days[t.day].date.isoformat(), "symbol": t.symbol,
                           "shares": t.shares, "price": t.price, "fee": t.fee} for t in seed_trades],
@@ -55,7 +57,7 @@ def export(destination):
             for row in rows.itertuples()] for symbol, rows in filings.groupby("instrument_id")},
         "momentum": {day.date.isoformat(): {
             symbol: round(float(value), 8)
-            for symbol, value in momentum.loc[day.date.isoformat()].items()
+            for symbol, value in momentum.loc[day.date.isoformat()].items() if symbol != HELD_FUND
         } for day in days},
         "version": market.version,
         "project": PROJECT_ID,

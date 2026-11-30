@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { frontierInputs, fxRate } from "./frontier-replay";
 import { defaults, frontierModel } from "./portfolio-frontier";
+import { prices } from "./analytics";
 import { advance, fresh } from "./operations-replay";
 import { dot, gapTolerance, turnover } from "./frontier-optimizer";
 
@@ -49,6 +50,18 @@ describe("constrained EUR replay frontier", () => {
     expect(result.current.weights).toHaveLength(assets.length);
     expect(result.current.weights.at(-1)).toBeCloseTo(assets.at(-1)!.nav_weight/covered.covered_nav_weight);
     expect(() => frontierModel({...covered,covered_nav_weight:1},defaults)).toThrow("coverage");
+  });
+  it("keeps the held fund fixed and excludes a holding with missing history", () => {
+    const state = fresh();
+    const complete = frontierInputs(state,252);
+    const omitted = complete.assets.find(asset=>asset.kind==="equity")!;
+    const missing = frontierInputs(state,252,(current,symbol)=>symbol===omitted.symbol?[]:prices(current,symbol));
+    expect(missing.excluded[0].symbol).toBe(omitted.symbol);
+    expect(missing.covered_nav_weight).toBeCloseTo(1-omitted.nav_weight,9);
+    const idx = missing.assets.findIndex(asset=>asset.kind==="fund");
+    expect(idx).toBeGreaterThanOrEqual(0);
+    const model = frontierModel(missing,defaults);
+    for (const point of model.points) expect(point.weights[idx]).toBeCloseTo(model.current.weights[idx],9);
   });
   it("supports fixed weights and rejects incompatible caps", () => {
     const input = frontierInputs(fresh(),126);

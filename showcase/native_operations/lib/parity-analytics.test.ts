@@ -27,12 +27,12 @@ describe("matched benchmarks, company and fund fixtures", () => {
       expect(Object.values(sleeve).reduce((sum,w) => sum+w,0)).toBeCloseTo(1,12);
       expect(overlap(sleeve,sleeve)).toBeCloseTo(1,12);
     }
-    expect(overlap(broad,tech)).toBeCloseTo(Object.keys(tech).length / market.instruments.length);
+    expect(overlap(broad,tech)).toBeCloseTo(Object.keys(tech).length / Object.keys(market.filings).length);
     expect(overlap(tech,broad)).toBeCloseTo(overlap(broad,tech));
   });
   it("uses only available filings and validates every issuer’s default DCF", () => {
     const state = fresh();
-    for (const issuer of market.instruments) {
+    for (const issuer of market.instruments.filter(item=>Object.hasOwn(market.filings,item.symbol))) {
       const marketMarks = technicals(state, issuer.symbol);
       expect(marketMarks.fromHigh).toBeLessThanOrEqual(0);
       expect(marketMarks.rsi).toBeGreaterThanOrEqual(0);

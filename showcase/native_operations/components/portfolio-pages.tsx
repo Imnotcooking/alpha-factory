@@ -15,7 +15,8 @@ export const routes = {
   holdings: "/analysis/holdings", risk: "/analysis/risk", equity: "/analysis/equity",
   journal: "/learn/journal", calendar: "/calendar",
 };
-export const companyUrl = (symbol: string) => `${routes.equity}/${symbol}`;
+export const companyUrl = (symbol: string) => market.funds.some(fund => fund.id === symbol)
+  ? `${routes.risk}/#fund-overlap` : `${routes.equity}/${symbol}`;
 export { Table };
 export function PageSection({ title, detail, back = "/analysis", children, disclosure = "Simulated data" }: {
   title: string; detail?: string; back?: string; children: React.ReactNode; disclosure?: string;
@@ -72,7 +73,11 @@ export function HoldingsPage() {
   const [benchmark, setBenchmark] = useState<Benchmark>("market");
   const translation = fxRate(dateAt(state));
   const nav = Math.round(state.points.at(-1)!.net_liquidation * 100);
-  const stats = performance(state, period === "60" ? 60 : undefined, currency, benchmark);
+  const window = period === "60" ? 60 : undefined;
+  const comparisons = (["market","technology"] as const).map(id => ({
+    id, name:id === "market" ? "Broad equity market" : "Technology sector", stats:performance(state,window,currency,id),
+  }));
+  const stats = comparisons.find(item=>item.id===benchmark)!.stats;
   const rows = holdings(state).sort((a, b) => (ascending ? a.value - b.value : b.value - a.value));
   const trades = activity(state);
   const changed = new Set(trades.filter((trade) => trade.date >= market.dates[0]).map((trade) => trade.symbol));
@@ -80,7 +85,7 @@ export function HoldingsPage() {
   return <PageSection title="Holdings & Performance" detail="Fictional USD ledger · EUR exposure uses the selected date’s synthetic FX">
     <div className={styles.cards}>
       <MetricCard label="Portfolio NAV" value={usd(nav)} />
-      <MetricCard label="Realized P&L" value={usd(market.realized)} />
+      <MetricCard label="Realized P&L" value={usd(state.realized)} />
       <MetricCard label="Unrealized P&L" value={usd(unrealized)} />
     </div>
     <div className={styles.controls}>
@@ -106,6 +111,10 @@ export function HoldingsPage() {
       <MetricCard label="Portfolio return" value={percent(stats.total)} /><MetricCard label="Benchmark return" value={percent(stats.benchmarkReturn)} />
       <MetricCard label="Sharpe · zero cash hurdle" value={number(stats.sharpe)} /><MetricCard label="Information ratio" value={number(stats.informationRatio)} />
     </div>
+    <Table><thead><tr><th scope="col">Matched benchmark</th><th scope="col">Benchmark return</th><th scope="col">Portfolio excess return</th><th scope="col">Information ratio</th><th scope="col">Beta</th></tr></thead>
+      <tbody>{comparisons.map(item => <tr key={item.id}><th scope="row">{item.name}</th>
+        <td>{percent(item.stats.benchmarkReturn)}</td><td>{percent(item.stats.total-item.stats.benchmarkReturn)}</td>
+        <td>{number(item.stats.informationRatio)}</td><td>{number(item.stats.beta)}</td></tr>)}</tbody></Table>
     <p className={styles.method}>Portfolio and selected benchmark use the same replay dates and comparison currency. Both benchmark portfolios are daily equal weight, price-only and gross of costs. EUR translates both legs using the same dated synthetic FX. Sharpe and information ratio use sample daily deviations and √252 annualization. Return begins at first marked NAV after opening fees. Total P&L includes those fees. No later external flows.</p>
   </PageSection>;
 }
@@ -142,6 +151,6 @@ export function RiskPage() {
     <FundOverlap state={state} />
     <hr className={styles.rule}/>
     <PortfolioFrontier data={frontier} loading={false} windowSize={windowSize} setWindow={setWindow} zh={false} />
-    <p className={styles.method}>The selected portfolio and current weights share the same aligned EUR sample. USD cash is fixed at its replay weight, earns zero interest in USD, and moves in EUR only through the synthetic FX series. The optimizer covers direct equities and USD cash. The fund look-through above is a separate scenario. The replay has no option positions.</p>
+    <p className={styles.method}>The selected portfolio and current weights share the same aligned EUR sample. USD cash is fixed at its replay weight, earns zero interest in USD, and moves in EUR only through the synthetic FX series. The optimizer covers direct equities, the held synthetic fund and USD cash. The held fund and cash stay fixed in candidate allocations. The replay has no option positions.</p>
   </PageSection>;
 }

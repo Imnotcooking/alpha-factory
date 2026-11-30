@@ -83,7 +83,9 @@ export function calculate(base: Baseline, forecast: Forecast) {
     offset = (Date.parse(ends[3]) - asOf) / (365.25 * days) - 1;
     for (let i=0; i<4; i++) {
       const end = Date.parse(ends[i]);
-      const start = Date.parse(i === 0 ? base.period_end : ends[i-1]);
+      const firstEnd = new Date(end);
+      const firstStart = Date.UTC(firstEnd.getUTCFullYear(),firstEnd.getUTCMonth()-2,0);
+      const start = i === 0 ? firstStart : Date.parse(ends[i-1]);
       if (!Number.isFinite(end) || end <= Math.max(start, asOf)) return {error: 'The fiscal window is invalid.'} as const;
       const pct = guidance && i === 0 && guidance.period_end === ends[i] && Date.parse(guidance.published) < asOf + days
         ? override ?? (guidance.low + guidance.high) / 2 : forecast.growth;
