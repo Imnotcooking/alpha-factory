@@ -51,7 +51,8 @@ export function Workspace({ children }: { children: ReactNode }) {
         <Link href="/calendar" aria-current={pathname === "/calendar" ? "page" : undefined}
           className={pathname === "/calendar" ? "active" : ""}><Icon name="pulse" />Calendar &amp; Activity</Link>
       </nav>
-      <div className="sidebar-safety"><Icon name="shield"/><div><strong>Historical simulation</strong><span>{disclosure}</span></div></div>
+      <div className="sidebar-safety"><Icon name="shield"/><div><strong>{pathname.endsWith("/NVDA") ? "Public company reference" : "Historical simulation"}</strong>
+        <span>{pathname.endsWith("/NVDA") ? "Reported SEC filing data" : disclosure}</span></div></div>
     </aside>
     <div className="workspace">
       <header className="topbar">

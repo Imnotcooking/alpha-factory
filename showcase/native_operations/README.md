@@ -1,6 +1,6 @@
 # Operations workspace preview
 
-Simulated data · Educational demonstration
+Fictional portfolio and strategy data · Educational demonstration
 
 The Research preview runs the Streamlit workflow with a synthetic evaluation adapter. The Next.js Operations preview uses a replay feed generated from the same seeded equity fixture. See the [quickstart](../native_integration/README.md) to run both workspaces.
 
@@ -17,8 +17,13 @@ verified source, and interpretation exports. Portfolio Operations includes Home
 monitoring, Holdings & Performance, Portfolio Risk, Equity Research and 48
 issuer pages, DCF scenarios, Plans & Goals, Portfolio Journal, and Calendar &
 Activity. Plans, notes, watchlist changes and replay state are scoped to the
-visitor's browser tab. The synthetic equity fixture cannot demonstrate ETF
-overlap. Its illustrative dividends occur after the replay window.
+visitor's browser tab. Two modeled fund sleeves demonstrate constituent look-through
+and overlap, while direct equities and cash make up the replay ledger. The
+illustrative dividends occur after the replay window.
+
+Equity Research also includes a separately labeled NVIDIA reference with five
+reported fiscal years and public sources for each supply-chain link. NVIDIA is
+outside the fictional portfolio and does not use synthetic prices or valuation data.
 
 The Operations preview has no API proxy or live service configuration. The two optional URLs are for links between the synthetic previews.
 
@@ -31,7 +36,7 @@ USD-cent ledger for both seeded and visitor plans. It starts on 13 November 2025
 12 of 30 shares filled for `SIM-EQ-001`. The next two replay sessions trigger and
 fill the remaining 18 shares. Confirming new plans reserves the total unfilled
 maximum spend. A later qualifying close fills at that close with zero simulated fees
-or slippage. Analysis compares EUR exposure at a fixed synthetic €0.92 per USD.
+or slippage. Holdings and both matched benchmarks use the replay date’s synthetic USD/EUR rate when displayed in EUR. The frontier uses 126 or 252 common EUR returns and fixes cash at its current replay weight.
 
 The editable per-issuer draft and portfolio replay persist in tab session storage.
 Reset restores the fixture and removes visitor plans and edits. The Research link
