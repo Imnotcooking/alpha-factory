@@ -33,3 +33,10 @@
   .metrics :global(.metric-card strong) { font-size: clamp(.75rem, 3.6vw, 1rem); }
   .table th, .table td { padding: .35rem .4rem; font-size: .78rem; }
 }
+.homeMetrics { grid-template-columns:repeat(4,minmax(0,1fr)); }
+.evidence small { overflow-wrap:anywhere; }
+@media(max-width:520px) {
+  .homeMetrics { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.4rem; }
+  .homeMetrics :global(.metric-card) { padding:.55rem; min-height:0; }
+  .homeMetrics :global(.metric-icon) { display:none; }
+}

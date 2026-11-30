@@ -1,5 +1,1 @@
-import { Operations } from "@/components/operations";
-
-export default function Page() {
-  return <Operations section="analysis" />;
-}
+export { AnalysisOverview as default } from "@/components/portfolio-pages";

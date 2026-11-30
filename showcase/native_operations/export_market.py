@@ -8,13 +8,38 @@ from showcase.synthetic import PROJECT_ID
 
 
 def export(destination):
-    market, closes, _ = build_market()
+    market, closes, filings = build_market()
     replay = initial_replay(market, closes)
     opening = ledger(market, replay.cursor, replay.trades)[-1]
     plan = replay.plans[0]
     days = market.days[replay.cursor:]
     prices = (closes.loc[:opening.date.isoformat()].tail(60) * 100).round().astype(int)
+    momentum = closes.shift(21) / closes.shift(252) - 1
+    seed_trades = (*market.trades, *replay.trades)
+    baselines = json.loads((Path(__file__).parents[1] / "fixtures" / "simulated_baseline_lineage.json").read_text())
     payload = {
+        "baselineRuns": {row["lineage"]["config"]["factor"]: {
+            "runId": row["lineage"]["run_id"], "criterionVersion": row["lineage"]["factor_version"]
+        } for row in baselines["runs"]},
+        "baseline": next(row["lineage"] for row in baselines["runs"]
+                         if row["lineage"]["config"]["factor"] == GUIDED_FACTOR),
+        "benchmark": {day.date.isoformat(): day.benchmark for day in market.days},
+        "dividendScenarios": [
+            {"symbol": position.symbol, "date": "2026-01-09", "exDate": "2026-01-09",
+             "payDate": "2026-01-23", "centsPerShare": max(1, position.close // 200)}
+            for position in opening.positions
+        ],
+        "transactions": [{"date": market.days[t.day].date.isoformat(), "symbol": t.symbol,
+                          "shares": t.shares, "price": t.price, "fee": t.fee} for t in seed_trades],
+        "filings": {symbol: [
+            {"period": row.period_end.date().isoformat(), "published": row.published_at.date().isoformat(),
+             "sales": row.sales, "earnings": row.net_income, "equity": row.book_equity,
+             "assets": row.total_assets, "shares": row.shares_outstanding}
+            for row in rows.itertuples()] for symbol, rows in filings.groupby("instrument_id")},
+        "momentum": {day.date.isoformat(): {
+            symbol: round(float(value), 8)
+            for symbol, value in momentum.loc[day.date.isoformat()].items()
+        } for day in days},
         "version": market.version,
         "project": PROJECT_ID,
         "account": market.account,

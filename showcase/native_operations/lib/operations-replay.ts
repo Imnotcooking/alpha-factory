@@ -6,12 +6,20 @@ export { market };
 export const disclosure = baseline.disclosure;
 export const instruments = Object.fromEntries(market.instruments.map((item) => [item.symbol, item]));
 export const evidence = Object.fromEntries(market.factors.map((item) => [item.id, item]));
+export function researchLink(base: string | undefined, factor: string, symbol: string) {
+  if (!base) return null;
+  const query = new URLSearchParams({
+    project: market.project, factor, record: factor, instrument: symbol, evidence: evidence[factor].evidence,
+  });
+  return `${base.replace(/\/$/, "")}/Results?${query}`;
+}
+
 export type Draft = { factor: string; reason: string; shares: [string, string]; limits: [string, string]; originalLimits: [string, string] };
 type Level = { shares: number; limit: number; triggered: string | null; fill: { date: string; price: number } | null };
 export type Plan = { id: string; symbol: string; factor: string; reason: string; levels: Level[] };
 export type Replay = {
   cursor: number; cash: number; positions: typeof market.positions; plans: Plan[];
-  points: NavPoint[]; drafts: Record<string, Draft>;
+  points: NavPoint[]; drafts: Record<string, Draft>; watchlist?: string[]; notes?: Record<string, string>;
 };
 
 const price = (cursor: number, symbol: string) => (market.closes[cursor] as Record<string, number>)[symbol];
