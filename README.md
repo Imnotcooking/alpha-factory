@@ -16,9 +16,9 @@ the repository's reusable research, data and portfolio components.
 In Research, choose **Start here**, then open the saved **12–1 momentum** run.
 Select **How this run is built** to inspect its inputs, timing, feature, test
 windows and costs. Use Experiment Lab to explore all ten educational factors.
-The saved momentum baseline links to a curated Operations plan. Operations
-covers Home, holdings and equity detail, concentration and drawdown, plan review
-and historical replay. Trading is off.
+The saved momentum baseline links to a curated Operations plan. Operations has
+dedicated holdings and performance, risk, equity and DCF, plans, journal, and
+calendar pages. They use one simulated portfolio replay. Trading is off.
 
 ### How the public pipeline works
 

@@ -12,7 +12,13 @@ showcase/native_integration/run.sh
 
 Research opens on port 18811 and Operations opens on port 18812 by default.
 
-The Research preview covers Start here and the main workflow destinations, the synthetic factor library, session evaluations and source, comparison, and study-note exports. The Operations preview provides native Home NAV and drawdown, sortable holdings, portfolio risk, equity detail, and two-level per-stock plans, with review, cash impact and shared Home monitoring.
+The Research workspace covers Start here, the factor library, saved evaluations,
+verified source, and interpretation exports. Portfolio Operations includes Home
+monitoring, Holdings & Performance, Portfolio Risk, Equity Research and 48
+issuer pages, DCF scenarios, Plans & Goals, Portfolio Journal, and Calendar &
+Activity. Plans, notes, watchlist changes and replay state are scoped to the
+visitor's browser tab. The synthetic equity fixture cannot demonstrate ETF
+overlap. Its illustrative dividends occur after the replay window.
 
 The Operations preview has no API proxy or live service configuration. The two optional URLs are for links between the synthetic previews.
 
