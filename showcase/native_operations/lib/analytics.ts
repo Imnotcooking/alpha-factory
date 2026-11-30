@@ -1,7 +1,7 @@
-import { market, holdings, dateAt, type Replay } from "./operations-replay";
+import { market, dateAt, fxRate, type Replay } from "./operations-replay";
 
 export const usd = (cents: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(cents / 100);
-export const eur = (cents: number) => new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" }).format(cents * market.eurPerUsd / 100);
+export const eur = (cents: number, rate = market.eurPerUsd) => new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" }).format(cents * rate / 100);
 export const percent = (value: number | null) => value === null ? "—" : `${(value * 100).toFixed(2)}%`;
 export const number = (value: number | null) => value === null ? "—" : value.toFixed(2);
 const mean = (xs: number[]) => xs.reduce((sum, value) => sum + value, 0) / xs.length;
@@ -13,12 +13,14 @@ const deviation = (xs: number[]) => Math.sqrt(covariance(xs, xs));
 const returns = (xs: number[]) => xs.slice(1).map((value, i) => value / xs[i] - 1);
 const ratio = (top: number, bottom: number) => bottom > 0 ? top / bottom : null;
 
-export function performance(state: Replay, days?: number) {
-  const benchmark = market.benchmark as Record<string, number>;
+export type Benchmark = "market" | "technology";
+export function performance(state: Replay, days?: number, currency: "USD" | "EUR" = "USD", comparator: Benchmark = "market") {
+  const benchmark = (comparator === "market" ? market.benchmark : market.technologyBenchmark) as Record<string, number>;
+  const translate = (date: string) => currency === "EUR" ? fxRate(date) : 1;
   const matched = state.points.filter((point) => Object.hasOwn(benchmark, point.date));
   const points = days ? matched.slice(-days) : matched;
-  const nav = points.map((point) => point.net_liquidation);
-  const index = points.map((point) => benchmark[point.date]);
+  const nav = points.map((point) => point.net_liquidation * translate(point.date));
+  const index = points.map((point) => benchmark[point.date] * translate(point.date));
   const daily = returns(nav), bench = returns(index);
   const active = daily.map((value, i) => value - bench[i]);
   let peak = nav[0], drawdown = 0;
@@ -45,13 +47,9 @@ export function prices(state: Replay, symbol: string) {
   }));
 }
 
-export function risk(state: Replay) {
-  const symbols = holdings(state).map((row) => row.symbol);
-  const daily = symbols.map((symbol) => returns(prices(state, symbol).slice(-60).map((row) => row.close)));
-  const covarianceMatrix = daily.map((row) => daily.map((other) => covariance(row, other)));
-  const correlation = covarianceMatrix.map((row, i) => row.map((value, j) =>
+export function correlationFrom(covarianceMatrix: number[][]) {
+  return covarianceMatrix.map((row, i) => row.map((value, j) =>
     ratio(value, Math.sqrt(covarianceMatrix[i][i] * covarianceMatrix[j][j]))));
-  return { symbols, correlation };
 }
 
 export function activity(state: Replay) {
@@ -68,9 +66,19 @@ export function candidates(state: Replay) {
   return Object.entries(marks).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 }
 
-export function discountedValue(sales: number, shares: number, margin: number, growth: number, rate: number, terminal: number) {
-  if (sales <= 0 || shares <= 0 || rate <= terminal || growth <= -1 || margin <= 0) return null;
-  const flows = Array.from({ length: 5 }, (_, i) => sales * margin * (1 + growth) ** (i + 1));
-  const pv = flows.reduce((sum, cash, i) => sum + cash / (1 + rate) ** (i + 1), 0);
-  return (pv + flows[4] * (1 + terminal) / (rate - terminal) / (1 + rate) ** 5) / shares;
+export function technicals(state: Replay, symbol: string) {
+  const series = prices(state, symbol).map(row => row.close);
+  const price = series.at(-1)!;
+  const movements = series.slice(1).map((value,i) => value - series[i]);
+  let upside = mean(movements.slice(0,14).map(move => Math.max(0,move)));
+  let downside = mean(movements.slice(0,14).map(move => Math.max(0,-move)));
+  for (const move of movements.slice(14)) {
+    upside = (13 * upside + Math.max(0,move)) / 14;
+    downside = (13 * downside + Math.max(0,-move)) / 14;
+  }
+  return {
+    price, dayMove:price / series.at(-2)! - 1, sma50:mean(series.slice(-50)),
+    sma200:mean(series.slice(-200)), fromHigh:price / Math.max(...series.slice(-252)) - 1,
+    rsi:upside === downside ? 50 : downside === 0 ? 100 : 100 - 100 / (1 + upside / downside),
+  };
 }

@@ -65,7 +65,7 @@ function Home({ state }: { state: Replay }) {
     <div className={`metrics-grid ${styles.homeMetrics}`}>
       <MetricCard label="Portfolio NAV" value={money(nav.net_liquidation * 100)} />
       <MetricCard label="Cash" value={money(state.cash)} />
-      <MetricCard label="Matched return" value={percent(stats.total)} />
+      <MetricCard label="Matched USD return" value={percent(stats.total)} />
       <MetricCard label="Max drawdown" value={percent(stats.drawdown)} />
     </div>
     <GlassPanel>

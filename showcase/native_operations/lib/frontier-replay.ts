@@ -1,7 +1,7 @@
 import type { CorrelationData } from "./asset-correlation";
 import { prices } from "./analytics";
-import { dateAt, holdings, market, type Replay } from "./operations-replay";
-export const fxRate = (date: string) => (market.fxEurPerUsd as Record<string, number>)[date];
+import { dateAt, holdings, market, fxRate, type Replay } from "./operations-replay";
+export { fxRate } from "./operations-replay";
 
 export function frontierInputs(state: Replay, window: number): CorrelationData {
   const positions = holdings(state);

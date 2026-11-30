@@ -1,0 +1,29 @@
+.panel { display: grid; gap: 1rem; min-width: 0; }
+.panel h3, .panel h4, .panel p { margin: 0; }
+.card { min-width: 0; border: 1px solid var(--border, #667080); border-radius: .65rem; padding: .8rem; }
+.card > * + * { margin-top: .65rem; }
+.cases { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: .75rem; }
+.cases fieldset { display: flex; flex-direction: column; gap: .45rem; }
+.cases legend, .panel option { text-transform: capitalize; }
+.panel label { display: grid; gap: .25rem; min-width: 0; }
+.panel input, .panel textarea, .panel select { width: 100%; min-width: 0; box-sizing: border-box; }
+.panel select { max-width: 25rem; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem),1fr)); gap: .6rem; margin: .7rem 0; }
+.facts div { padding: .35rem .5rem; }
+.facts dd { font-weight: 650; margin: .2rem 0 0; font-variant-numeric: tabular-nums; }
+.facts dt { font-size: .875rem; }
+.scroll { overflow-x: auto; max-width: 100%; }
+.scroll table { border-collapse: collapse; min-width: max-content; width: 100%; font-variant-numeric: tabular-nums; }
+.scroll caption { text-align: left; padding: .35rem; }
+.scroll :is(th,td) { padding: .45rem .6rem; border-bottom: 1px solid var(--border, #667080); text-align: right; }
+.center { outline: 2px solid currentColor; outline-offset: -2px; font-weight: 700; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.panel code { overflow-wrap: anywhere; }
+@media (max-width: 680px) {
+  .cases { grid-template-columns: 1fr; }
+  .actions button { width: 100%; }
+}
+.comparison { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .5rem; margin: 0; }
+.comparison div { padding: .6rem; border: 1px solid var(--border, #667080); border-radius: .65rem; }
+.comparison dt { text-transform: capitalize; font-size: .875rem; }
+.comparison dd { margin: .2rem 0 0; font-variant-numeric: tabular-nums; font-weight: 650; overflow-wrap: anywhere; }

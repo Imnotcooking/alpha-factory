@@ -36,6 +36,20 @@ describe("constrained EUR replay frontier", () => {
       }
     }
   });
+  it("normalizes a covered sleeve and rejects ambiguous coverage", () => {
+    const input = frontierInputs(fresh(),252);
+    const [omitted,...assets] = input.assets;
+    const covered = {
+      ...input, assets, covered_nav_weight:1-omitted.nav_weight,
+      excluded:[{symbol:omitted.symbol,nav_weight:omitted.nav_weight,reason:"invalid_or_insufficient_history_or_fx"}],
+      covariance_daily:input.covariance_daily.slice(1).map(values => values.slice(1)),
+      diagnostic_series:input.diagnostic_series.map(row => ({...row,eur_returns:row.eur_returns.slice(1)})),
+    };
+    const result = frontierModel(covered,defaults);
+    expect(result.current.weights).toHaveLength(assets.length);
+    expect(result.current.weights.at(-1)).toBeCloseTo(assets.at(-1)!.nav_weight/covered.covered_nav_weight);
+    expect(() => frontierModel({...covered,covered_nav_weight:1},defaults)).toThrow("coverage");
+  });
   it("supports fixed weights and rejects incompatible caps", () => {
     const input = frontierInputs(fresh(),126);
     const model = frontierModel(input,{...defaults,turnover:0});

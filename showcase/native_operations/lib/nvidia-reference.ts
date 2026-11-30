@@ -40,14 +40,14 @@ export const nvidiaChain: IndustryChain = {
     supplier("sk-memory","sk","memory","Named memory supplier"),
     supplier("micron-memory","micron","memory","Named memory supplier"),
     {id:"google-a4",from:"nvda",to:"google",fromStage:"design",toStage:"cloud",role:"customer",kind:"deployment",
-      label:"B200 powers Google Cloud A4",source:cloud,date:"2025-01-31",status:"verified",direct:false,core_for_focus:true},
+      label:"B200-powered Google Cloud A4 preview",source:cloud,date:"2025-01-31",status:"verified",direct:false,core_for_focus:true},
     {id:"coreweave-platform",from:"nvda",to:"coreweave",fromStage:"design",toStage:"cloud",role:"customer",kind:"deployment",
       label:"Announced expanded infrastructure collaboration",source:coreweave,date:"2026-01-26",status:"proposed",direct:false,core_for_focus:true},
     {id:"amd-alternative",from:"nvda",to:"amd",fromStage:"design",toStage:"alternatives",role:"competitor",kind:"rivalry",
       label:"MI350 is a product-market alternative (analysis)",source:amd,date:"2025-06-12",status:"proposed",direct:false},
   ],
   documented_paths:[["tsm-foundry"],["samsung-foundry"],["samsung-memory"],["sk-memory"],["micron-memory"],["google-a4"],["coreweave-platform"]],
-  labels:{"google-a4":"B200 deployment"},
+  labels:{"google-a4":"A4 preview"},
 };
 export const competitiveContext = {
   source:amd, date:"2025-06-12",

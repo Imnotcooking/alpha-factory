@@ -3,6 +3,7 @@ import baseline from "./synthetic-replay.json";
 import type { NavPoint } from "./api-types";
 
 export { market };
+export const fxRate = (date: string) => (market.fxEurPerUsd as Record<string, number>)[date];
 export const disclosure = baseline.disclosure;
 export const instruments = Object.fromEntries(market.instruments.map((item) => [item.symbol, item]));
 export const evidence = Object.fromEntries(market.factors.map((item) => [item.id, item]));

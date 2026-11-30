@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { activity, candidates, discountedValue, performance, risk } from "./analytics";
+import { activity, candidates, performance, correlationFrom } from "./analytics";
 import { advance, fresh, holdings, market } from "./operations-replay";
+import { frontierInputs } from "./frontier-replay";
 import { events } from "./replay-records";
 
 describe("expanded synthetic Operations", () => {
@@ -24,15 +25,13 @@ describe("expanded synthetic Operations", () => {
     }
   });
   it("produces symmetric correlations", () => {
-    const result = risk(fresh());
-    for (const [i,row] of result.correlation.entries()) {
+    const result = correlationFrom(frontierInputs(fresh(),126).covariance_daily);
+    for (const [i,row] of result.entries()) {
       expect(row[i]).toBeCloseTo(1);
-      for (const [j,value] of row.entries()) expect(value).toBeCloseTo(result.correlation[j][i]!);
+      for (const [j,value] of row.entries()) expect(value).toBeCloseTo(result[j][i]!);
     }
   });
-  it("guards valuation denominator and keeps scenario dividends outside the ledger", () => {
-    expect(discountedValue(1000,100,.1,0,.1,0)).toBeCloseTo(10);
-    expect(discountedValue(1000,100,.1,0,.02,.02)).toBeNull();
+  it("keeps scenario dividends outside the ledger", () => {
     const symbols = fresh().positions.map(row => row.symbol);
     const scenarios = events(symbols).filter(row => row.dividend);
     expect(scenarios.length).toBe(symbols.length);
