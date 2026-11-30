@@ -217,7 +217,7 @@ export function Operations({ section, instrument, attachedFactor, invalidHandoff
   const [revision, changeRevision] = useState(0);
   const symbol = instrument && Object.hasOwn(market.filings, instrument) ? instrument : guided;
   const atEnd = state.cursor === market.dates.length - 1;
-  return <div className={styles.stack}>
+  return <div className={`${styles.stack} ${panelStyles.opsStack}`}>
     <SectionHeading eyebrow={disclosure} title={market.account}
       description={`Fictional account · Historical replay · ${dateAt(state)}`}
       aside={<div className={styles.actions}>
