@@ -1,6 +1,8 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { PortfolioFrontier } from "./portfolio-frontier";
+import { frontierInputs } from "@/lib/frontier-replay";
 import { GlassPanel, MetricCard, SectionHeading } from "./primitives";
 import { useReplay } from "@/lib/replay-session";
 import { holdings, instruments, market } from "@/lib/operations-replay";
@@ -15,12 +17,12 @@ export const companyUrl = (symbol: string) => `${routes.equity}/${symbol}`;
 export function Table({ children }: { children: React.ReactNode }) {
   return <div className="table-scroll" tabIndex={0} aria-label="Scrollable data table"><table className={styles.table}>{children}</table></div>;
 }
-export function PageSection({ title, detail, back = "/analysis", children }: {
-  title: string; detail?: string; back?: string; children: React.ReactNode;
+export function PageSection({ title, detail, back = "/analysis", children, disclosure = "Simulated data" }: {
+  title: string; detail?: string; back?: string; children: React.ReactNode; disclosure?: string;
 }) {
   return <div className={styles.stack}>
     <Link className={styles.inlineLink} href={back}>← {back === "/analysis" ? "Analysis" : back === routes.equity ? "Equity Research" : "Home"}</Link>
-    <GlassPanel><SectionHeading eyebrow="Simulated data" title={title} description={detail} />{children}</GlassPanel>
+    <GlassPanel><SectionHeading eyebrow={disclosure} title={title} description={detail} />{children}</GlassPanel>
   </div>;
 }
 
@@ -103,8 +105,8 @@ export function RiskPage() {
   const state = useReplay();
   const stats = performance(state);
   const analysis = risk(state);
-  const [choice, select] = useState(0);
-  const point = analysis.frontier[Math.min(choice, analysis.frontier.length - 1)];
+  const [windowSize, setWindow] = useState(252);
+  const frontier = useMemo(() => frontierInputs(state, windowSize), [state, windowSize]);
   const rows = holdings(state).sort((a, b) => b.value - a.value);
   const nav = state.points.at(-1)!.net_liquidation * 100;
   const allocation: Record<string, number> = { Cash: state.cash };
@@ -122,11 +124,8 @@ export function RiskPage() {
     <hr className={styles.rule}/><SectionHeading title="Holdings correlation" description="Pearson correlations across 59 aligned daily close returns." />
     <Table><thead><tr><th scope="col">Issuer</th>{analysis.symbols.map((symbol) => <th scope="col" key={symbol}>{symbol}</th>)}</tr></thead>
       <tbody>{analysis.correlation.map((row, i) => <tr key={analysis.symbols[i]}><th scope="row">{analysis.symbols[i]}</th>{row.map((value,j) => <td key={analysis.symbols[j]}>{number(value)}</td>)}</tr>)}</tbody></Table>
-    <hr className={styles.rule}/><SectionHeading title="Estimated efficient frontier" description="Equities only · 60 closes · long only · fully invested · 25-point weight increments." />
-    {point ? <><label className={styles.controls}>Frontier portfolio <select value={Math.min(choice, analysis.frontier.length - 1)} onChange={(event) => select(Number(event.target.value))}>
-      {analysis.frontier.map((row, i) => <option value={i} key={i}>{percent(row.volatility)} annualized volatility</option>)}
-    </select></label><p>Estimated annual return <strong>{percent(point.expected)}</strong> · Estimated annual volatility <strong>{percent(point.volatility)}</strong></p>
-    <Table><thead><tr><th scope="col">Issuer</th><th scope="col">Estimated weight</th></tr></thead><tbody>{analysis.symbols.map((symbol,i) => <tr key={symbol}><th scope="row">{instruments[symbol].name}</th><td>{percent(point.weights[i])}</td></tr>)}</tbody></Table>
-    <p className={styles.method}>Nondominated points from {analysis.simulatedCandidates} weight combinations. Expected returns use historical arithmetic means × 252. Covariance uses the same sample and annualization. The fixture universe contains individual equities, so fund overlap is unavailable.</p></> : <p className={styles.method}>The frontier is available for portfolios with up to six equity positions. Allocation and correlation remain available.</p>}
+    <hr className={styles.rule}/>
+    <PortfolioFrontier data={frontier} loading={false} windowSize={windowSize} setWindow={setWindow} zh={false} />
+    <p className={styles.method}>The selected portfolio and current weights share the same aligned EUR sample. USD cash is fixed at its replay weight, earns zero interest in USD, and moves in EUR only through the synthetic FX series. The replay contains equities and cash. No ETF or option exposure is modeled.</p>
   </PageSection>;
 }

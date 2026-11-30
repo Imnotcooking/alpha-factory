@@ -23,20 +23,12 @@ describe("expanded synthetic Operations", () => {
       state = advance(state);
     }
   });
-  it("produces feasible frontier weights and symmetric correlations", () => {
+  it("produces symmetric correlations", () => {
     const result = risk(fresh());
     for (const [i,row] of result.correlation.entries()) {
       expect(row[i]).toBeCloseTo(1);
       for (const [j,value] of row.entries()) expect(value).toBeCloseTo(result.correlation[j][i]!);
     }
-    let last = -Infinity;
-    for (const point of result.frontier) {
-      expect(point.weights.every(weight => weight >= 0)).toBe(true);
-      expect(point.weights.reduce((sum,weight) => sum + weight,0)).toBe(1);
-      expect(point.expected).toBeGreaterThan(last);
-      last = point.expected;
-    }
-    expect(result.frontier.length).toBeGreaterThan(1);
   });
   it("guards valuation denominator and keeps scenario dividends outside the ledger", () => {
     expect(discountedValue(1000,100,.1,0,.1,0)).toBeCloseTo(10);

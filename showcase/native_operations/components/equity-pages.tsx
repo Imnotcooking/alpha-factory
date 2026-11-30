@@ -17,6 +17,7 @@ export function EquityPage() {
   const nav = state.points.at(-1)!.net_liquidation * 100;
   const rows = holdings(state).sort((a, b) => b.value - a.value).filter((row) => 100 * row.value / nav >= Number(threshold));
   return <PageSection title="Equity Research" detail="Held issuers, visitor watchlist and a snapshot of the published momentum criterion.">
+    <div className={styles.controls}><Link className={styles.inlineLink} href={companyUrl("NVDA")}>NVIDIA · public filings and supply-chain case study →</Link></div>
     <SectionHeading title="Holdings" />
     <label className={styles.controls}>Minimum NAV weight <select value={threshold} onChange={e => setThreshold(e.target.value)}>
       <option value="0">All holdings</option><option value="10">10%</option><option value="20">20%</option><option value="30">30%</option>

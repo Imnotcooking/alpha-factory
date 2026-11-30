@@ -1,0 +1,49 @@
+.card {
+  --frontier-line: #89d6c5;
+  --frontier-current: #ffc98a;
+  --frontier-selected: #bed0ff;
+  padding: .9rem 1rem;
+  min-width: 0;
+  display: grid;
+  gap: .55rem;
+}
+.card h3, .card h4, .card p { margin: 0; }
+.card header p, .card small, .card details p { color: var(--text-muted); }
+.card p, .card label, .card summary, .card table, .card li { font-size: .86rem; }
+.card p, .card small { line-height: 1.45; }
+.layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(15rem, 1fr); gap: 1rem; align-items: center; }
+.layout > * { min-width: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: .75rem; font-size: .78rem; }
+.legend span:first-child { color: var(--frontier-current); }
+.legend span:nth-child(2) { color: var(--frontier-line); }
+.legend span:last-child { color: var(--frontier-selected); }
+.plot { display: block; width: 100%; height: auto; max-height: 248px; }
+.plot text { fill: currentColor; font: 13px system-ui,sans-serif; }
+.plot g[role=button] { cursor: pointer; }
+.gridline { stroke: currentColor; opacity: .18; }
+.readout { display: grid; gap: .6rem; border-inline-start: 1px solid var(--border-soft); padding-inline-start: 1rem; }
+.readout label, .controls label { display: grid; gap: .18rem; }
+.card select { max-width: 100%; min-width: 0; min-height: 38px; font: inherit; border-radius: .45rem; padding: .3rem .5rem; color: inherit; background: var(--surface-solid,#25344e); }
+.values, .comparisons { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+.values > span { display: grid; font-size: .8rem; }
+.values strong { font-size: 1.4rem; font-variant-numeric: tabular-nums; }
+.comparisons { border-top: 1px solid var(--border-soft); padding: .55rem 0; font-size: .83rem; }
+.card details { border-top: 1px solid var(--border-soft); min-width: 0; }
+.card details p, .card fieldset { margin: .4rem 0; }
+.card summary { cursor: pointer; padding: .55rem 0; }
+.controls { display: grid; grid-template-columns: repeat(auto-fit,minmax(145px,1fr)); gap: .6rem; }
+.locks { display: flex; flex-wrap: wrap; column-gap: .7rem; border: 0; padding: 0; }
+.locks label { display: flex; gap: .3rem; align-items: center; min-height: 36px; }
+.tableWrap { max-height: 16rem; overflow: auto; }
+.tableWrap table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.tableWrap td,.tableWrap th { text-align: right; padding: .3rem .45rem; }
+.tableWrap th:first-child { text-align: left; }
+.card code { overflow-wrap: anywhere; }
+@media(max-width:700px) {
+  .card { padding: .7rem; }
+  .layout { grid-template-columns: minmax(0,1fr); gap: .25rem; }
+  .readout { border: 0; padding: 0; }
+  .plot text { font-size: 16px; }
+  .card select, .locks label, .card summary { min-height: 44px; }
+  .controls { grid-template-columns: minmax(0,1fr); }
+}

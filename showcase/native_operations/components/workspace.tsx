@@ -28,7 +28,7 @@ export function Workspace({ children }: { children: ReactNode }) {
     ...("children" in group ? group.children : []),
   ]);
   const current = routes.find(route => route.href === pathname)?.label
-    ?? (pathname === "/calendar" ? "Calendar & Activity" : instruments[pathname.split("/").at(-1)!]?.name)
+    ?? (pathname.endsWith("/NVDA") ? "NVIDIA" : pathname === "/calendar" ? "Calendar & Activity" : instruments[pathname.split("/").at(-1)!]?.name)
     ?? "Portfolio Operations";
   const groupLink = ({href, label, short, icon}: typeof groups[number], mobile = false) => (
     <Link key={href} href={href} aria-current={pathname === href ? "page" : undefined}

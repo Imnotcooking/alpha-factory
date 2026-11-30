@@ -51,31 +51,7 @@ export function risk(state: Replay) {
   const covarianceMatrix = daily.map((row) => daily.map((other) => covariance(row, other)));
   const correlation = covarianceMatrix.map((row, i) => row.map((value, j) =>
     ratio(value, Math.sqrt(covarianceMatrix[i][i] * covarianceMatrix[j][j]))));
-  const annualMeans = daily.map((row) => 252 * mean(row));
-  // Evaluate all fully invested long-only portfolios on a 25-point percentage grid.
-  const candidates: { weights: number[]; expected: number; volatility: number }[] = [];
-  function sample(weights: number[], remaining: number) {
-    if (weights.length === symbols.length - 1) {
-      const vector = [...weights, remaining].map((weight) => weight / 4);
-      const expected = vector.reduce((sum, weight, i) => sum + weight * annualMeans[i], 0);
-      const variance = vector.reduce((sum, weight, i) => sum + weight * vector.reduce(
-        (inner, other, j) => inner + other * covarianceMatrix[i][j], 0), 0);
-      candidates.push({ weights: vector, expected, volatility: Math.sqrt(Math.max(0, variance) * 252) });
-      return;
-    }
-    for (let step = 0; step <= remaining; step++) sample([...weights, step], remaining - step);
-  }
-  // Limit the estimator to portfolios with at most six holdings so visitor additions cannot cause combinatorial growth.
-  const frontierState = symbols.length <= 6;
-  if (frontierState) sample([], 4);
-  let best = -Infinity;
-  const frontier = candidates.sort((a, b) => a.volatility - b.volatility || b.expected - a.expected)
-    .filter((point) => {
-      if (point.expected <= best + 1e-12) return false;
-      best = point.expected;
-      return true;
-    });
-  return { symbols, correlation, frontier, simulatedCandidates: candidates.length };
+  return { symbols, correlation };
 }
 
 export function activity(state: Replay) {

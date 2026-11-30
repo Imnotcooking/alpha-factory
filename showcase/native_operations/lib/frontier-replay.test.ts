@@ -1,0 +1,45 @@
+import { describe, expect, it } from "vitest";
+import { frontierInputs, fxRate } from "./frontier-replay";
+import { defaults, frontierModel } from "./portfolio-frontier";
+import { advance, fresh } from "./operations-replay";
+import { dot, gapTolerance, turnover } from "./frontier-optimizer";
+
+describe("constrained EUR replay frontier", () => {
+  it("reconciles all weight vectors, FX returns and variance", () => {
+    for (const state of [fresh(), advance(advance(fresh()))]) {
+      for (const window of [126,252]) {
+        const input = frontierInputs(state, window);
+        expect(input.diagnostic_series).toHaveLength(window);
+        expect(input.end_date).toBe(state.points.at(-1)!.date);
+        expect(input.assets.reduce((sum,asset) => sum + asset.nav_weight,0)).toBeCloseTo(1,10);
+        const row = input.diagnostic_series.at(-1)!;
+        expect(row.eur_returns.at(-1)).toBeCloseTo(fxRate(row.end_date) / fxRate(row.start_date) - 1, 12);
+        for (const [i,covariance] of input.covariance_daily.entries()) {
+          expect(covariance[i]).toBeGreaterThanOrEqual(0);
+          for (const [j,value] of covariance.entries()) expect(value).toBeCloseTo(input.covariance_daily[j][i],12);
+        }
+        for (const shrinkCov of [false,true]) {
+          const model = frontierModel(input, { ...defaults, shrinkCov });
+          const multiplier = shrinkCov ? .8 : 1;
+          const cash = input.assets.at(-1)!.nav_weight;
+          const covariance = input.covariance_daily.map((series,i) => series.map((value,j) => 252*value*(i===j?1:multiplier)));
+          expect(model.points.length).toBeGreaterThan(1);
+          for (const point of [model.current,...model.points]) {
+            expect(point.weights.reduce((sum,value) => sum+value,0)).toBeCloseTo(1,9);
+            expect(point.weights.at(-1)).toBeCloseTo(cash,9);
+            expect(turnover(point.weights,model.current.weights)).toBeLessThanOrEqual(defaults.turnover+1e-8);
+            expect(point.weights.every((weight,i) => weight>=-1e-8 && (i === point.weights.length-1 || weight<=defaults.cap+1e-8))).toBe(true);
+            expect(point.vol ** 2).toBeCloseTo(dot(point.weights,covariance.map(series => dot(series,point.weights))),12);
+            if ("gap" in point) expect(point.gap).toBeLessThanOrEqual(gapTolerance);
+          }
+        }
+      }
+    }
+  });
+  it("supports fixed weights and rejects incompatible caps", () => {
+    const input = frontierInputs(fresh(),126);
+    const model = frontierModel(input,{...defaults,turnover:0});
+    expect(model.points[0].weights).toEqual(model.current.weights);
+    expect(() => frontierModel(input,{...defaults,cap:.01})).toThrow();
+  });
+});

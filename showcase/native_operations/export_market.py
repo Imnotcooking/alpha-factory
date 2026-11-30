@@ -13,11 +13,18 @@ def export(destination):
     opening = ledger(market, replay.cursor, replay.trades)[-1]
     plan = replay.plans[0]
     days = market.days[replay.cursor:]
-    prices = (closes.loc[:opening.date.isoformat()].tail(60) * 100).round().astype(int)
+    prices = (closes.loc[:opening.date.isoformat()].tail(253) * 100).round().astype(int)
     momentum = closes.shift(21) / closes.shift(252) - 1
     seed_trades = (*market.trades, *replay.trades)
     baselines = json.loads((Path(__file__).parents[1] / "fixtures" / "simulated_baseline_lineage.json").read_text())
+    # Independent, deterministic synthetic USD/EUR translation series.
+    import numpy as np
+    combined_dates = [day.date().isoformat() for day in prices.index] + [day.date.isoformat() for day in days[1:]]
+    increments = np.random.default_rng(20261128).normal(0, 0.0025, len(combined_dates))
+    translation = np.exp(np.cumsum(increments))
+    translation *= 0.92 / translation[len(prices) - 1]
     payload = {
+        "fxEurPerUsd": dict(zip(combined_dates, [round(float(rate), 8) for rate in translation])),
         "baselineRuns": {row["lineage"]["config"]["factor"]: {
             "runId": row["lineage"]["run_id"], "criterionVersion": row["lineage"]["factor_version"]
         } for row in baselines["runs"]},
