@@ -36,3 +36,7 @@
 .records time { white-space:nowrap; color:var(--text-muted); }
 
 .dividend { display:block; color:var(--text-muted); }
+
+.riskLinks { display:flex; gap:.25rem .85rem; flex-wrap:wrap; }
+.riskLinks a { color:var(--accent-mint); text-decoration:underline; text-underline-offset:.18em; padding:.2rem 0; }
+.riskAnchor { scroll-margin-top:8rem; }

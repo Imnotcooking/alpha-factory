@@ -65,7 +65,7 @@ export function PortfolioFrontier({data,loading,failed,windowSize,setWindow,zh}:
   const inputs=[data?.observations+' '+t('days','日'),means,cov].join(' · ');
   const pointInputs=[inputs,t('Cap ','上限 ')+pct(settings.cap),t('Turnover ≤ ','换手率 ≤ ')+pct(settings.turnover)].join(' · ');
   const cash=(weights:number[])=>weights.reduce((sum,w,i)=>sum+(assets[i].kind==='cash'?w:0),0);
-  return <section id="efficient-frontier" aria-label={t('Estimated efficient frontier','估计有效前沿')}>
+  return <section id="efficient-frontier" className={styles.anchor} aria-label={t('Estimated efficient frontier','估计有效前沿')}>
     <GlassPanel className={styles.card}>
       <header><h3>{t('Estimated efficient frontier','估计有效前沿')}</h3>
         <p>{t('Simulated current-weight model · gross estimates in EUR','当前权重模型 · 欧元计价的已覆盖持仓毛收益估计')}

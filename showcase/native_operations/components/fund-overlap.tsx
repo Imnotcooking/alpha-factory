@@ -17,7 +17,7 @@ export function FundOverlap({ state }: { state: Replay }) {
   const other = otherFund ? fundWeights(otherFund) : portfolio;
   const left = fundWeights(selectedFund);
   const rows = selectedFund.holdings.filter(row => other[row.symbol]);
-  return <section id="fund-overlap">
+  return <section id="fund-overlap" className={styles.riskAnchor}>
     <SectionHeading title="Fund look-through and overlap" description="Explore modeled funds constructed from the shared equity universe. These funds are scenarios outside the replay ledger." />
     <div className={styles.controls}>
       <label>Fund <select value={selected} onChange={event => select(event.target.value)}>

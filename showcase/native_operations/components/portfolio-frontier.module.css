@@ -47,3 +47,5 @@
   .card select, .locks label, .card summary { min-height: 44px; }
   .controls { grid-template-columns: minmax(0,1fr); }
 }
+
+.anchor { scroll-margin-top:8rem; }

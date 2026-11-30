@@ -124,13 +124,17 @@ export function RiskPage() {
     allocation[sector] = (allocation[sector] ?? 0) + holding.value;
   }
   return <PageSection title="Portfolio Risk" detail="Risk estimates from the fictional ledger and matched EUR benchmark.">
+    <nav className={styles.riskLinks} aria-label="Risk sections">
+      <a href="#risk-allocation">Allocation</a><a href="#risk-correlation">Correlation</a>
+      <a href="#fund-overlap">Fund overlap</a><a href="#efficient-frontier">Efficient frontier</a>
+    </nav>
     <div className={styles.cards}>
       <MetricCard label="EUR ledger beta" value={number(stats.beta)} /><MetricCard label="EUR ledger volatility" value={percent(stats.volatility)} />
       <MetricCard label="Largest name" value={percent(rows[0].value / nav)} /><MetricCard label="Cash weight" value={percent(state.cash / nav)} />
     </div>
-    <SectionHeading title="Sector allocation" />
+    <div id="risk-allocation" className={styles.riskAnchor}><SectionHeading title="Sector allocation" /></div>
     <div className={styles.stack}>{Object.entries(allocation).sort((a,b) => b[1]-a[1]).map(([name,value]) => <div className={styles.bar} key={name}><span>{name}</span><meter min={0} max={1} value={value / nav} aria-label={name}/><strong>{percent(value / nav)}</strong></div>)}</div>
-    <hr className={styles.rule}/><SectionHeading title="Holdings correlation" description={`Pearson correlations across the same ${frontier.observations} EUR returns used by the frontier.`} />
+    <hr className={styles.rule}/><div id="risk-correlation" className={styles.riskAnchor}><SectionHeading title="Holdings correlation" description={`Pearson correlations across the same ${frontier.observations} EUR returns used by the frontier.`} /></div>
     <Table><thead><tr><th scope="col">Asset</th>{frontier.assets.map(asset => <th scope="col" key={asset.asset_id}>{asset.symbol}</th>)}</tr></thead>
       <tbody>{correlations.map((row,i) => <tr key={frontier.assets[i].asset_id}><th scope="row">{frontier.assets[i].symbol}</th>
         {row.map((value,j) => <td key={frontier.assets[j].asset_id}>{number(value)}</td>)}</tr>)}</tbody></Table>
