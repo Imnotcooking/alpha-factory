@@ -1,6 +1,6 @@
 # Research and Operations quickstart
 
-Simulated data · Educational demonstration
+Simulated research and portfolio workflows · Educational demonstration
 
 The native previews run as separate apps. Install the pinned Python packages from `showcase/requirements.txt` and the pinned Operations packages with `npm ci` in `showcase/native_operations`. From the repository root, run:
 
@@ -49,9 +49,9 @@ python -m showcase.native_integration.verify_replay
 3. Reopen the prespecified 12–1 momentum result and follow **Open the linked simulated Operations plan**. Review the issuer, saved evidence and proposed share levels before confirming a historical replay plan.
 4. Advance the replay on **Home** and inspect the cash, holdings and fill dates. Follow the plan's Research link to the original baseline evidence. **Reset demo** restores the opening state on that tab.
 
-The workspace runner needs neither account credentials nor provider keys. It runs
-with the same dataset `sim-equity-v1` and seed as the synthetic showcase. Plans,
-research notes and replay changes created during the visit are simulations.
+The workspace runner needs neither account credentials nor provider keys. Research and
+portfolio replay use the seeded `sim-equity-v1` dataset. Visitor
+plans and replay changes stay in the simulation. The NVIDIA reference uses dated public sources separate from the synthetic replay feeds.
 
 To reproduce the linked baseline in a clean notebook kernel, use the
 [synthetic factor notebook setup](../../notebooks/README.md). The notebook

@@ -30,6 +30,15 @@ visitor's Streamlit session and can be exported and reopened by run ID.
 Operations edits and replay use tab-local state with a reset. The two workspaces
 require no shared mutable server state, provider credentials or order endpoints.
 
+The Operations interface can reuse the same presentation components across
+deployments by supplying their inputs through data adapters. In the public
+workspace, the constrained frontier receives holdings, cash weights and
+matched returns from the synthetic replay adapter. A separate, dated NVIDIA
+(NVDA) reference uses public filings and sourced relationship evidence. That
+reference supplies neither portfolio positions nor prices to the replay or
+Research evaluator. The public export reads no private account or live market
+feed.
+
 The remainder describes the broader framework. `src/oqp/` and the legacy CLI
 dashboards supply reusable components and integrations for other deployments.
 The public workspaces do not wire in the broker, live provider, private ledger,

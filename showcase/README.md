@@ -1,10 +1,13 @@
 # Alpha Factory public workspaces
 
-Simulated data · Educational demonstration
+Simulated research and portfolio workflows · Educational demonstration
 
 Research follows one fictional equity study from the question and data assumptions
 through ten factor evaluations, interpretation and replay. The saved momentum
-evidence links to a curated simulated portfolio plan in Operations.
+evidence links to a curated simulated portfolio plan in Operations. Accounts,
+holdings, plans and replay use synthetic data. The separately labelled NVIDIA
+reference draws on dated public filings and sourced relationship
+evidence. It is outside the portfolio simulation and supplies no live feed.
 
 [Research](https://alpha-factory-showcase.streamlit.app/) ·
 [Operations](https://imnotcooking.github.io/alpha-factory/) ·

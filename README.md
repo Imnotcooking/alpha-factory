@@ -6,7 +6,7 @@ the repository's reusable research, data and portfolio components.
 
 ## Start with the public workspaces
 
-**Simulated data · Educational demonstration**
+**Simulated research and portfolio workflows · Educational demonstration**
 
 [Research](https://alpha-factory-showcase.streamlit.app/) ·
 [Operations](https://imnotcooking.github.io/alpha-factory/) ·
@@ -18,7 +18,12 @@ Select **How this run is built** to inspect its inputs, timing, feature, test
 windows and costs. Use Experiment Lab to explore all ten educational factors.
 The saved momentum baseline links to a curated Operations plan. Operations has
 dedicated holdings and performance, risk, equity and DCF, plans, journal, and
-calendar pages. They use one simulated portfolio replay. Trading is off.
+calendar pages. Public Research examples and Operations portfolios, accounts,
+plans and replay use synthetic data. Trading is off.
+
+The [Operations workspace guide](showcase/native_operations/README.md) describes
+the replay. A separately labelled NVIDIA (NVDA) company reference uses dated public filings and source-linked supply-chain evidence.
+It sits outside the simulated portfolio and provides no live quotes or feed.
 
 ### How the public pipeline works
 
@@ -67,7 +72,7 @@ The original command-line demo creates a
 deterministic synthetic market, research ledger, trade history, option chain,
 and read-only account history under `runtime/demo/`. It does not require API
 keys, IBKR, QMT, or a brokerage account. Its research summaries include
-illustrative fixtures. The public workspaces compute its own results from
+illustrative fixtures. The public workspaces compute their research and replay results from
 versioned synthetic inputs.
 
 ## Original command-line demo
