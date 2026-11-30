@@ -23,8 +23,11 @@ export function PlanFunding({ state, plan }: { state: Replay; plan: Plan | null 
   </section>;
 }
 
-export function PlanComparison({state,plan}:{state:Replay;plan:Plan}) {
+export function PlanComparison({state,plan,alternative,alternativeIsDraft}: {
+  state: Replay; plan: Plan; alternative: Plan | null; alternativeIsDraft: boolean;
+}) {
   const row = comparePlan(state,plan);
+  const otherRow = alternative && comparePlan(state,alternative);
   return <section className={styles.comparison} aria-label="Add and trim comparison">
     <header><h3>Current vs. draft</h3><span>Marked at {usd(row.mark)} per share</span></header>
     <Table>
@@ -33,8 +36,11 @@ export function PlanComparison({state,plan}:{state:Replay;plan:Plan}) {
         <tr><th scope="row">Current · {instruments[plan.symbol].name}</th><td>{row.current}</td><td>{usd(row.current*row.mark)}</td><td>{percent(row.current*row.mark/row.nav)}</td></tr>
         <tr data-changed="true"><th scope="row">Draft {plan.side === "trim" ? "trim" : "add"}</th><td>{row.change>0?"+":""}{row.change}</td><td>{usd(row.change*row.mark)}</td><td>—</td></tr>
         <tr><th scope="row">Projected after draft</th><td>{row.projectedShares}</td><td>{usd(row.projectedShares*row.mark)}</td><td>{percent(row.projectedShares*row.mark/row.estimateNav)}</td></tr>
+        {otherRow && <tr><th scope="row">After {alternative?.side === "trim" ? "trim" : "add"} {alternativeIsDraft ? "draft" : "example"}</th>
+          <td>{otherRow.projectedShares}</td><td>{usd(otherRow.projectedShares*otherRow.mark)}</td><td>{percent(otherRow.projectedShares*otherRow.mark/otherRow.estimateNav)}</td></tr>}
       </tbody>
     </Table>
+    {otherRow && <p>Each projection starts from the same holdings and cash. The two sides are separate scenarios.</p>}
     {row.pending !== 0 && <p>Existing open levels net to {row.pending>0?"+":""}{row.pending} shares for this issuer. Comparison isolates this draft.</p>}
     {plan.side === "trim" && <p>Shares available to trim after open reservations: <strong>{row.heldToTrim}</strong>.</p>}
   </section>;

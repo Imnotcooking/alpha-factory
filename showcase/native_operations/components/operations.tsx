@@ -82,6 +82,7 @@ function Planner({ state, issuer, factor }: { state: Replay; issuer: string; fac
   const [symbol, select] = useState(issuer);
   const [side, setSide] = useState<PlanSide>("add");
   const [reviewed, showReview] = useState<Plan | null>(null);
+  const [reviewDate, setReviewDate] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   useEffect(() => {
@@ -98,6 +99,10 @@ function Planner({ state, issuer, factor }: { state: Replay; issuer: string; fac
   const trimmable = Math.max(0, held - remainingTrimShares(state.plans,symbol));
   const available = state.cash - remainingCost(state.plans);
   const estimate = review(state, symbol, draft);
+  const opposite = side === "trim" ? "add" : "trim";
+  const oppositeKey = opposite === "add" ? symbol : `${symbol}:trim`;
+  const alternate = review(state,symbol,{ ...(state.drafts[oppositeKey] ?? initialDraft(state,symbol,factor,opposite)), side:opposite });
+  const staleReview = reviewed !== null && reviewDate !== dateAt(state);
   const clearReview = () => {
     showReview(null);
     setError("");
@@ -108,6 +113,7 @@ function Planner({ state, issuer, factor }: { state: Replay; issuer: string; fac
     updateReplay((latest) => ({ ...latest, drafts: { ...latest.drafts, [draftKey]: next } }));
   };
   function check(confirm: boolean) {
+    if (confirm && staleReview) return;
     const result = estimate;
     if (typeof result === "string") {
       setError(result);
@@ -125,6 +131,7 @@ function Planner({ state, issuer, factor }: { state: Replay; issuer: string; fac
     } else {
       updateReplay((latest) => ({ ...latest, drafts: { ...latest.drafts, [draftKey]: draft } }));
       showReview(result);
+      setReviewDate(dateAt(state));
     }
     setError("");
   }
@@ -174,7 +181,9 @@ function Planner({ state, issuer, factor }: { state: Replay; issuer: string; fac
         })}</tbody>
       </table></div>
       <PlanFunding state={state} plan={typeof estimate === "string" ? null : estimate} />
-      {typeof estimate !== "string" && <PlanComparison state={state} plan={estimate} />}
+      {typeof estimate !== "string" && <PlanComparison state={state} plan={estimate}
+        alternative={typeof alternate === "string" ? null : alternate}
+        alternativeIsDraft={Boolean(state.drafts[oppositeKey])} />}
       <button className="primary-button" onClick={() => check(false)}>Review simulation plan</button>
       {error && <p className={styles.error} role="alert">{error}</p>}
       {notice && <p role="status">{notice} <Link href="/">View Home monitoring</Link></p>}
@@ -191,8 +200,9 @@ function Planner({ state, issuer, factor }: { state: Replay; issuer: string; fac
       </div>
       <p>A close at or {reviewed.side === "trim" ? "above" : "below"} the limit triggers the level. A later qualifying close fills it at the simulated close,
         subject to {reviewed.side === "trim" ? "held and reserved shares" : "cash"}. Replay fills use zero fees and slippage.</p>
+      {staleReview && <p role="status">The replay session changed. Review the draft again to confirm using the new cash and holdings.</p>}
       <div className={styles.actions}>
-        <button className="primary-button" onClick={() => check(true)}>Confirm for historical replay</button>
+        <button className="primary-button" disabled={staleReview} onClick={() => check(true)}>Confirm for historical replay</button>
         <button className="secondary-button" onClick={() => showReview(null)}>Keep editing</button>
       </div>
     </GlassPanel>}
