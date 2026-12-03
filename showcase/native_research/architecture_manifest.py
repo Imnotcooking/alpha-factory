@@ -5,8 +5,9 @@ from dataclasses import dataclass
 SCHEMA = "alpha-factory.public-research-architecture.v1"
 AUDITED_REF = "f88ae89f5c04e3c4d8a6c8df4ec65be4e53044b7"
 REPOSITORY = "https://github.com/Imnotcooking/alpha-factory/blob/"
-ACTIVE = "Used by this run"
-AVAILABLE = "Available outside this run"
+ACTIVE = "Used by the saved run"
+READER = "Active reader"
+AVAILABLE = "Available, unused by this run"
 LEGACY = "Legacy demonstration"
 
 SECTIONS = {
@@ -29,7 +30,7 @@ class Component:
 
 
 COMPONENTS = (
-    Component("overview", "Public entry", "showcase/app.py", "main", ACTIVE,
+    Component("overview", "Public entry", "showcase/app.py", "main", READER,
               "Streamlit enters native navigation with the configured Operations base URL.",
               "showcase/tests/test_public_entry.py"),
     Component("data", "Market fixture", "showcase/synthetic.py", "generate", ACTIVE,
@@ -53,7 +54,7 @@ COMPONENTS = (
               "After shared warm-up, split by session position and keep the entry and exit inside each split.", "qa/admissions/reconcile.py"),
     Component("validation", "Date-block feature audit", "src/oqp/research/ml/evaluation/oos_mda.py", "build_purged_time_folds",
               AVAILABLE, "Repository feature-audit helper with a configurable date gap. It receives one date column, not explicit label ends.", ""),
-    Component("metrics", "Holdout summary and path", "showcase/native_research/learner.py", "findings", ACTIVE,
+    Component("metrics", "Holdout summary and path", "showcase/native_research/learner.py", "findings", READER,
               "Test rows supply mean rank IC, bootstrap interval, spread, portfolio and benchmark returns.", "showcase/tests/test_native_research_learner.py"),
     Component("performance", "Optional extension build", "setup.py", "", AVAILABLE,
               "Setuptools builds the optional C++17 pybind11 extension oqp.native._quant_core when supported.", ""),
@@ -63,9 +64,9 @@ COMPONENTS = (
               "Feature checks for requesting callers, such as the repository tick bridge.", ""),
     Component("performance", "Tick bridge", "src/oqp/research/tick_pulse/native_bridge.py", "", AVAILABLE,
               "Calls the optional loader in the broader repository. Outside the public equity study.", ""),
-    Component("code", "Saved result archive", "showcase/research/export.py", "run_archive", ACTIVE,
+    Component("code", "Saved result archive", "showcase/research/export.py", "run_archive", READER,
               "Exports the selected evaluation rows, exact factor Python and lineage.", "showcase/tests/test_research.py"),
-    Component("code", "Session interpretation", "showcase/native_research/learner.py", "reopen_interpretation", ACTIVE,
+    Component("code", "Session interpretation", "showcase/native_research/learner.py", "reopen_interpretation", READER,
               "Checks the dataset and run when reopening a downloaded draft.", "showcase/tests/test_native_research_learner.py"),
     Component("code", "Legacy dashboard demo", "README.md", "", LEGACY,
               "The oqp init demo and dashboard commands use their own fixtures and launch path.", ""),

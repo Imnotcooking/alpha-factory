@@ -106,7 +106,7 @@ def overview(ctx, bundle):
     )
     st.caption(
         "Solid arrows show data or configuration flow. The dashed arrow carries a saved evidence reference. "
-        "The public synthetic workflow has its own fixtures and evaluator. Other deployments require their own runtime evidence."
+        "Active readers display or export results. Engine components marked as used produce the saved run. Other deployments require their own runtime evidence."
     )
     show_components("overview")
     pages.link(ctx, "Results", "Open the evaluation, exact Python and interpretation",
@@ -201,7 +201,7 @@ def architecture(ctx):
     elif section == "performance":
         st.write("The public deployment installs the pinned showcase requirements and runs the pandas/NumPy evaluator. "
                  "The repository has an optional project-specific C++ extension, but this equity run does not build or call it.")
-        st.write("No speed multiplier is established here. A native comparison would need equivalent outputs, a specified "
+        st.write("Native performance for this workload is unverified. A native comparison would need equivalent outputs, a specified "
                  "workload and compiler/runtime, repeated timings, and setup and data-transfer costs.")
         show_components(section)
     else:
