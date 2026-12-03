@@ -8,6 +8,7 @@ import streamlit as st
 
 from showcase.synthetic import DISCLOSURE, PROJECT_ID, VERSION
 from . import pages as workflow
+from .architecture import architecture
 
 
 PRIMARY = (
@@ -22,7 +23,8 @@ PRIMARY = (
 
 
 START = ("Start", "Start here", "从这里开始", workflow.start)
-ROUTES = (*PRIMARY, START)
+ARCHITECTURE = ("Architecture", "Research Architecture", "研究架构", architecture)
+ROUTES = (*PRIMARY, START, ARCHITECTURE)
 
 
 WORKFLOW_NEXT = {

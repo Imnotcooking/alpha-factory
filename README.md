@@ -25,31 +25,38 @@ The [Operations workspace guide](showcase/native_operations/README.md) describes
 the replay. A separately labelled NVIDIA (NVDA) company reference uses dated public filings and source-linked supply-chain evidence.
 It sits outside the simulated portfolio and provides no live quotes or feed.
 
-### How the public pipeline works
+### Research architecture
+
+Open **How research works** in Experiment Lab or visit the
+[Research Architecture explorer](https://alpha-factory-showcase.streamlit.app/Architecture).
+It follows the selected synthetic run through data, factor scores, timing,
+costs, results and exact Python.
 
 ```mermaid
-flowchart LR
-    G[Seeded fictional prices and filings] --> Q[Validate and align by publication date]
-    Q --> F[Calculate and rank a factor]
-    F --> B[Evaluate five-session returns and trading costs]
-    B --> R[Research results, source and interpretation]
-    R -. Saved baseline evidence .-> O[Simulated plan and replay]
-    G --> O
+flowchart TD
+    lab["Experiment Lab"]
+    data["Data and APIs"]
+    features["Factor scores"]
+    backtest["Evaluation"]
+    validation["Time splits"]
+    metrics["Results"]
+    code["Code and lineage"]
+    operations["Simulated Operations"]
+    lab --> backtest
+    data --> features
+    features --> backtest
+    validation --> backtest
+    backtest --> metrics
+    metrics --> code
+    metrics -. baseline link .-> operations
 ```
 
-| Stage | What the public implementation does |
+| Directory | What to find |
 | --- | --- |
-| Inputs and quality | [Generator](showcase/synthetic.py) creates a fixed 48-issuer USD universe. The [panel adapter](showcase/research/panel.py) rolls four available quarters and aligns filings by issuer and publication date. [Evaluator validation](showcase/research/study.py) rejects duplicate keys and invalid prices or volumes. The dashboard quality report counts observations and illustrates rejection with separate teaching fixtures. |
-| Features and timing | [Factor registry](showcase/research/factors.py) defines ten signals. The evaluator scores at the close, enters at the next close, and exits five sessions later. It uses chronological development, validation and test splits with a shared warm-up and windows wholly inside their split. |
-| Accounting and results | The evaluator equally weights the top score quintile, rebalances against drifted weights, deducts a cost on total absolute weight changes and compares with the equal-weight universe. Results include rank IC and a block-bootstrap interval. [Learner and replay](showcase/native_research/learner.py) consume the exact run rows. |
-| Reproduction and monitoring | [Tests](showcase/tests) and [independent reconciliation](qa/admissions/reconcile.py) check the Research and Operations calculations. The [notebook](notebooks/showcase/synthetic_factor_evidence.ipynb) reproduces the saved momentum run using the [pinned showcase packages](showcase/requirements.txt). The [evidence contract](showcase/native_integration/CONTRACT.md) connects baseline results to a separate simulated USD-cent Operations ledger. |
-
-The calendar uses weekdays including exchange holidays. The data has no
-corporate actions, delistings, provider revision history or FX normalization.
-The publication lag demonstrates information availability inside the simulation.
-Real-market point-in-time completeness requires evidence from the source.
-Public Research drafts belong to the visitor's session. Download a draft and
-reopen it against the matching run to keep your interpretation.
+| [`showcase/native_research/`](showcase/native_research/) | Public Streamlit workflow, pipeline guide and interpretation |
+| [`showcase/research/`](showcase/research/) | Synthetic study adapter, factors, evaluation and evidence |
+| [`showcase/native_operations/`](showcase/native_operations/) | Separate static portfolio and replay workspace |
+| [`src/oqp/`](src/oqp/) · [`notebooks/`](notebooks/) | Broader repository components and reproducible examples |
 
 ## Repository components
 

@@ -284,6 +284,7 @@ def projects(ctx):
 
 def data(ctx):
     st.title(text(ctx, "Data & Assumptions", "数据与假设"))
+    link(ctx, "Architecture", "How research works")
     study_path(ctx)
     panel, fingerprint, _ = _release_panel()
     closes = panel.pivot(index="date", columns="symbol", values="close")
@@ -308,6 +309,7 @@ def lab(ctx):
     st.title(text(ctx, "Experiment Lab", "实验工具"))
     panel, fingerprint, sectors = _release_panel()
     st.write("Choose a factor, see how it is built, then read a saved run or evaluate a bounded draft.")
+    architecture_link = st.empty()
     tools, design = st.tabs(["Features & models", "Experiment design"])
     with tools:
         st.subheader("Factor library")
@@ -328,6 +330,8 @@ def lab(ctx):
             selected = st.selectbox("Read a saved evaluation", defaults,
                                     index=defaults.index(target) if target in runs else 0,
                                     format_func=lambda key: _run_label(runs[key][3]))
+            with architecture_link.container():
+                link(ctx, "Architecture", "How research works", record=choice, run=selected)
             link(ctx, "Results", "Next · Open Logic & results", record=choice, run=selected)
             with st.expander("Edit, execute or reopen a configuration"):
                 upload = st.file_uploader("Reopen SIMULATED configuration JSON", type="json")
@@ -358,6 +362,8 @@ def lab(ctx):
                     st.success(f"Saved evaluation {lineage['run_id'][:16]} for this session.")
                     link(ctx, "Results", "Read this exact evaluation", record=choice, run=lineage["run_id"])
         else:
+            with architecture_link.container():
+                link(ctx, "Architecture", "How research works")
             st.info("No matching factors. Clear the search or choose another group.")
     with design:
         _feature_builder(panel, fingerprint, sectors)
@@ -406,6 +412,7 @@ def results(ctx):
     chosen = st.selectbox("Saved evaluation", keys, index=keys.index(requested) if requested in runs else 0,
                           key=run_key, format_func=lambda key: _run_label(runs[key][3]), on_change=change_run)
     record, scores, source, lineage = runs[chosen]
+    link(ctx, "Architecture", "How research works", record=selected, run=chosen)
     if handoff:
         st.caption(f"Linked Operations issuer · {handoff[1]}")
     st.write(_summary_text(findings(record)))

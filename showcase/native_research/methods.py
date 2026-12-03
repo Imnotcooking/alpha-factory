@@ -152,7 +152,7 @@ def dates(rows, scores):
     table(timeline)
 
 
-def render(panel, bundle, *, initial="Inputs", key):
+def render(panel, bundle, *, initial="Inputs", key, choices=STAGES):
     """Render one stage of the chosen evaluation without running another study."""
     rows, scores, source, lineage = bundle
     config = lineage["config"]
@@ -162,7 +162,8 @@ def render(panel, bundle, *, initial="Inputs", key):
                f"{config['window']} sessions of lookback · {config['cost_bps']} bps")
     st.code(lineage["run_id"], language=None, wrap_lines=True)
     st.caption("Inputs → quality → publication timing → features → evaluation → costs → results → interpretation → monitoring")
-    stage = st.selectbox("Pipeline stage", STAGES, index=STAGES.index(initial), key=key)
+    stage = (st.selectbox("Pipeline stage", choices, index=choices.index(initial), key=key)
+             if len(choices) > 1 else initial)
     period = sample_period(rows)
     signal_date = period["signal_date"]
 
