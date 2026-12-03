@@ -1,0 +1,9 @@
+flowchart TD
+    T["Concept: select a test block"]
+    P["Purge training labels that overlap its label intervals"]
+    E["Embargo training observations just after the test block"]
+    H["Repository helper: gap around test-block dates"]
+    D["One row date per observation; no label-end inputs"]
+    T --> P
+    T --> E
+    H --> D

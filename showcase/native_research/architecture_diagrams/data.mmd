@@ -1,0 +1,7 @@
+flowchart TD
+    G["Seeded quotes and quarterly filings"]
+    C["Validate keys and numeric quote values"]
+    J["Join latest available filing by issuer"]
+    F["Compute a score from dated inputs"]
+    R["Rank eligible issuers at the signal close"]
+    G --> C --> J --> F --> R

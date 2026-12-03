@@ -10,6 +10,7 @@ from xml.etree import ElementTree
 import streamlit as st
 
 from showcase.native_research import pages
+from showcase.native_research.architecture_diagrams import focused_diagram, label_axis
 from showcase.native_research.architecture_manifest import (
     AUDITED_REF, COMPONENTS, NODES, REPOSITORY, SCHEMA, SECTIONS,
 )
@@ -126,6 +127,7 @@ def validation(rows, scores):
             "Last actual exit": actual.exit_date.max().date(),
         })
     table(boundary_rows)
+    label_axis(rows, scores.index)
     dates(rows, scores)
     st.write("Each label measures the return from the close after the signal through the close five sessions later. "
              "Five-session stride means neighbouring labels can share a boundary close. The evaluator cuts off "
@@ -134,6 +136,7 @@ def validation(rows, scores):
              "rolling features can use earlier historical observations, including before a split. There are no "
              "fold-local fitted transforms here. A future learned workflow would fit transforms and feature "
              "selection on each training fold before applying them to validation.")
+    focused_diagram("validation")
     st.write("In label-interval cross-validation, purging removes training labels whose intervals overlap a test "
              "interval. An embargo withholds observations near the test boundary. Neither is a separate routine "
              "in this public run. The available repository feature audit uses a date gap and is not evidence "
@@ -149,6 +152,7 @@ def architecture(ctx):
         <style>
         .architecture-map { position: relative; max-width: 38rem; margin: auto; }
         .architecture-map img { display: block; width: 100%; height: auto; }
+        .architecture-focused { display: block; width: 100%; height: auto; max-width: 29rem; margin: auto; }
         .architecture-map a { position: absolute; border-radius: 4px; }
         .architecture-map a:hover, .architecture-map a:focus-visible { outline: 2px solid #2879d4; }
         .st-key-architecture-narrow { display: none; }
@@ -158,10 +162,11 @@ def architecture(ctx):
         }
         </style>
     """)
-    draw_map(ctx)
     section = st.query_params.get("section", "overview")
     if section not in SECTIONS:
         section = "overview"
+    if section == "overview":
+        draw_map(ctx)
     section_controls(section)
     panel, fingerprint, _ = _release_panel()
     factor = pages.factor_context()
@@ -174,6 +179,7 @@ def architecture(ctx):
     if section == "overview":
         overview(ctx, bundle)
     elif section == "data":
+        focused_diagram("data")
         st.write("The public application reads seeded local data. It uses fictional issuer IDs, USD closes and "
                  "a weekday calendar. Filing availability is represented by a generated publication date. "
                  "No API keys, live feeds, private account state, quote snapshots, FX normalisation or refresh job power this study.")
@@ -182,6 +188,7 @@ def architecture(ctx):
         show_components(section)
     elif section in {"features", "backtest", "metrics"}:
         stages = {"features": "Features", "backtest": "Accounting & costs", "metrics": "Results"}
+        focused_diagram({"features": "data", "backtest": "engine", "metrics": "lineage"}[section])
         if section == "backtest":
             st.write("The public engine combines pandas/NumPy cross-sectional calculations with a chronological loop "
                      "over five-session windows. The loop carries drifted weights between periods in each split. "
@@ -199,12 +206,14 @@ def architecture(ctx):
         validation(rows, scores)
         show_components(section)
     elif section == "performance":
+        focused_diagram("engine")
         st.write("The public deployment installs the pinned showcase requirements and runs the pandas/NumPy evaluator. "
                  "The repository has an optional project-specific C++ extension, but this equity run does not build or call it.")
         st.write("Native performance for this workload is unverified. A native comparison would need equivalent outputs, a specified "
                  "workload and compiler/runtime, repeated timings, and setup and data-transfer costs.")
         show_components(section)
     else:
+        focused_diagram("lineage")
         st.caption(f"Manifest {SCHEMA} · Audited public source {AUDITED_REF[:7]}")
         st.write("For the same run ID, match the dataset, configuration, dependency versions and evaluator source. "
                  "The Results archive contains exact factor Python and saved rows. Interpretation drafts are session-only "
