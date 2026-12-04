@@ -1,18 +1,15 @@
 """Public, source-linked architecture views for the existing Research pipeline."""
 
-from base64 import b64encode
-from functools import lru_cache
 from html import escape
 from pathlib import Path
 from urllib.parse import urlencode
-from xml.etree import ElementTree
 
 import streamlit as st
 
 from showcase.native_research import pages
-from showcase.native_research.architecture_diagrams import focused_diagram, label_axis
+from showcase.native_research.architecture_diagrams import draw, focused_diagram, label_axis
 from showcase.native_research.architecture_manifest import (
-    AUDITED_REF, COMPONENTS, NODES, REPOSITORY, SCHEMA, SECTIONS,
+    ARTIFACTS, AUDITED_REF, COMPONENTS, FILES, REPOSITORY, SCHEMA, SECTIONS, node_summary,
 )
 from showcase.native_research.learner import findings
 from showcase.native_research.methods import dates, render as render_methods, sample_period, table
@@ -22,46 +19,51 @@ from showcase.research.ui import _release_panel
 DIAGRAM = Path(__file__).with_name("architecture.svg")
 
 
-@lru_cache(maxsize=1)
-def diagram_assets():
-    """Read the checked-in Mermaid render and its node bounds for HTML links."""
-    raw = DIAGRAM.read_bytes()
-    svg = ElementTree.fromstring(raw)
-    namespace = "{http://www.w3.org/2000/svg}"
-    _, _, width, height = map(float, svg.attrib["viewBox"].split())
-    areas = []
-    for (label, section), node in zip(NODES.values(), svg.iter(namespace + "a"), strict=True):
-        center_x, center_y = map(float, node.attrib["transform"].removeprefix("translate(").rstrip(")").split(","))
-        rect = next(node.iter(namespace + "rect"))
-        left = 100 * (center_x + float(rect.attrib["x"])) / width
-        top = 100 * (center_y + float(rect.attrib["y"])) / height
-        link_width = 100 * float(rect.attrib["width"]) / width
-        link_height = 100 * float(rect.attrib["height"]) / height
-        areas.append((label, section, f"left:{left}%;top:{top}%;width:{link_width}%;height:{link_height}%"))
-    return b64encode(raw).decode("ascii"), areas
+def file_detail(key, params):
+    if key in ARTIFACTS:
+        label, owner, explanation = ARTIFACTS[key]
+        path = FILES[owner][0]
+        st.subheader(label)
+        st.write(explanation)
+        st.markdown(f"[Related source · `{path}`]({REPOSITORY}{AUDITED_REF}/{path})")
+        return
+    path, section, _, caller, inputs, outputs = FILES[key]
+    entries = [item for item in COMPONENTS if item.path == path]
+    symbols = sorted({item.symbol for item in entries if item.symbol})
+    evidence = sorted({item.evidence for item in entries if item.evidence})
+    status = entries[0].status if entries else "Active public workflow"
+    st.subheader(path.rsplit("/", 1)[-1])
+    st.caption(f"{path} · {status}")
+    st.write(node_summary(key)[1])
+    st.markdown(f"**Callers** · {caller}  \n**Inputs** · {inputs}  \n**Outputs** · {outputs}")
+    for item in entries:
+        st.caption(item.flow)
+    if symbols:
+        st.caption("Symbols · " + ", ".join(symbols))
+    st.markdown(f"[Pinned source]({REPOSITORY}{AUDITED_REF}/{path})")
+    for test in evidence:
+        st.markdown(f"[Verification · {test}]({REPOSITORY}{AUDITED_REF}/{test})")
+    href = escape("?" + urlencode({**params, "section": section}), quote=True)
+    st.html(f'<a href="{href}">Open {escape(SECTIONS[section])} diagram</a>')
 
 
-def draw_map(ctx):
-    # A passive image keeps Streamlit's HTML sanitization intact. The keyboard-
-    # accessible HTML links sit over the locally rendered Mermaid node bounds.
-    image, areas = diagram_assets()
-    params = {"project": ctx["project"], "lang": ctx["lang"], **pages.navigation_context()}
-    links = []
-    for label, section, bounds in areas:
-        href = escape("?" + urlencode({**params, "section": section}), quote=True)
-        links.append(f'<a href="{href}" style="{bounds}" aria-label="{escape(label)}"></a>')
-    st.html(
-        '<div class="architecture-map" role="group" aria-label="Research architecture map">'
-        f'<img src="data:image/svg+xml;base64,{image}" alt="Research architecture flowchart">'
-        + "".join(links) + "</div>"
-    )
-    with st.expander("Text alternative for the map"):
-        st.write(
-            "The Lab supplies experiment settings. The data adapter supplies dated inputs to the factor, "
-            "which produces scores. The evaluator applies time splits, returns and costs. Results link "
-            "to exact code and lineage, and curated baseline evidence links to the separate Operations replay."
+def file_index():
+    st.subheader("File and folder index")
+    query = st.text_input("Find a file, folder or symbol").strip().casefold()
+    folders = sorted({str(Path(path).parent) for path, *_ in FILES.values()})
+    folder = st.selectbox("Folder", ["All folders", *folders])
+    matching = [
+        key for key, (path, _, role, *_) in FILES.items()
+        if (folder == "All folders" or str(Path(path).parent) == folder)
+        and query in f"{path} {role} ".casefold() + " ".join(
+            item.symbol.casefold() for item in COMPONENTS if item.path == path
         )
-        st.write("Use the section controls below for the same destinations as the diagram.")
+    ]
+    if not matching:
+        st.info("No files match this search.")
+        return None
+    return st.selectbox("File details", [None, *matching],
+                        format_func=lambda key: FILES[key][0] if key else "Select a file")
 
 
 def section_controls(current):
@@ -69,6 +71,7 @@ def section_controls(current):
     suffix = current
 
     def change(key):
+        st.query_params.pop("file", None)
         st.query_params["section"] = st.session_state[key]
 
     with st.container(key="architecture-wide"):
@@ -81,40 +84,41 @@ def section_controls(current):
                      key=key, on_change=change, args=(key,))
 
 
-def show_components(section, query=""):
+def show_components(section):
     for item in COMPONENTS:
-        if section != "code" and section != item.section:
-            continue
-        searchable = f"{item.name} {item.path} {item.symbol} {item.status} {item.flow}".casefold()
-        if query.casefold() not in searchable:
+        if section != item.section:
             continue
         url = REPOSITORY + AUDITED_REF + "/" + item.path
         entry = f" · `{item.symbol}`" if item.symbol else ""
-        st.markdown(f"**{item.name}** · {item.status}  \n[`{item.path}`]({url}){entry}  \n{item.flow}")
+        st.markdown(f"[`{item.path}`]({url}) · {item.status}  \n**{item.name}**{entry}  \n{item.flow}")
         if item.evidence:
             st.caption(f"[Verification source]({REPOSITORY}{AUDITED_REF}/{item.evidence})")
 
 
-def overview(ctx, bundle):
+def overview(ctx, bundle, params):
     rows, _, _, lineage = bundle
     sample = sample_period(rows)
     summary = findings(rows)
     name = pages.FACTORS[lineage["config"]["factor"]].name
-    st.write(
-        f"Follow {name} from a signal observed on {sample.signal_date:%d %b %Y} "
-        f"to entry on {sample.entry_date:%d %b} and exit on {sample.exit_date:%d %b}. "
-        f"The selected run has {summary['periods']} test windows with a mean rank IC of {summary['rank_ic']:.4f}."
-    )
-    st.caption(
-        "Solid arrows show data or configuration flow. The dashed arrow carries a saved evidence reference. "
-        "Active readers display or export results. Engine components marked as used produce the saved run. Other deployments require their own runtime evidence."
-    )
-    show_components("overview")
-    pages.link(ctx, "Results", "Open the evaluation, exact Python and interpretation",
-               record=lineage["config"]["factor"], run=lineage["run_id"])
+    st.write("Streamlit owns routing and presentation. The study package owns data preparation, scoring "
+             "and evaluation. The exporter accepts a completed run bundle. Operations has its own replay ledger.")
+    st.caption("The saved public run uses fixed factors. There is no trained-model service on this path.")
+    st.caption("Arrow labels identify calls, imports or data passed. Cylinders show in-memory or exported "
+               "artifacts. A dashed border marks build configuration. Optional repository code is shown in focused tabs.")
+    href = escape("?" + urlencode({**params, "section": "code"}), quote=True)
+    st.html(f'<a href="{href}">Browse the file and folder index</a>')
+    with st.expander("Worked synthetic run"):
+        st.write(
+            f"Follow {name} from a signal on {sample.signal_date:%d %b %Y} "
+            f"to entry on {sample.entry_date:%d %b} and exit on {sample.exit_date:%d %b}. "
+            f"The run has {summary['periods']} test windows, with mean rank IC {summary['rank_ic']:.4f}."
+        )
+        pages.link(ctx, "Results", "Open the evaluation, exact Python and interpretation",
+                   record=lineage["config"]["factor"], run=lineage["run_id"])
 
 
-def validation(rows, scores):
+
+def validation(rows, scores, params):
     st.write("The public engine evaluates three consecutive time blocks. The 252-session warm-up is shared. "
              "Development starts there, validation starts at floor(60% of sessions), and test at floor(80%).")
     offsets = (252, len(scores) * 60 // 100, len(scores) * 80 // 100, len(scores))
@@ -136,7 +140,7 @@ def validation(rows, scores):
              "rolling features can use earlier historical observations, including before a split. There are no "
              "fold-local fitted transforms here. A future learned workflow would fit transforms and feature "
              "selection on each training fold before applying them to validation.")
-    focused_diagram("validation")
+    focused_diagram("validation", params)
     st.write("In label-interval cross-validation, purging removes training labels whose intervals overlap a test "
              "interval. An embargo withholds observations near the test boundary. Neither is a separate routine "
              "in this public run. The available repository feature audit uses a date gap and is not evidence "
@@ -155,6 +159,11 @@ def architecture(ctx):
         .architecture-focused { display: block; width: 100%; height: auto; max-width: 29rem; margin: auto; }
         .architecture-map a { position: absolute; border-radius: 4px; }
         .architecture-map a:hover, .architecture-map a:focus-visible { outline: 2px solid #2879d4; }
+        .architecture-tooltip {
+            position: fixed; inset: auto; margin: 0; max-width: min(17rem, calc(100vw - 16px));
+            padding: .5rem .65rem; color: white; background: #24344d; border: 0; border-radius: .4rem;
+            font: 0.875rem/1.35 system-ui, sans-serif; box-shadow: 0 3px 12px #0003;
+        }
         .st-key-architecture-narrow { display: none; }
         @media (max-width: 640px) {
             .st-key-architecture-wide { display: none; }
@@ -165,8 +174,14 @@ def architecture(ctx):
     section = st.query_params.get("section", "overview")
     if section not in SECTIONS:
         section = "overview"
+    params = {"project": ctx["project"], "lang": ctx["lang"], **pages.navigation_context(), "section": section}
+    selected_file = st.query_params.get("file")
+    if selected_file in FILES or selected_file in ARTIFACTS:
+        file_detail(selected_file, params)
     if section == "overview":
-        draw_map(ctx)
+        draw(DIAGRAM, "app.py dispatches the public UI to pages.py. The pages call panel.py and study.py "
+             "through ui.py. The evaluator calls factors.py. export.py packages evaluated rows and lineage.",
+             params)
     section_controls(section)
     panel, fingerprint, _ = _release_panel()
     factor = pages.factor_context()
@@ -177,9 +192,9 @@ def architecture(ctx):
     pages.link(ctx, "Lab", "Return to Experiment Lab", record=factor, run=run_id)
     st.header(SECTIONS[section])
     if section == "overview":
-        overview(ctx, bundle)
+        overview(ctx, bundle, params)
     elif section == "data":
-        focused_diagram("data")
+        focused_diagram("data", params)
         st.write("The public application reads seeded local data. It uses fictional issuer IDs, USD closes and "
                  "a weekday calendar. Filing availability is represented by a generated publication date. "
                  "No API keys, live feeds, private account state, quote snapshots, FX normalisation or refresh job power this study.")
@@ -188,7 +203,7 @@ def architecture(ctx):
         show_components(section)
     elif section in {"features", "backtest", "metrics"}:
         stages = {"features": "Features", "backtest": "Accounting & costs", "metrics": "Results"}
-        focused_diagram({"features": "data", "backtest": "engine", "metrics": "lineage"}[section])
+        focused_diagram({"features": "data", "backtest": "engine", "metrics": "lineage"}[section], params)
         if section == "backtest":
             st.write("The public engine combines pandas/NumPy cross-sectional calculations with a chronological loop "
                      "over five-session windows. The loop carries drifted weights between periods in each split. "
@@ -203,17 +218,17 @@ def architecture(ctx):
             pages.link(ctx, "Papers", "Read this run's interpretation and report", record=factor, run=run_id)
         show_components(section)
     elif section == "validation":
-        validation(rows, scores)
+        validation(rows, scores, params)
         show_components(section)
     elif section == "performance":
-        focused_diagram("engine")
+        focused_diagram("engine", params)
         st.write("The public deployment installs the pinned showcase requirements and runs the pandas/NumPy evaluator. "
                  "The repository has an optional project-specific C++ extension, but this equity run does not build or call it.")
         st.write("Native performance for this workload is unverified. A native comparison would need equivalent outputs, a specified "
                  "workload and compiler/runtime, repeated timings, and setup and data-transfer costs.")
         show_components(section)
     else:
-        focused_diagram("lineage")
+        focused_diagram("lineage", params)
         st.caption(f"Manifest {SCHEMA} · Audited public source {AUDITED_REF[:7]}")
         st.write("For the same run ID, match the dataset, configuration, dependency versions and evaluator source. "
                  "The Results archive contains exact factor Python and saved rows. Interpretation drafts are session-only "
@@ -221,5 +236,7 @@ def architecture(ctx):
         st.json(lineage, expanded=False)
         st.markdown("[Notebook setup and clean execution]"
                     f"({REPOSITORY}{AUDITED_REF}/notebooks/README.md)")
-        query = st.text_input("Find a component, file or function")
-        show_components(section, query.strip())
+        indexed_file = file_index()
+        if indexed_file:
+            file_detail(indexed_file, params)
+        st.caption("Optional repository modules and the legacy CLI have separate runtime paths. Proposed validation controls appear only as concepts.")

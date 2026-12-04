@@ -1,8 +1,16 @@
 flowchart TD
-    I["Data digest, configuration and code hashes"]
-    R["Run ID"]
-    A["Result rows and exact Python in archive"]
-    N["Run-bound interpretation draft"]
-    I --> R
-    R --> A
-    R --> N
+    study["study.py<br/>Produce run identity and rows"]
+    pages["pages.py<br/>Bind views to a selected run"]
+    export["export.py<br/>Package evidence"]
+    learner["learner.py<br/>Summarize and verify draft identity"]
+    archive[("SIMULATED-run.json · SIMULATED-periods.csv · exact Python")]
+    interpretation[("SIMULATED-interpretation.json")]
+    study -->|"return bundle via ui.py"| pages
+    pages -->|"call run_archive"| export
+    pages -->|"call interpretation and reopen_interpretation"| learner
+    export -->|"write download"| archive
+    learner -->|"return run-bound draft payload"| interpretation
+    click study href "#file-study"
+    click pages href "#file-pages"
+    click export href "#file-export"
+    click learner href "#file-learner"

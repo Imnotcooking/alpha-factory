@@ -4,12 +4,18 @@ from base64 import b64encode
 from functools import lru_cache
 from html import escape
 from pathlib import Path
+import re
+from urllib.parse import urlencode
+from xml.etree import ElementTree
 
 import altair as alt
 import pandas as pd
 import streamlit as st
 
+from showcase.native_research.architecture_manifest import ARTIFACTS, FILES, node_summary
+
 ASSETS = Path(__file__).with_name("architecture_diagrams")
+TOOLTIPS = Path(__file__).with_name("architecture_tooltips.js")
 TEXT = {
     "data": (
         "Data cleaning and feature flow",
@@ -40,19 +46,65 @@ TEXT = {
 }
 
 
-@lru_cache(maxsize=len(TEXT))
-def diagram_image(kind):
-    return b64encode((ASSETS / f"{kind}.svg").read_bytes()).decode("ascii")
+@lru_cache(maxsize=5)
+def diagram_assets(path):
+    """Extract clickable file bounds from a locally rendered Mermaid SVG."""
+    raw = path.read_bytes()
+    svg = ElementTree.fromstring(raw)
+    ns = "{http://www.w3.org/2000/svg}"
+    _, _, width, height = map(float, svg.attrib["viewBox"].split())
+    areas = []
+    for node in svg.iter(ns + "g"):
+        if "node" not in node.attrib.get("class", "").split():
+            continue
+        key = re.search(r"-flowchart-(\w+)-\d+$", node.attrib["id"]).group(1)
+        if key not in FILES and key not in ARTIFACTS:
+            raise ValueError(f"Diagram node has no public explanation: {key}")
+        parent = next((link for link in svg.iter(ns + "a") if node in link), node)
+        x, y = map(float, parent.attrib["transform"].removeprefix("translate(").rstrip(")").split(","))
+        rect = node.find(ns + "rect")
+        if rect is not None:
+            dx, dy, w, h = (float(rect.attrib[name]) for name in ("x", "y", "width", "height"))
+        else:
+            # Mermaid cylinders use symmetric elliptical ends and one vertical segment.
+            shape = next(node.iter(ns + "path"))
+            path_values = re.match(r"M0,([^ ]+) a([^,]+),.*? l0,([^ ]+)", shape.attrib["d"])
+            radius_y, radius_x, side = map(float, path_values.groups())
+            w, h = 2 * radius_x, 2 * radius_y + side
+            dx, dy = -radius_x, -h / 2
+        left = 100 * (x + dx) / width
+        top = 100 * (y + dy) / height
+        areas.append((key, f"left:{left}%;top:{top}%;width:{100*w/width}%;height:{100*h/height}%"))
+    return b64encode(raw).decode("ascii"), areas
 
 
-def focused_diagram(kind):
+def draw(path, alternate, params, *, focused=False):
+    # The SVG is a passive image. Only allow-listed HTML anchors receive focus.
+    image, areas = diagram_assets(path)
+    links = []
+    for key, bounds in areas:
+        filename, explanation = node_summary(key)
+        tooltip_id = f"architecture-{path.stem}-{key}"
+        href = escape("?" + urlencode({**params, "file": key}), quote=True)
+        links.append(
+            f'<a href="{href}" style="{bounds}" aria-label="{escape(filename)}" aria-describedby="{tooltip_id}"></a>'
+            f'<span class="architecture-tooltip" id="{tooltip_id}" popover="manual" role="tooltip">'
+            f'{escape(explanation)}</span>'
+        )
+    kind = " architecture-focused" if focused else ""
+    st.html(
+        f'<div class="architecture-map{kind}" role="group" aria-label="Research file diagram">'
+        f'<img src="data:image/svg+xml;base64,{image}" alt="{escape(alternate, quote=True)}">'
+        + "".join(links) + "</div><script>" + TOOLTIPS.read_text() + "</script>",
+        unsafe_allow_javascript=True,
+    )
+    st.caption(alternate)
+
+
+def focused_diagram(kind, params):
     title, alternative = TEXT[kind]
     st.markdown(f"**{title}**")
-    st.html(
-        f'<img class="architecture-focused" src="data:image/svg+xml;base64,{diagram_image(kind)}" '
-        f'alt="{escape(alternative, quote=True)}">'
-    )
-    st.caption(alternative)
+    draw(ASSETS / f"{kind}.svg", alternative, params, focused=True)
 
 
 def label_windows(rows):

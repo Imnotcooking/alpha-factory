@@ -1,9 +1,13 @@
 flowchart TD
-    T["Concept: select a test block"]
-    P["Purge training labels that overlap its label intervals"]
-    E["Embargo training observations just after the test block"]
-    H["Repository helper: gap around test-block dates"]
-    D["One row date per observation; no label-end inputs"]
-    T --> P
-    T --> E
-    H --> D
+    study["study.py<br/>Use chronological holdouts"]
+    labels[("Saved signal, entry and exit dates")]
+    mda["oos_mda.py<br/>Build date-gap feature-audit folds"]
+    inputs[("Row dates · no label-end inputs")]
+    study -->|"write evaluated dates to result rows"| labels
+    inputs -->|"read one row date"| mda
+    subgraph conceptual["Conceptual controls · outside the public run"]
+        purge["Purge overlap using training and test label intervals"]
+        embargo["Embargo training observations after the test block"]
+    end
+    click study href "#file-study"
+    click mda href "#file-mda"

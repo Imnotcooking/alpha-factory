@@ -29,26 +29,34 @@ It sits outside the simulated portfolio and provides no live quotes or feed.
 
 Open **How research works** in Experiment Lab or visit the
 [Research Architecture explorer](https://alpha-factory-showcase.streamlit.app/Architecture).
-It follows the selected synthetic run through data, factor scores, timing,
-costs, results and exact Python.
+Select a file to see its package, callers, inputs, outputs and pinned source.
+A saved synthetic run illustrates the evaluator and its exported evidence.
 
 ```mermaid
 flowchart TD
-    lab["Experiment Lab"]
-    data["Data and APIs"]
-    features["Factor scores"]
-    backtest["Evaluation"]
-    validation["Time splits"]
-    metrics["Results"]
-    code["Code and lineage"]
-    operations["Simulated Operations"]
-    lab --> backtest
-    data --> features
-    features --> backtest
-    validation --> backtest
-    backtest --> metrics
-    metrics --> code
-    metrics -. baseline link .-> operations
+    subgraph layer0["UI · showcase/native_research and entry"]
+        app["app.py<br/>Launch Streamlit"]
+        pages["pages.py<br/>Bind controls to saved runs"]
+    end
+    subgraph layer1["Study · showcase/research"]
+        panel["panel.py<br/>Align public research inputs"]
+        study["study.py<br/>Evaluate dated signals"]
+        factors["factors.py<br/>Define and calculate signals"]
+    end
+    subgraph layer2["Evidence · showcase/research"]
+        export["export.py<br/>Package exact run evidence"]
+    end
+    requirements["requirements.txt<br/>Pin public Python dependencies"]:::config
+    archive[("SIMULATED-run.json · periods CSV · exact Python")]
+    classDef config fill:#fef4dc,stroke:#9d782d,stroke-dasharray:4 2
+    app -->|"dispatch via navigation.py"| pages
+    pages -->|"call via ui.py"| panel
+    panel -->|"call prepare"| study
+    pages -->|"call run via ui.py"| study
+    study -->|"call factor"| factors
+    study -->|"rows and lineage via UI"| export
+    export -->|"write"| archive
+    requirements -->|"install for"| app
 ```
 
 | Directory | What to find |

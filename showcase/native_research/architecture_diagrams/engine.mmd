@@ -1,12 +1,23 @@
 flowchart TD
-    L["Experiment configuration"]
-    E["Public Research: pandas and NumPy windows"]
-    O["Separate Operations: simulated cash and fills"]
-    X["Broader repository: outside this run"]
-    H["Event-driven curriculum notebook"]
-    B["Optional native loader"]
-    C["C++ bindings: Hurst and tick pipelines"]
-    L --> E
-    E -. curated evidence link .-> O
-    X --> H
-    X --> B --> C
+    ui["ui.py<br/>Dispatch cached evaluation"]
+    study["study.py<br/>Evaluate holdout windows"]
+    ops["operations-replay.ts<br/>Advance separate simulated ledger"]
+    setup["setup.py<br/>Configure optional extension"]
+    native["backend.py<br/>Load optional extension"]
+    cpp["quant_core.cpp<br/>Bind native routines"]
+    extension[("oqp.native._quant_core")]
+    ui -->|"call run"| study
+    study -.->|"curated evidence via page link"| ops
+    subgraph optional["Optional repository code outside the public run"]
+        setup -->|"compile"| cpp
+        cpp -->|"build output"| extension
+        native -->|"import"| extension
+    end
+    classDef config fill:#fef4dc,stroke:#9d782d,stroke-dasharray:4 2
+    class setup config
+    click ui href "#file-ui"
+    click study href "#file-study"
+    click ops href "#file-ops"
+    click setup href "#file-setup"
+    click native href "#file-native"
+    click cpp href "#file-cpp"

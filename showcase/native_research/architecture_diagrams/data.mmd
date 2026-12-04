@@ -1,7 +1,17 @@
 flowchart TD
-    G["Seeded quotes and quarterly filings"]
-    C["Validate keys and numeric quote values"]
-    J["Join latest available filing by issuer"]
-    F["Compute a score from dated inputs"]
-    R["Rank eligible issuers at the signal close"]
-    G --> C --> J --> F --> R
+    ui["ui.py<br/>Assemble the public panel"]
+    synthetic["synthetic.py<br/>Generate dated fixtures"]
+    panel["panel.py<br/>Adapt quote and filing fields"]
+    study["study.py<br/>Validate and align by issuer"]
+    factors["factors.py<br/>Calculate dated scores"]
+    data[("Aligned equity panel · in memory")]
+    ui -->|"call generate"| synthetic
+    ui -->|"call from_release with quotes and filings"| panel
+    panel -->|"call prepare"| study
+    study -->|"return aligned rows"| data
+    study -->|"call selected factor with issuer history"| factors
+    click ui href "#file-ui"
+    click synthetic href "#file-synthetic"
+    click panel href "#file-panel"
+    click study href "#file-study"
+    click factors href "#file-factors"
